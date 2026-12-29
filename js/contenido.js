@@ -5,6 +5,7 @@
   const endpoint = new URL('api/contenido', base);
   const fallback = new URL('content/defaults.json', base);
   const preview = new URLSearchParams(location.search).get('preview') === '1';
+  if (preview) document.querySelectorAll('[data-calc-link]').forEach(a => a.href = 'calculadora.html?preview=1');
 
   function safeUrl(value, image = false) {
     const v = String(value ?? '').trim();

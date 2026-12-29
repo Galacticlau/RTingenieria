@@ -156,7 +156,17 @@
     "seo.3": "RT POWER, soluciones eléctricas, PMGD, Netbilling, CEN, SITR, SLRP, PMU, sincronización horaria, tableros eléctricos, SEC Clase A, ingeniería eléctrica Chile, VIR ingeniería",
     "seo.4": "RT POWER | Energía, Ingeniería e Innovación Eléctrica",
     "seo.5": "Soluciones integrales en generación, transmisión y distribución de energía. Certificación SEC Clase A y cumplimiento normativo CEN.",
-    "seo.6": "https://www.rtpower.cl"
+    "seo.6": "https://www.rtpower.cl",
+    "calc.visible": true,
+    "calc.nav": "Calculadoras",
+    "calc.title": "Velocidad síncrona",
+    "calc.question": "¿A qué velocidad gira el campo magnético de un motor eléctrico?",
+    "calc.frequencyHelp": "Es el número de ciclos eléctricos por segundo. Consulta la frecuencia nominal en la documentación o placa del motor; si se alimenta mediante un variador, utiliza la frecuencia efectiva correspondiente al caso estudiado.",
+    "calc.polesHelp": "Describe la configuración de polos magnéticos del estator. Es un número entero y par; busca este dato en la ficha técnica o documentación del fabricante. No es la cantidad de fases.",
+    "calc.interpretation": "La velocidad calculada corresponde al campo magnético giratorio. En un motor de inducción que entrega par, la velocidad del rotor normalmente es menor.",
+    "calc.scope": "Modelo de velocidad síncrona en máquinas convencionales de corriente alterna. No calcula el deslizamiento ni la velocidad real del rotor.",
+    "calc.explore": "A igual frecuencia, una mayor cantidad de polos implica una menor velocidad síncrona.",
+    "calc.fundamentals": "En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p."
   },
   "collections": {
     "electricas": [

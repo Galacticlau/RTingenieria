@@ -6,6 +6,16 @@ const defaults = require('../content/defaults.json');
 const schema = require('../content/schema.json');
 const clone = value => JSON.parse(JSON.stringify(value));
 const initial = () => ({revision:0, publishedRevision:0, draft:clone(defaults), published:clone(defaults), updatedAt:null, publishedAt:null});
+// Añade solo las claves nuevas del piloto a documentos existentes; no cambia revisiones ni ediciones.
+function withPilotDefaults(state) {
+  for(const key of ['draft','published']) {
+    if(!state[key]?.fields)continue;
+    for(const [field,value] of Object.entries(defaults.fields)) {
+      if(field.startsWith('calc.')&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
+    }
+  }
+  return state;
+}
 class ConflictError extends Error { constructor(){super('El contenido cambió en otra sesión. Recarga el panel antes de guardar.');this.status=409;} }
 class ValidationError extends Error {constructor(message){super(message);this.status=400;}}
 const fail = m => {throw new ValidationError(m);};
@@ -73,7 +83,7 @@ function update(state,revision,command,content) {
 function createFileStore(file) {
   let queue=Promise.resolve();
   async function get(){
-    try{return JSON.parse(await fs.readFile(file,'utf8'))}
+    try{return withPilotDefaults(JSON.parse(await fs.readFile(file,'utf8')))}
     catch(e){if(e.code==='ENOENT')return initial();throw e}
   }
   function write(revision,command,content){
@@ -103,7 +113,7 @@ function createMysqlStore(pool) {
     await ensure();
     const [rows]=await pool.execute('SELECT documento FROM rt_ingenieria_contenido WHERE id=1');
     if(!rows.length)throw Error('No se encontró contenido de ingeniería');
-    return JSON.parse(rows[0].documento);
+    return withPilotDefaults(JSON.parse(rows[0].documento));
   }
   async function write(revision,command,content){
     const next=update(await get(),revision,command,content);

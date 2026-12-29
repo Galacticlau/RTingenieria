@@ -41,5 +41,16 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     const uploaded=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:png});
     assert.equal(uploaded.status,201);const {url}=await uploaded.json();assert.equal((await response(url)).status,200);
     const landing=await response('/ingenieria/');assert.equal(landing.status,200);assert.match(await landing.text(),/rt-flip-card/);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,200);
+    assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
+    assert.equal((await response('/ingenieria/js/calculo-sincrono.js')).status,200);
+    assert.equal((await response('/ingenieria/js/calculadora.js')).status,200);
+    const calcInit=await(await response('/admin/ingenieria/api',{headers})).json();
+    const calcDraft=calcInit.draft;calcDraft.fields['calc.visible']=false;
+    assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body:JSON.stringify({revision:calcInit.revision,content:calcDraft})})).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html?preview=1',{headers})).status,404);
+    assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:calcInit.revision+1})})).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,404);
   }finally{child.kill();await fs.rm(dir,{recursive:true,force:true});}
 });

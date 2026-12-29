@@ -6,7 +6,7 @@ const {schema,defaults,createMysqlStore,ValidationError}=require('./store');
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
-const assets = new Set(['index.html','css/style-soluciones.css','css/temas.css','css/ingenieria.css','js/main.js','js/contenido.js','content/defaults.json','admin/admin.css','admin/admin.js']);
+const assets = new Set(['index.html','calculadora.html','css/calculadora.css','js/calculo-sincrono.js','js/calculadora.js','css/style-soluciones.css','css/temas.css','css/ingenieria.css','js/main.js','js/contenido.js','content/defaults.json','admin/admin.css','admin/admin.js']);
 const safeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function reply(res,code,body,type='text/plain; charset=utf-8'){
   res.statusCode=code;res.setHeader('Content-Type',type);res.end(body);
@@ -64,6 +64,11 @@ function createEngineeringModule({store,mediaRoot,isAdmin,getCsrf,checkCsrf}){
         html=html.replace(/(<title data-cms-field="seo\.1">)[\s\S]*?(<\/title>)/,(_,a,b)=>a+safeHtml(content.fields['seo.1'])+b);
         html=html.replace(/<meta\b[^>]*data-cms-field-content="(seo\.\d+)"[^>]*>/g,(tag,key)=>tag.replace(/content="[^"]*"/,()=> 'content="'+safeHtml(content.fields[key])+'"'));
         res.setHeader('Cache-Control','no-store');return reply(res,200,html,MIME['.html']);
+      }
+      if(asset==='calculadora.html'){
+        const state=await store.get();
+        const content=u.searchParams.get('preview')==='1'&&isAdmin(req)?state.draft:state.published;
+        if(content.fields['calc.visible']===false)return reply(res,404,'Herramienta no disponible.');
       }
       if(assets.has(asset))return await file(res,path.join(ROOT,asset));
       if(next)return next();

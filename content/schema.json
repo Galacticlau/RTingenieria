@@ -1268,6 +1268,63 @@
         }
       ],
       "collections": []
+    },
+    {
+      "key": "calculadora",
+      "label": "Calculadoras · Velocidad síncrona (piloto)",
+      "fields": [
+        {
+          "key": "calc.visible",
+          "label": "Mostrar herramienta piloto",
+          "kind": "boolean"
+        },
+        {
+          "key": "calc.nav",
+          "label": "Nombre del enlace en la página",
+          "kind": "text"
+        },
+        {
+          "key": "calc.title",
+          "label": "Título de la calculadora",
+          "kind": "text"
+        },
+        {
+          "key": "calc.question",
+          "label": "Pregunta inicial",
+          "kind": "text"
+        },
+        {
+          "key": "calc.frequencyHelp",
+          "label": "Ayuda: frecuencia eléctrica",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.polesHelp",
+          "label": "Ayuda: número de polos",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.interpretation",
+          "label": "Interpretación del resultado",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.scope",
+          "label": "Alcance y limitaciones",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.explore",
+          "label": "Descripción del gráfico",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.fundamentals",
+          "label": "Fundamento de la fórmula",
+          "kind": "textarea"
+        }
+      ],
+      "collections": []
     }
   ]
 }

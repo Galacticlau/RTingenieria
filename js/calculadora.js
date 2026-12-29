@@ -1,0 +1,129 @@
+(function () {
+  'use strict';
+  const engine = window.RTSynchronous;
+  const $ = id => document.getElementById(id);
+  const frequency = $('frequency'), poles = $('poles'), form = $('calc-form');
+  let mode = 'guided', state = null, theme = 'oscuro';
+  const fmt = engine.format;
+  const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch {} } };
+  function selectMode(next) {
+    mode = next;
+    document.body.classList.toggle('professional-mode', mode === 'professional');
+    $('guided').setAttribute('aria-pressed', String(mode === 'guided'));
+    $('professional').setAttribute('aria-pressed', String(mode === 'professional'));
+    $('mode-description').textContent = mode === 'guided' ? 'Comprende los conceptos y sigue el desarrollo.' : 'Datos, resultado, fórmula y alcance técnico.';
+    storage.set('rtpower-calculator-mode', mode);
+    if (mode === 'guided') drawChart();
+  }
+  function applyTheme(next) {
+    theme = next;
+    document.body.classList.toggle('light', theme === 'claro');
+    const btn = $('theme-toggle');
+    btn.textContent = theme === 'claro' ? '☾' : '☀';
+    btn.setAttribute('aria-label', theme === 'claro' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    storage.set('rtpower-tema', theme);
+    drawChart();
+  }
+  function update() {
+    state = engine.calculate(frequency.value, poles.value);
+    for (const field of [frequency, poles]) {
+      const err = $(field.id + '-error');
+      err.textContent = state.errors?.[field.id] || '';
+      err.hidden = !err.textContent;
+      field.setAttribute('aria-invalid', String(!err.hidden));
+    }
+    document.querySelectorAll('[data-poles]').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.poles) === Number(poles.value))));
+    const isExample = Number(frequency.value) === engine.defaults.frequency && Number(poles.value) === engine.defaults.poles;
+    $('sample-state').textContent = isExample ? 'Valores de ejemplo. Sustitúyelos por los datos de tu equipo.' : 'Datos ingresados · verifica que correspondan a tu caso.';
+    $('print').disabled = !state.ok;
+    $('steps').hidden = !state.ok;
+    if (state.ok) {
+      const r = state;
+      $('result').textContent = fmt(r.rpm);
+      $('result-caption').textContent = 'Revoluciones por minuto del campo magnético.';
+      $('substitution').textContent = 'nₛ = 120 · ' + fmt(r.frequency) + ' / ' + r.poles;
+      $('division').textContent = 'nₛ = ' + fmt(r.numerator) + ' / ' + r.poles;
+      const rendered = fmt(r.rpm);
+      // The display may round; the engine keeps the full precision.
+      const approximate = Number(rendered.replace(/\./g,'').replace(',','.')) !== r.rpm;
+      $('answer').textContent = 'nₛ ' + (approximate ? '≈' : '=') + ' ' + rendered + ' rpm';
+      $('chart-current').textContent = 'f = ' + fmt(r.frequency) + ' Hz';
+    } else {
+      $('result').textContent = '—';
+      $('result-caption').textContent = 'Corrige los datos para ver un resultado válido.';
+      $('chart-current').textContent = 'Datos no válidos';
+    }
+    updateTable();
+    drawChart();
+    return state;
+  }
+  function updateTable() {
+    const body = $('comparison');
+    body.replaceChildren();
+    if (!state?.ok) return;
+    const items = [...new Set([2,4,6,8,10,12,state.poles])].sort((a,b)=>a-b);
+    for (const p of items) {
+      const row = document.createElement('tr');
+      if (p === state.poles) row.className = 'selected-row';
+      const th = document.createElement('th'); th.scope = 'row'; th.textContent = p + (p === state.poles ? ' · actual' : '');
+      const td = document.createElement('td'); td.textContent = fmt(engine.calculate(state.frequency,p).rpm);
+      row.append(th,td); body.append(row);
+    }
+  }
+  function drawChart() {
+    const canvas = $('chart');
+    if (!canvas || mode !== 'guided' || !canvas.clientWidth) return;
+    const width = canvas.clientWidth, height = canvas.clientHeight, ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    const c = canvas.getContext('2d');
+    c.scale(ratio,ratio);
+    const dark = theme !== 'claro', ink = dark ? '#aabbd0' : '#536779', grid = dark ? '#26394e' : '#dae3ec', gold = dark ? '#efbf68' : '#a46b0e';
+    c.font = '11px system-ui'; c.fillStyle = ink;
+    if (!state?.ok) { c.textAlign = 'center'; c.fillText('Ingresa datos válidos para comparar.', width / 2, height / 2); return; }
+    const maxP = Math.max(12,state.poles), top = 23, left = 66, right = width - 16, bottom = height - 43;
+    const maxR = engine.calculate(state.frequency,2).rpm;
+    const x = p => left + (p-2)/(maxP-2)*(right-left), y = rpm => bottom - (rpm/maxR)*(bottom-top);
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let i=0;i<=4;i++) {
+      const yy = bottom-(bottom-top)*i/4;
+      c.strokeStyle = grid; c.beginPath(); c.moveTo(left,yy); c.lineTo(right,yy); c.stroke();
+      c.fillStyle = ink; c.fillText(fmt(maxR*(i/4)),left-7,yy);
+    }
+    const ticks = maxP <= 12 ? [2,4,6,8,10,12] : [...new Set([2, Math.round(maxP/6)*2, Math.round(maxP/3)*2, maxP])].filter(p=>p>=2&&p<=maxP);
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (const p of ticks) { c.fillStyle = ink; c.fillText(p,x(p),bottom+8); }
+    c.fillText('Número de polos', (left+right)/2,height-14);
+    c.textAlign = 'left'; c.fillText('rpm', left,3);
+    c.strokeStyle = gold; c.lineWidth = 1.6; c.beginPath();
+    for (let p=2;p<=maxP;p+=2) {
+      const py = y(engine.calculate(state.frequency,p).rpm);
+      if (p===2) c.moveTo(x(p),py); else c.lineTo(x(p),py);
+    }
+    c.stroke(); c.fillStyle = gold;
+    for (let p=2;p<=maxP;p+=2) {
+      c.beginPath(); c.arc(x(p),y(engine.calculate(state.frequency,p).rpm),p===state.poles ? 6 : 2.8,0,Math.PI*2); c.fill();
+    }
+    c.strokeStyle = dark ? '#fff' : '#26394e'; c.lineWidth = 2;
+    c.beginPath(); c.arc(x(state.poles),y(state.rpm),6,0,Math.PI*2); c.stroke();
+    canvas.setAttribute('aria-label','Velocidad síncrona a ' + fmt(state.frequency) + ' Hz. Punto seleccionado: ' + state.poles + ' polos, ' + fmt(state.rpm) + ' rpm. Los valores también están en la tabla.');
+  }
+  form.addEventListener('input',update);
+  form.addEventListener('submit',e=>{e.preventDefault();const current=update();if(!current.ok){$(Object.keys(current.errors)[0]).focus();return;}if(matchMedia('(max-width:760px)').matches)$('result-panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+  document.querySelectorAll('[data-poles]').forEach(btn=>btn.addEventListener('click',()=>{poles.value=btn.dataset.poles;update();}));
+  $('reset').addEventListener('click',()=>{frequency.value=engine.defaults.frequency;poles.value=engine.defaults.poles;update();});
+  $('guided').addEventListener('click',()=>selectMode('guided'));
+  $('professional').addEventListener('click',()=>selectMode('professional'));
+  $('theme-toggle').addEventListener('click',()=>applyTheme(theme==='claro'?'oscuro':'claro'));
+  $('print').addEventListener('click',()=>{if(state?.ok)window.print();});
+  if (typeof ResizeObserver!=='undefined') new ResizeObserver(drawChart).observe($('chart').parentElement);
+  window.addEventListener('resize',drawChart);
+  window.addEventListener('beforeprint',drawChart);
+  const preview = new URLSearchParams(location.search).get('preview')==='1';
+  if (preview) document.querySelectorAll('[data-calc-back]').forEach(a=>a.href='./?preview=1');
+  Promise.resolve(window.rtContenidoReady).then(()=>{
+    if (window.rtContenido?.fields['calc.visible']===false) {$('pilot').hidden=true;$('unavailable').hidden=false;}
+  });
+  applyTheme(storage.get('rtpower-tema')==='claro'?'claro':'oscuro');
+  selectMode(storage.get('rtpower-calculator-mode')==='professional'?'professional':'guided');
+  update();
+})();

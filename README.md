@@ -70,3 +70,11 @@ El editor no cambia clases CSS ni acepta HTML arbitrario. La plantilla controla 
 - Confirmar el contenido técnico del reverso (se reutilizaron las descripciones del explorador anterior, no se redactaron nuevas afirmaciones).
 - Revisar las fotos de Unsplash existentes, sus permisos y disponibilidad; las fuentes, Tailwind CDN e iconos también dependen de servicios externos como en el beta.
 - Completar la integración con RTPower siguiendo [integration/README.md](integration/README.md). No se han realizado cambios en ese proyecto.
+
+## Piloto Engineering Tools (ME-07)
+
+Desde «Calculadoras» en la landing (o `/ingenieria/calculadora.html`) se accede al piloto de velocidad síncrona. El modo guiado explica datos, sustitución, operación, lectura del resultado y comparación gráfica; el profesional conserva los datos, el resultado, el alcance y la trazabilidad. El usuario puede alternar modos y tema, y generar un informe mediante la impresión del navegador (Guardar como PDF). El enlace «Ver todas las herramientas E8» mantiene el acceso a la calculadora original del cliente.
+
+El núcleo independiente `js/calculo-sincrono.js` conserva el modelo ME-07 de la revisión E8 (nₛ = 120 f/p; frecuencia mínima 0,000001 Hz, polos enteros pares de 2 a 100). No se modifican el motor ni el sitio original. El contenido editorial, las ayudas, la interpretación y la visibilidad se editan en el módulo existente de Ingeniería, grupo «Calculadoras · Velocidad síncrona (piloto)». Los documentos anteriores reciben únicamente las claves nuevas faltantes, sin perder cambios ni revisar automáticamente otras secciones. La fórmula y validaciones están en código, no en el CMS.
+
+Este piloto no es la migración de las demás calculadoras. Antes de trasladarlas, aprobar la interfaz, revisar los textos con el especialista y obtener el código autorizado original. La integración en RTPower sigue pendiente.
