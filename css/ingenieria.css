@@ -165,7 +165,7 @@ body.tema-claro .rt-flip-back{box-shadow:inset 0 0 0 1px #f4c77c17,0 10px 26px #
 #barra-navegacion-principal{padding-block:.75rem!important}
 section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#contacto{scroll-margin-top:var(--rt-nav-height)!important}
 #soluciones-electricas{scroll-margin-top:0!important}
-#soluciones-electricas .rt-electric-screen{padding-top:calc(var(--rt-nav-height) + 1.2rem)}
+#soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:calc(var(--rt-nav-height) + 1.2rem)}
 @media(min-width:1024px){
   #soluciones-electricas .rt-electric-screen{
     min-height:100svh!important;padding-bottom:1.15rem;
