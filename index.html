@@ -707,28 +707,11 @@
             <!-- Paso 2: selección del servicio -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="cotizacion-servicio" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">2. Solución Requerida *</label>
+                <label for="cotizacion-servicio" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">2. Área Requerida *</label>
                 <select id="cotizacion-servicio" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none">
-                  <option value="PMGD y Netbilling (Normativa CEN)">PMGD y Netbilling (Normativa CEN)</option>
-                  <option value="SITR - Transmisión en Tiempo Real CEN">SITR - Transmisión en Tiempo Real CEN</option>
-                  <option value="PMU - Unidades de Medición Fasorial">PMU - Unidades de Medición Fasorial</option>
-                  <option value="SLRP - Oscilografías y Registros CEN">SLRP - Oscilografías y Registros CEN</option>
-                  <option value="Sincronización Horaria GPS / PTP">Sincronización Horaria GPS / PTP</option>
-                  <option value="Tableros de Fuerza y Control">Tableros de Fuerza y Control</option>
-                  <option value="Automatización de Procesos e Instrumentación">Automatización e Instrumentación</option>
-                  <option value="Mantenimiento Correctivo / Preventivo / Termografía">Mantenimiento y Diagnóstico</option>
-                  <option value="Suministro de Repuestos Críticos y Ferretería">Suministro de Repuestos Críticos</option>
-                  <option value="Otro Requerimiento de Ingeniería">Otro Requerimiento de Ingeniería</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="cotizacion-urgencia" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Plazo / Urgencia</label>
-                <select id="cotizacion-urgencia" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none">
-                  <option value="Urgente / Contingencia inmediata">Urgente / Contingencia Inmediata</option>
-                  <option value="En desarrollo (1 a 4 semanas)" selected>En desarrollo (1 a 4 semanas)</option>
-                  <option value="Planificación a mediano plazo">Planificación a mediano plazo</option>
-                  <option value="Cotización referencial / Licitación">Cotización referencial / Licitación</option>
+                  <option value="Mantenimiento Correctivo / Preventivo / Termografía">Energía</option>
+                  <option value="Suministro de Repuestos Críticos y Ferretería">control y automitazación industrial</option>
+                  <option value="Abastecimiento</option>
                 </select>
               </div>
             </div>
@@ -738,11 +721,6 @@
               <div>
                 <label for="cotizacion-nombre" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Tu Nombre *</label>
                 <input type="text" id="cotizacion-nombre" placeholder="Ej: Roberto Valenzuela" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" />
-              </div>
-
-              <div>
-                <label for="cotizacion-empresa" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Empresa / Proyecto</label>
-                <input type="text" id="cotizacion-empresa" placeholder="Ej: Planta Solar Los Andes" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" />
               </div>
             </div>
 
@@ -756,16 +734,6 @@
                 <label for="cotizacion-correo" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Correo Electrónico *</label>
                 <input type="email" id="cotizacion-correo" placeholder="Ej: r.valenzuela@empresa.cl" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" />
               </div>
-            </div>
-
-            <div>
-              <label for="cotizacion-region" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Región / Ubicación en Chile</label>
-              <input type="text" id="cotizacion-region" placeholder="Ej: Región de Antofagasta / Región Metropolitana" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" />
-            </div>
-
-            <div>
-              <label for="cotizacion-detalles" class="block text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Breve descripción del requerimiento</label>
-              <textarea id="cotizacion-detalles" rows="3" placeholder="Detalles de potencia, equipos existentes, plazos normativos, etc." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none resize-none"></textarea>
             </div>
 
           </form>
