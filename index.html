@@ -63,7 +63,7 @@
 
   <!-- Importar css -->
   <link rel="stylesheet" href="css/style-soluciones.css">
-<link rel="stylesheet" href="css/ingenieria.css?v=20261229-3"><link rel="stylesheet" href="css/suministros.css"></head>
+<link rel="stylesheet" href="css/ingenieria.css?v=20261229-4"><link rel="stylesheet" href="css/suministros.css?v=20261229-4"></head>
 
 <body class="bg-slate-950 text-slate-100 selection:bg-marca-dorado-500 selection:text-slate-950" id="inicio">
   <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
@@ -155,9 +155,9 @@
         <i data-lucide="wrench" class="w-4 h-4 text-amber-400"></i>
         <span data-cms-field="navegacion-2.18">WhatsApp Área Comercial (Elizabeth)</span>
       </a>
-      <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20comercial." target="_blank" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2" data-cms-field-href="navegacion-2.19">
+      <a href="#cotizador" class="enlace-menu-movil w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2" data-cms-field-href="navegacion-2.19">
         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-        <span data-cms-field="navegacion-2.20">WhatsApp Área Comercial (Elizabeth)</span>
+        <span data-cms-field="navegacion-2.20">Cotizar Proyecto</span>
       </a>
     </div>
   </div>
@@ -169,7 +169,7 @@
     <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       <!-- Primera pantalla: especialidad y servicios visuales -->
-      <div class="min-h-screen lg:min-h-[calc(100vh-8rem)] py-10 flex flex-col justify-center">
+      <div class="rt-electric-screen min-h-screen lg:min-h-[calc(100vh-8rem)] py-10 flex flex-col justify-center">
       
         <!-- Título de la sección -->
         <div class="text-center max-w-6xl mx-auto space-y-4">
@@ -314,16 +314,6 @@
       <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed" data-cms-field="banner-1.3">
         Evita sanciones y retrasos en la conexión de tu central. Agendamos levantamientos técnicos inmediatos en todo Chile.
       </p>
-      <div class="pt-4 flex flex-wrap justify-center gap-4">
-        <a href="#contacto" class="px-8 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-all shadow-xl shadow-amber-500/30 flex items-center gap-2 rt-cms-hidden" data-cms-field-href="banner-1.4">
-          <i data-lucide="calendar" class="w-4 h-4"></i>
-          <span data-cms-field="banner-1.5">Solicitar Evaluación Técnica</span>
-        </a>
-        <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20evaluar%20un%20proyecto%20el%C3%A9ctrico%20en%20terreno." target="_blank" class="px-8 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700 transition-all flex items-center gap-2" data-cms-field-href="banner-1.6">
-          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-          <span data-cms-field="banner-1.7">Hablar con el Área Comercial</span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -362,7 +352,7 @@
           </div>
 
           <div class="pt-2">
-            <a href="#cotizador" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition-all inline-flex items-center gap-2" data-cms-field-href="industriales-1.10">
+            <a href="#cotizador" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition-all inline-flex items-center gap-2" data-cms-field-href="industriales-1.10" data-quote-area="Control y automatización industrial">
               <span data-cms-field="industriales-1.11">Evaluar una necesidad</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
@@ -544,11 +534,8 @@
         </div>
       </div>
       <div class="rt-supply-footer">
-        <details class="rt-supply-more">
-          <summary><span data-cms-field="suministros-1.7">Más que vender productos, buscamos la alternativa correcta y coordinamos el suministro con respaldo técnico.</span></summary>
-          <p data-cms-field="suministros-1.4">Podemos responder a una compra puntual o desarrollar una estrategia de suministro para materiales de uso frecuente y repuestos críticos.</p>
-        </details>
-        <a class="rt-supply-cta" href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20quisiera%20enviar%20un%20requerimiento%20de%20suministros." data-cms-field-href="suministros-1.5" target="_blank" rel="noopener noreferrer">
+        <p class="rt-supply-tagline" data-cms-field="suministros-1.7">Más que vender productos, buscamos la alternativa correcta y coordinamos el suministro con respaldo técnico.</p>
+        <a class="rt-supply-cta" href="#cotizador" data-cms-field-href="suministros-1.5" data-quote-area="Abastecimiento">
           <span data-cms-field="suministros-1.6">Enviar requerimiento</span><span aria-hidden="true">→</span>
         </a>
       </div>
@@ -591,7 +578,7 @@
           </div>
 
           <div class="pt-2">
-            <a href="#contacto" class="px-7 py-3.5 rounded-xl bg-marca-dorado-500 hover:bg-marca-dorado-400 text-slate-950 font-black text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-amber-500/25 rt-cms-hidden" data-cms-field-href="ventajas-1.8">
+            <a href="#cotizador" class="px-7 py-3.5 rounded-xl bg-marca-dorado-500 hover:bg-marca-dorado-400 text-slate-950 font-black text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-amber-500/25 rt-cms-hidden" data-cms-field-href="ventajas-1.8">
               <span data-cms-field="ventajas-1.9">Conversemos sobre tu próximo proyecto</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
@@ -677,13 +664,13 @@
       <div class="rt-quote-heading text-center max-w-3xl mx-auto space-y-4">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-          <span data-cms-field="cotizador-1.1">Asistente de Cotización Rápida</span>
+          <span data-cms-field="cotizador-1.1">Cotización de proyectos</span>
         </div>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          <span data-cms-field="cotizador-1.2">Cotiza tu Proyecto en</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200" data-cms-field="cotizador-1.3">1 Minuto</span>
+          <span data-cms-field="cotizador-1.2">Cotiza</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200" data-cms-field="cotizador-1.3">con nosotros</span>
         </h2>
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed" data-cms-field="cotizador-1.4">
-          Selecciona el tipo de solución eléctrica o industrial que necesitas. Puedes enviar la solicitud directamente a WhatsApp o por correo formal.
+          Queremos conocer lo que necesitas para ayudarte a encontrar la solución adecuada para tu proyecto. Completa tus datos y envíanos tu solicitud.
         </p>
       </div>
 
@@ -1022,6 +1009,6 @@
 
   <!-- Activa los íconos de Lucide -->
   <!-- Archivo principal de JavaScript -->
-  <script src="js/contenido.js?v=20261229-3"></script><script src="js/suministros.js"></script><script src="js/main.js"></script>
+  <script src="js/contenido.js?v=20261229-3"></script><script src="js/suministros.js?v=20261229-4"></script><script src="js/main.js?v=20261229-4"></script>
 </body>
 </html>

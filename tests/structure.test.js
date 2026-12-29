@@ -82,3 +82,26 @@ test('industrial: resalta con hover y teclado, no con el foco provocado por un c
   assert.doesNotMatch(css,/\.tarjeta-industrial:focus(?=[\s{,])/);
   assert.doesNotMatch(css,/\.tarjeta-industrial:focus-within/);
 });
+
+test('requerimientos convergen en cotizador, sin promesas de rapidez ni CTA comercial en experiencia',()=>{
+  const supply=html.match(/<section id="suministros"[\s\S]*?<\/section>/)[0];
+  assert.match(supply,/<p class="rt-supply-tagline" data-cms-field="suministros-1.7">Más que vender productos/);
+  assert.doesNotMatch(supply,/rt-supply-more|Podemos responder/);
+  assert.match(supply,/<a class="rt-supply-cta" href="#cotizador"[^>]*data-quote-area="Abastecimiento"/);
+  assert.match(html,/<a href="#cotizador"[^>]*data-quote-area="Control y automatización industrial"/);
+  assert.equal((html.match(/class="rt-flip-cta" href="#cotizador"/g)||[]).length,6);
+  assert.equal(defaults.fields['suministros-1.5'],'#cotizador');
+  assert.equal(defaults.fields['navegacion-2.19'],'#cotizador');
+  assert.doesNotMatch(html.match(/<section[^>]*id="banner-tecnico"[\s\S]*?<\/section>/)[0],/Hablar con el Área Comercial|<a\b/);
+  assert.equal(defaults.fields['cotizador-1.2']+' '+defaults.fields['cotizador-1.3'],'Cotiza con nosotros');
+});
+test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  const supply=fs.readFileSync(require('node:path').join(__dirname,'..','css','suministros.css'),'utf8');
+  const js=fs.readFileSync(require('node:path').join(__dirname,'..','js','main.js'),'utf8');
+  assert.match(css,/scroll-margin-top:var\(--rt-nav-height\)!important/);
+  assert.match(css,/#soluciones-industriales\{\s*min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
+  assert.match(css,/--rt-card-height:clamp\(12.5rem,calc\(\(100svh - var\(--rt-nav-height\) - 15rem\)\/2\),20.5rem\)/);
+  assert.match(supply,/min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
+  assert.match(js,/new ResizeObserver\(medirBarra\)/);
+});

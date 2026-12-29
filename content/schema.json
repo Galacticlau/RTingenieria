@@ -358,26 +358,6 @@
           "kind": "textarea"
         },
         {
-          "key": "banner-1.4",
-          "label": "Destino del enlace",
-          "kind": "url"
-        },
-        {
-          "key": "banner-1.5",
-          "label": "Texto",
-          "kind": "text"
-        },
-        {
-          "key": "banner-1.6",
-          "label": "Destino del enlace",
-          "kind": "url"
-        },
-        {
-          "key": "banner-1.7",
-          "label": "Texto",
-          "kind": "text"
-        },
-        {
           "key": "banner.image",
           "label": "Fotografía de fondo del banner",
           "kind": "image"
@@ -529,11 +509,6 @@
           "key": "suministros-1.3",
           "label": "Texto dentro del marco luminoso",
           "kind": "text"
-        },
-        {
-          "key": "suministros-1.4",
-          "label": "Descripción ampliada al desplegar",
-          "kind": "textarea"
         },
         {
           "key": "suministros-1.5",

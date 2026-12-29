@@ -142,31 +142,33 @@ function iniciarBarraAlDesplazar() {
   );
 
   if (!barraNavegacion) return;
+  const medirBarra = () => document.documentElement.style.setProperty(
+    '--rt-nav-height', Math.ceil(barraNavegacion.getBoundingClientRect().height) + 'px'
+  );
+  medirBarra();
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(medirBarra).observe(barraNavegacion);
+  window.addEventListener('resize', medirBarra, {passive:true});
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
       barraNavegacion.classList.add(
         'bg-slate-950/95',
         'shadow-2xl',
-        'backdrop-blur-md',
-        'py-3'
+        'backdrop-blur-md'
       );
 
       barraNavegacion.classList.remove(
-        'bg-transparent',
-        'py-5'
+        'bg-transparent'
       );
     } else {
       barraNavegacion.classList.remove(
         'bg-slate-950/95',
         'shadow-2xl',
-        'backdrop-blur-md',
-        'py-3'
+        'backdrop-blur-md'
       );
 
       barraNavegacion.classList.add(
-        'bg-transparent',
-        'py-5'
+        'bg-transparent'
       );
     }
   });

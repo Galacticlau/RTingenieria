@@ -6,10 +6,23 @@ const defaults = require('../content/defaults.json');
 const schema = require('../content/schema.json');
 const clone = value => JSON.parse(JSON.stringify(value));
 const initial = () => ({revision:0, publishedRevision:0, draft:clone(defaults), published:clone(defaults), updatedAt:null, publishedAt:null});
+const previousFieldDefaults = {
+  "navegacion-2.19": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20comercial.",
+  "navegacion-2.20": "WhatsApp Área Comercial (Elizabeth)",
+  "suministros-1.5": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20quisiera%20enviar%20un%20requerimiento%20de%20suministros.",
+  "ventajas-1.8": "#contacto",
+  "cotizador-1.1": "Asistente de Cotización Rápida",
+  "cotizador-1.2": "Cotiza tu Proyecto en",
+  "cotizador-1.3": "1 Minuto",
+  "cotizador-1.4": "Selecciona el tipo de solución eléctrica o industrial que necesitas. Puedes enviar la solicitud directamente a WhatsApp o por correo formal."
+};
 // Completa campos nuevos en documentos existentes, sin cambiar revisiones ni ediciones.
 function withNewDefaults(state) {
   for(const key of ['draft','published']) {
     if(!state[key]?.fields)continue;
+    for(const [field,oldValue] of Object.entries(previousFieldDefaults)) {
+      if(state[key].fields[field]===oldValue)state[key].fields[field]=clone(defaults.fields[field]);
+    }
     for(const [field,value] of Object.entries(defaults.fields)) {
       if(field.startsWith('calc.')&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
     }

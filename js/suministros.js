@@ -100,8 +100,6 @@
     }
     // Habilitar hover sin alterar las fotos, el circuito ni la interacción táctil.
     grid.querySelectorAll('.rt-supply-detail').forEach(enableHoverDetails);
-    const more=network.parentElement.querySelector('.rt-supply-more');
-    if(more)enableHoverDetails(more);
     // Limita la vista a un detalle abierto.
     grid.addEventListener('toggle',event=>{
       const detail=event.target;
