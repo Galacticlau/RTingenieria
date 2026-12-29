@@ -1,3 +1,72 @@
-# ⚡ RT POWER - Landing Page 
-Landing page desarrollada para **RT POWER - Ingeniería y Servicios** (Chile).
+# RT POWER · Ingeniería y Servicios
 
+Beta de landing page y módulo de contenidos de Ingeniería. Este repositorio es **independiente de RTPower** durante la revisión con el cliente.
+
+## Alcance de esta versión
+
+- Soluciones eléctricas: reverso interactivo con el contenido técnico del beta anterior; se conserva el frente fotográfico. Giro por hover, toque o teclado, con soporte de movimiento reducido.
+- Aparición escalonada al bajar por la página. No se modifica la presentación de Abastecimiento: se conserva la cuadrícula de cinco tarjetas y su contenido inicial. El futuro circuito dorado queda pendiente de aprobación.
+- Se respetan las decisiones previas: las secciones Ventajas y Contacto estaban ocultas por CSS; ahora se mantienen ocultas por defecto y se pueden activar desde el editor. La portada y experiencia ya habían sido eliminadas y no se reincorporan.
+- Cotizador de cuatro datos (Área, nombre, teléfono, correo). Se corrigen los tres nombres de área, las referencias a campos ya eliminados y una etiqueta HTML incompleta. Se preparan WhatsApp, Gmail y Outlook; la persona visitante confirma el envío en el servicio correspondiente.
+- El formulario rápido, si se activa la sección Contacto, abre WhatsApp con un borrador: el beta simulaba un envío que no ocurría. No se almacenan datos de visitantes.
+- El editor permite cambiar textos, enlaces, metadatos, visibilidad, destinos operativos, imágenes, y crear, editar, reordenar, ocultar o eliminar elementos de ocho colecciones (eléctricas, industriales, abastecimiento, ventajas, áreas, contactos y dos listas de enlaces del pie).
+- No se implementa todavía una calculadora de ingeniería: faltan variables, unidades, fórmulas y criterios que confirme el cliente.
+
+## Probar en local (modo independiente)
+
+Requiere Node.js 20 o superior. Este modo no necesita MySQL ni instalar dependencias externas. En PowerShell:
+
+```powershell
+git clone -b desarrollo/ingenieria-cms https://github.com/Galacticlau/RTingenieria.git
+cd RTingenieria
+$env:ADMIN_USER = "admin"
+$env:ADMIN_PASSWORD = Read-Host "Elige una contraseña de prueba de al menos 12 caracteres"
+npm start
+```
+
+En Bash:
+
+```bash
+export ADMIN_USER=admin
+read -rs -p "Contraseña de prueba (12 caracteres o más): " ADMIN_PASSWORD
+export ADMIN_PASSWORD
+npm start
+```
+
+- Landing: http://localhost:3000/ingenieria/
+- Gestión: http://localhost:3000/admin/ingenieria
+- Pruebas: `npm test`
+
+Sin contraseña configurada, el editor no permite iniciar sesión. No guardar contraseñas en Git. El HTML estático (por ejemplo, GitHub Pages) mantiene el contenido inicial, pero **no proporciona el administrador persistente**; el editor necesita ejecutar el servidor Node.
+
+Las imágenes y el documento de contenido se guardan en `storage/ingenieria/` (ignorado por Git) o bajo `STORAGE_ROOT`. El modo independiente utiliza sesiones en memoria; reiniciar el proceso obliga a iniciar sesión nuevamente, pero los contenidos persisten. En Railway se requiere volumen persistente y HTTPS; no se ha desplegado nada. Para producción final, usar el admin y las sesiones de RTPower, no este login de pruebas.
+
+## Cómo funciona el editor
+
+1. Elegir una sección (por ejemplo, Soluciones eléctricas).
+2. Abrir una tarjeta, modificar frente/reverso, imagen o detalles, y cambiar su visibilidad u orden.
+3. Guardar borrador. Los visitantes mantienen el contenido publicado previamente.
+4. Abrir Vista previa para revisar el borrador en una pestaña privada.
+5. Publicar cambios para actualizar la landing. Las modificaciones del navegador sin guardar no son visibles en la vista previa.
+
+El editor no cambia clases CSS ni acepta HTML arbitrario. La plantilla controla el diseño; los datos se validan en el servidor. Se usan revisiones para evitar sobrescribir cambios de otra sesión. Los enlaces del menú y pie se pueden editar; los contactos que aparecen en distintas ubicaciones se editan por separado (el destino de envío del cotizador tiene campos propios).
+
+## Estructura
+
+- `index.html`, `css/`, `js/`: landing existente con mejoras y enlaces declarativos con el contenido.
+- `content/defaults.json`: contenido inicial extraído del beta.
+- `content/schema.json`: campos, agrupaciones y plantillas de tarjetas para el admin.
+- `js/contenido.js`: carga y aplica los datos utilizando texto y atributos seguros.
+- `admin/admin.js`, `admin/admin.css`: editor como sección modular.
+- `server/store.js`: validación y repositorios (archivo de prueba y adaptador MySQL).
+- `server/engineering.js`: rutas públicas/admin y montaje Express para la futura integración.
+- `server/app.js`: servidor independiente de prueba.
+- `tests/`: pruebas de datos, HTTP, autenticación, CSRF, publicación, imágenes y estructura.
+
+## Antes de pasar a producción
+
+- Aprobar visualmente la landing y abastecimiento con el cliente, y revisar el aspecto en escritorio y móvil en un navegador real.
+- Confirmar el número correcto del primer contacto oculto: el beta muestra +56 9 6814 15257 pero el enlace telefónico apunta a otro número. Se conservaron ambos tal como estaban en el origen, como campos editables; no se supone cuál es el correcto.
+- Confirmar el contenido técnico del reverso (se reutilizaron las descripciones del explorador anterior, no se redactaron nuevas afirmaciones).
+- Revisar las fotos de Unsplash existentes, sus permisos y disponibilidad; las fuentes, Tailwind CDN e iconos también dependen de servicios externos como en el beta.
+- Completar la integración con RTPower siguiendo [integration/README.md](integration/README.md). No se han realizado cambios en ese proyecto.

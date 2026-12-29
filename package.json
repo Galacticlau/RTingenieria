@@ -1,0 +1,9 @@
+{
+  "name": "rt-ingenieria",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Landing RT Power Ingeniería y módulo de gestión de contenidos",
+  "type": "commonjs",
+  "scripts": {"start":"node server/app.js","test":"node --test tests/*.test.js"},
+  "engines":{"node":">=20"}
+}
