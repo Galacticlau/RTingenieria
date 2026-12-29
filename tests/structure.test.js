@@ -122,3 +122,16 @@ test('Tienda enlaza al catálogo real en escritorio y móvil con contenido edita
   assert.equal((html.match(/data-cms-field-href="nav.storeHref"/g)||[]).length,2);
   assert.equal((html.match(/data-cms-field="nav.storeLabel"/g)||[]).length,2);
 });
+
+
+test('experiencia ocupa una pantalla de escritorio, con fotografía y textos editables sin invadir la sección siguiente',()=>{
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css/ingenieria.css'),'utf8');
+  const section=html.match(/<section[^>]*id="banner-tecnico"[\s\S]*?<\/section>/)[0];
+  assert.match(section,/class="rt-experience"/);
+  assert.match(section,/data-cms-field-background="banner.image"/);
+  for(const key of ['banner-1.1','banner-1.2','banner-1.3'])assert.ok(section.includes('data-cms-field="'+key+'"'));
+  assert.match(section,/class="rt-experience-photo"/);
+  assert.match(css,/#banner-tecnico\.rt-experience\{[\s\S]*?min-height:calc\(100svh - var\(--rt-nav-height\)\)/);
+  assert.match(css,/var\(--rt-banner-image,/);
+  assert.match(css,/@media\(max-width:900px\)\{[\s\S]*?\.rt-experience-layout\{grid-template-columns:1fr/);
+});
