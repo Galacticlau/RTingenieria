@@ -97,47 +97,62 @@ body.tema-claro .rt-flip-back{box-shadow:inset 0 0 0 1px #f4c77c17,0 10px 26px #
 #inicio #barra-navegacion-principal .rt-cms-hidden,#inicio #menu-movil .rt-cms-hidden{display:none!important}
 
 
-/* Cotizador de cuatro datos: una sola columna, altura natural y acciones debajo. */
+/* Cotizador vertical: cuatro datos, revisión opcional y envío en la misma tarjeta. */
 #cotizador.rt-quote-section{
-  padding:clamp(3.5rem,6vw,5rem) 0;
+  padding:clamp(3rem,5vw,4.5rem) 0;
   min-height:0;
 }
 .rt-quote-container{width:100%;max-width:56rem;margin-inline:auto;padding-inline:clamp(1rem,3.2vw,2rem)}
-.rt-quote-heading{margin:0 auto clamp(1.6rem,3vw,2.25rem)}
+.rt-quote-heading{margin:0 auto clamp(1.25rem,2.5vw,1.8rem)}
 .rt-quote-card{
-  width:100%;max-width:38rem;margin-inline:auto;min-width:0;
-  padding:clamp(1.15rem,3vw,1.85rem);border:1px solid #26374c;border-radius:1.4rem;
-  background:linear-gradient(155deg,#131f30,#101827);box-shadow:0 12px 42px #0004;
+  width:100%;max-width:34rem;margin-inline:auto;min-width:0;
+  padding:clamp(1rem,2.5vw,1.4rem);border:1px solid #2d4054;border-radius:1.2rem;
+  background:radial-gradient(ellipse at top right,#1b304535,transparent 65%),linear-gradient(155deg,#131f30,#101827);
+  box-shadow:0 12px 42px #0004;
 }
-.rt-quote-fields{display:flex;flex-direction:column;gap:1rem}
-.rt-quote-field{min-width:0;width:100%;display:flex;flex-direction:column;gap:.35rem}
-.rt-quote-label{font-size:.75rem;line-height:1.4;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#aebcd0}
+.rt-quote-fields{display:flex;flex-direction:column;gap:.72rem}
+.rt-quote-field{min-width:0;width:100%;display:flex;flex-direction:column;gap:.25rem}
+.rt-quote-label{font-size:.74rem;line-height:1.35;font-weight:700;letter-spacing:.045em;color:#b8c7d8}
 .rt-quote-input{
-  display:block;box-sizing:border-box;width:100%;min-width:0;min-height:2.85rem;
-  padding:.65rem .85rem;border-radius:.65rem;border:1px solid #2b3b50;background:#080f1d;
-  color:#e8eff8;font-size:.925rem;line-height:1.4;outline:none;color-scheme:dark
+  display:block;box-sizing:border-box;width:100%;min-width:0;min-height:2.75rem;
+  padding:.55rem .75rem;border-radius:.55rem;border:1px solid #2e4055;background:#080f1d;
+  color:#e8eff8;font-size:.9rem;line-height:1.4;outline:none;color-scheme:dark
 }
 .rt-quote-input::placeholder{color:#8798b0;opacity:1}
 .rt-quote-input:focus{border-color:#edb85d;box-shadow:0 0 0 2px #edb85d28}
-.rt-quote-result{min-width:0;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #29384a}
-.rt-quote-preview-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.rt-quote-result{min-width:0;margin-top:1rem;padding-top:.85rem;border-top:1px solid #2b3b50}
+.rt-quote-preview-toggle{border:1px solid #2c3d51;border-radius:.55rem;background:#0d1725;overflow:hidden}
+.rt-quote-preview-heading{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.55rem .7rem;min-height:2.75rem;cursor:pointer;font-size:.81rem;font-weight:700;color:#ecca8e;
+}
+.rt-quote-preview-heading::-webkit-details-marker{display:none}
+.rt-quote-preview-heading:hover{background:#172638}
+.rt-quote-preview-heading:focus-visible{outline:2px solid #edb85d;outline-offset:-3px}
+.rt-quote-preview-meta{display:flex;align-items:center;gap:.55rem;font-size:.68rem;color:#9aabc0;font-weight:500}
+.rt-quote-chevron{width:.48rem;height:.48rem;border-right:1.5px solid #ecca8e;border-bottom:1.5px solid #ecca8e;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.rt-quote-preview-toggle[open] .rt-quote-chevron{transform:rotate(225deg)}
 .rt-quote-preview{
-  margin-top:.65rem;padding:.8rem .9rem;background:#090f1c;border:1px solid #29384a;border-radius:.65rem;
-  color:#cbd5e1;font-family:"JetBrains Mono",monospace;font-size:.75rem;line-height:1.55;
+  padding:.75rem .8rem;background:#090f1c;border-top:1px solid #29384a;
+  color:#cbd5e1;font-family:"JetBrains Mono",monospace;font-size:.75rem;line-height:1.5;
   white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;
 }
-.rt-quote-actions{display:flex;flex-direction:column;gap:.55rem;margin-top:1rem}
+.rt-quote-actions{display:flex;flex-direction:column;gap:.4rem;margin-top:.75rem}
 .rt-quote-send{
-  display:flex;align-items:center;justify-content:center;gap:.55rem;text-align:center;box-sizing:border-box;width:100%;
-  min-height:2.8rem;padding:.65rem .9rem;border-radius:.65rem;font-weight:750;font-size:.875rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center;box-sizing:border-box;width:100%;
+  min-height:2.75rem;padding:.5rem .75rem;border-radius:.55rem;font-weight:700;font-size:.84rem;cursor:pointer;
   transition:background-color .2s,border-color .2s;white-space:normal;overflow-wrap:anywhere;
 }
-.rt-quote-send svg{flex-shrink:0}
-.rt-quote-send-primary{background:#087f5b;color:white;border:1px solid #1d9870}
+.rt-quote-send svg{flex-shrink:0;width:1.05rem;height:1.05rem}
+.rt-quote-send-primary{background:#087f5b;color:white;border:1px solid #1d9870;box-shadow:0 4px 14px #087f5b25}
 .rt-quote-send-primary:hover{background:#0a9067}
-.rt-quote-send-secondary{background:#1c293b;color:#e2e8f0;border:1px solid #34465d}
+.rt-quote-send-secondary{background:#172436;color:#e2e8f0;border:1px solid #34465d}
 .rt-quote-send-secondary:hover{background:#27384c;border-color:#47617b}
 .rt-quote-send:focus-visible{outline:2px solid #edb85d;outline-offset:3px}
 .rt-quote-send:disabled{opacity:.45;cursor:not-allowed}
-.rt-quote-privacy{margin:.85rem 0 0;color:#9caec2;font-size:.7rem;line-height:1.5;text-align:center}
-@media(max-width:400px){.rt-quote-card{padding:1rem}.rt-quote-input{font-size:1rem}.rt-quote-section .rt-quote-preview{font-size:.7rem}}
+.rt-quote-privacy{margin:.7rem 0 0;color:#a3b5c9;font-size:.7rem;line-height:1.45;text-align:center}
+@media(max-width:400px){
+  .rt-quote-card{padding:.9rem}.rt-quote-input{font-size:1rem}.rt-quote-section .rt-quote-preview{font-size:.7rem}
+  .rt-quote-preview-meta{font-size:.61rem}
+}
+@media(prefers-reduced-motion:reduce){.rt-quote-chevron{transition:none}}

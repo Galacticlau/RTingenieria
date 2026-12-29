@@ -97,3 +97,12 @@ body #suministros.rt-supply-section .rt-supply-tile:focus-within{border-color:#e
 @media(prefers-reduced-motion:reduce){.rt-supply-photo,.rt-supply-tile,.rt-supply-cta,.rt-supply-plus{transition:none!important}.rt-supply-cta:hover,.rt-supply-summary:hover .rt-supply-photo{transform:none!important}}
 /* Reserva un canal lateral para el circuito cuando el gestor añade nuevas filas. */
 .rt-supply-grid:has(>:nth-child(6)){padding-inline:15px}
+
+/* Ratón: vista de detalle por hover, sin sugerir un clic para abrir.
+   El indicador y <details> permanecen disponibles en dispositivos táctiles y para teclado. */
+@media (hover:hover) and (pointer:fine){
+  .rt-supply-summary,.rt-supply-more>summary{cursor:default}
+  .rt-supply-plus{opacity:0}
+  .rt-supply-summary:focus-visible .rt-supply-plus{opacity:1}
+  .rt-supply-info{right:14px}
+}

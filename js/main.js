@@ -225,6 +225,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   iniciarMenuMovil();
   iniciarBarraAlDesplazar();
   iniciarTarjetasReversibles();
+  iniciarTarjetasIndustriales();
   window.RTSupply?.init();
   iniciarCotizadorProyecto();
   iniciarSelectorWhatsApp();
@@ -259,6 +260,25 @@ function iniciarTarjetasReversibles() {
     card.addEventListener('keydown',e=>{if(e.key==='Escape' && card.dataset.flipped==='true'){e.preventDefault();pinned=false;flip(false,true);}});
     card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget) && (pinned || !pointerInside)){pinned=false;flip(false);}});
   });
+}
+
+// Desktop usa solo hover/foco de teclado. En pantallas de toque, tocar revela la ficha.
+function iniciarTarjetasIndustriales() {
+  const cards=[...document.querySelectorAll('.tarjeta-industrial')];
+  const clear=except=>cards.forEach(card=>{if(card!==except)delete card.dataset.touchOpen;});
+  for(const card of cards){
+    let pointerType='';
+    card.addEventListener('pointerdown',e=>{pointerType=e.pointerType;});
+    card.addEventListener('click',e=>{
+      if(e.detail===0 || !['touch','pen'].includes(e.pointerType||pointerType))return;
+      const open=card.dataset.touchOpen==='true';
+      clear(card);
+      if(open)delete card.dataset.touchOpen;else card.dataset.touchOpen='true';
+    });
+    card.addEventListener('keydown',e=>{if(e.key==='Escape'){delete card.dataset.touchOpen;card.blur();}});
+    card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')clear();});
+  }
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('.tarjeta-industrial'))clear();});
 }
 
 function iniciarApariciones() {

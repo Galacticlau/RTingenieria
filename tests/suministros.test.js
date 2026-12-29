@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const os=require('node:os');
 const path=require('node:path');
-const {paths,measure,position}=require('../js/suministros');
+const {paths,measure,position,enableHoverDetails}=require('../js/suministros');
 const {initial,defaults,validateContent,createFileStore}=require('../server/store');
 
 test('circuito de cinco tarjetas: todas las líneas parten del marco y acaban en el centro superior de su tarjeta',()=>{
@@ -55,4 +55,34 @@ test('CMS: acepta imágenes del diseño y carga registros anteriores conservando
     const invalid=structuredClone(pub.draft);invalid.collections.suministros[0].image='assets/suministros/../../server/app.js';
     assert.throws(()=>validateContent(invalid),{status:400});
   }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('abastecimiento abre al pasar el ratón y cierra al salir; teclado y toque conservan el detalle nativo',()=>{
+  const events=new Map(), summaryEvents=new Map();
+  const summary={addEventListener:(name,fn)=>summaryEvents.set(name,fn),focus(){this.focused=true;}};
+  const detail={
+    open:false,
+    querySelector(sel){return sel==='summary'?summary:null;},
+    addEventListener:(name,fn)=>events.set(name,fn),
+    contains:()=>false,matches:()=>false
+  };
+  const fire=(map,name,properties={})=>{
+    const event={...properties,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;}};
+    map.get(name)?.(event);
+    return event;
+  };
+  const click=(properties)=>{
+    if(!fire(summaryEvents,'click',properties).defaultPrevented)detail.open=!detail.open;
+  };
+  enableHoverDetails(detail);
+  fire(events,'pointerenter',{pointerType:'mouse'});assert.equal(detail.open,true);
+  fire(summaryEvents,'pointerdown',{pointerType:'mouse'});
+  click({detail:1,pointerType:'mouse'});assert.equal(detail.open,true);
+  fire(events,'pointerleave',{pointerType:'mouse'});assert.equal(detail.open,false);
+  fire(events,'pointerenter',{pointerType:'touch'});assert.equal(detail.open,false);
+  fire(summaryEvents,'pointerdown',{pointerType:'touch'});
+  click({detail:1,pointerType:'touch'});assert.equal(detail.open,true);
+  click({detail:1,pointerType:'touch'});assert.equal(detail.open,false);
+  click({detail:0});assert.equal(detail.open,true);
+  fire(events,'keydown',{key:'Escape'});assert.equal(detail.open,false);assert.equal(summary.focused,true);
 });

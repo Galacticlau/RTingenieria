@@ -63,3 +63,18 @@ test('seis fichas técnicas con foto y numeración sincronizadas, datos editable
     assert.match(card,/class="rt-flip-close" type="button"/);
   }
 });
+
+test('la vista previa es opcional y las acciones siguen debajo del formulario',()=>{
+  const section=html.match(/<section id="cotizador"[\s\S]*?<\/section>/)[0];
+  assert.match(section,/<details class="rt-quote-preview-toggle">[\s\S]*?id="resumen-cotizacion"[\s\S]*?<\/details>/);
+  assert.ok(section.indexOf('</details>')<section.indexOf('id="enviar-cotizacion-whatsapp"'));
+  assert.match(section,/<summary class="rt-quote-preview-heading">/);
+});
+
+test('industrial: resalta con hover y teclado, no con el foco provocado por un clic',()=>{
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','style-soluciones.css'),'utf8');
+  assert.match(css,/\.tarjeta-industrial:hover[^}]*outline-color:/);
+  assert.match(css,/\.tarjeta-industrial:focus-visible/);
+  assert.doesNotMatch(css,/\.tarjeta-industrial:focus(?=[\s{,])/);
+  assert.doesNotMatch(css,/\.tarjeta-industrial:focus-within/);
+});

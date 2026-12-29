@@ -95,10 +95,13 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(180deg, rgba(6, 14, 26, 0.25) 0%, rgba(6, 14, 26, 0.75) 50%, rgba(6, 14, 26, 0.98) 100%);
 }
 
-/* Lectura progresiva de las tarjetas industriales:
-   mantiene su tamaño y permite usar tipografía legible. */
+/* Lectura progresiva industrial: sin estado de selección al hacer clic.
+   El celeste aparece con el puntero, el teclado o una pulsación táctil. */
 .tarjeta-industrial {
-  cursor: pointer;
+  cursor: default;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color .22s ease, box-shadow .3s ease;
 }
 
 /* Posición uniforme del contenido en las cuatro tarjetas de la cuadrícula. */
@@ -122,25 +125,24 @@ h1, h2, h3, h4, h5, h6 {
   transition: opacity 0.25s ease, max-height 0.35s ease, transform 0.3s ease;
 }
 
-.tarjeta-industrial:hover .resumen-tarjeta-industrial,
-.tarjeta-industrial:focus .resumen-tarjeta-industrial,
-.tarjeta-industrial:focus-within .resumen-tarjeta-industrial {
-  opacity: 0;
-  max-height: 0;
-  margin: 0;
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-industrial:hover {outline-color:rgba(56,189,248,.8)}
+  .tarjeta-industrial:hover .resumen-tarjeta-industrial {opacity:0;max-height:0;margin:0}
+  .tarjeta-industrial:hover .detalles-tarjeta-industrial {opacity:1;max-height:6rem;overflow:auto;transform:translateY(0)}
+  .tarjeta-industrial:hover .capa-tarjeta-imagen {
+    background:linear-gradient(180deg,rgba(6,14,26,.23),rgba(6,30,49,.83) 52%,rgba(6,14,26,.98));
+  }
 }
 
-.tarjeta-industrial:hover .detalles-tarjeta-industrial,
-.tarjeta-industrial:focus .detalles-tarjeta-industrial,
-.tarjeta-industrial:focus-within .detalles-tarjeta-industrial {
-  opacity: 1;
-  max-height: 6rem;
-  transform: translateY(0);
-}
-
-.tarjeta-industrial:focus {
-  outline: 2px solid rgba(56, 189, 248, 0.8);
-  outline-offset: 3px;
+/* :focus-visible no deja un anillo celeste persistente tras el clic del ratón. */
+.tarjeta-industrial:focus-visible,
+.tarjeta-industrial[data-touch-open="true"] {outline-color:rgba(56,189,248,.8)}
+.tarjeta-industrial:focus-visible .resumen-tarjeta-industrial,
+.tarjeta-industrial[data-touch-open="true"] .resumen-tarjeta-industrial {opacity:0;max-height:0;margin:0}
+.tarjeta-industrial:focus-visible .detalles-tarjeta-industrial,
+.tarjeta-industrial[data-touch-open="true"] .detalles-tarjeta-industrial {opacity:1;max-height:6rem;overflow:auto;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .tarjeta-industrial,.tarjeta-industrial .resumen-tarjeta-industrial,.tarjeta-industrial .detalles-tarjeta-industrial {transition:none}
 }
 
 /* Fondo fotográfico de la portada */

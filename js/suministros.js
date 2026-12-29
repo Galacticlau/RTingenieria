@@ -50,6 +50,40 @@
     }
     return path.at(-1);
   }
+  // <details> retiene su comportamiento nativo para teclado, toque y lápiz.
+  // El ratón abre/cierra al entrar/salir, sin fijar la tarjeta mediante un clic.
+  function enableHoverDetails(detail){
+    const summary=detail.querySelector('summary');
+    if(!summary)return;
+    let hoverOpened=false,pointerType='';
+    detail.addEventListener('pointerenter',event=>{
+      if(event.pointerType!=='mouse')return;
+      if(!detail.open){hoverOpened=true;detail.open=true;}
+    });
+    detail.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='mouse'||!hoverOpened)return;
+      hoverOpened=false;
+      if(!detail.querySelector(':focus-visible'))detail.open=false;
+    });
+    summary.addEventListener('pointerdown',event=>{
+      pointerType=event.pointerType;
+      if(pointerType==='mouse')event.preventDefault();
+    });
+    summary.addEventListener('click',event=>{
+      if(event.detail>0&&(event.pointerType||pointerType)==='mouse'){
+        event.preventDefault();
+        hoverOpened=true;detail.open=true;
+      }else{hoverOpened=false;}
+    });
+    detail.addEventListener('focusout',event=>{
+      if(!detail.contains(event.relatedTarget)&&!detail.matches(':hover'))detail.open=false;
+    });
+    detail.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&detail.open){
+        event.preventDefault();hoverOpened=false;detail.open=false;summary.focus();
+      }
+    });
+  }
   function init(doc=document){
     const network=doc.querySelector('.rt-supply-network'),canvas=network?.querySelector('.rt-supply-circuit');
     if(!canvas||!network)return;
@@ -64,19 +98,17 @@
       img.addEventListener('error',fail);
       if(img.complete&&img.hasAttribute('src')&&!img.naturalWidth)fail();
     }
-    // Limita la vista a un detalle abierto y permite cerrarlo con Escape.
+    // Habilitar hover sin alterar las fotos, el circuito ni la interacción táctil.
+    grid.querySelectorAll('.rt-supply-detail').forEach(enableHoverDetails);
+    const more=network.parentElement.querySelector('.rt-supply-more');
+    if(more)enableHoverDetails(more);
+    // Limita la vista a un detalle abierto.
     grid.addEventListener('toggle',event=>{
       const detail=event.target;
       if(detail.matches?.('.rt-supply-detail[open]')){
         for(const other of grid.querySelectorAll('.rt-supply-detail[open]'))if(other!==detail)other.open=false;
       }
     },true);
-    grid.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){
-        const detail=e.target.closest('.rt-supply-detail[open]');
-        if(detail){detail.open=false;detail.querySelector('summary').focus();}
-      }
-    });
     function paint(now=0,animate=false){
       if(!size.w||!size.h)return;
       ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,size.w,size.h);
@@ -143,5 +175,5 @@
     doc.fonts?.ready.then(schedule).catch(()=>{});
     layout();
   }
-  return {paths,measure,position,init};
+  return {paths,measure,position,enableHoverDetails,init};
 });

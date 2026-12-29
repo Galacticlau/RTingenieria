@@ -709,11 +709,13 @@
           </form>
 
           <div class="rt-quote-result">
-            <div class="rt-quote-preview-heading">
-              <span class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider" data-cms-field="cotizador-1.12">Vista Previa del Mensaje</span>
-              <span class="text-[10px] text-slate-500" data-cms-field="cotizador-1.13">Auto-generado</span>
-            </div>
-            <div class="rt-quote-preview" id="resumen-cotizacion"></div>
+            <details class="rt-quote-preview-toggle">
+              <summary class="rt-quote-preview-heading">
+                <span data-cms-field="cotizador-1.12">Vista Previa del Mensaje</span>
+                <span class="rt-quote-preview-meta"><span data-cms-field="cotizador-1.13">Auto-generado</span><span class="rt-quote-chevron" aria-hidden="true"></span></span>
+              </summary>
+              <div class="rt-quote-preview" id="resumen-cotizacion"></div>
+            </details>
             <div class="rt-quote-actions">
               <button id="enviar-cotizacion-whatsapp" class="rt-quote-send rt-quote-send-primary" type="button">
                 <i data-lucide="message-square" class="w-5 h-5"></i>
