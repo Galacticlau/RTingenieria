@@ -7,6 +7,8 @@
   let csrf=root.dataset.csrf,state,working,baseSchema,original,active,dirty=false,busy=false;
   let openCard=null,statusNode,contentNode,saveButton,publishButton,previewButton,summaryNode;
   const clone=o=>JSON.parse(JSON.stringify(o));
+  const imagePreviewUrl=v=>/^assets\/suministros\/(volumen|herramientas|componentes|equipos|repuestos)\.webp$/.test(v)?new URL(v,new URL(landing,location.origin)).href:/^(https?:\/\/|\/ingenieria\/media\/)/i.test(v)?v:'';
+
   const el=(tag,cls,text)=>{
     const n=document.createElement(tag);
     if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
@@ -69,7 +71,7 @@
     const group=baseSchema.groups.find(x=>x.key===active);contentNode.replaceChildren();
     root.querySelectorAll('.rt-section-link').forEach(b=>{const selected=b.dataset.section===active;b.classList.toggle('rt-active',selected);b.setAttribute('aria-current',selected?'page':'false');});
     const title=el('div','rt-section-title');title.append(el('h2','',group.label));
-    if(group.key==='suministros')title.append(el('p','rt-note','Se mantiene el diseño actual. La propuesta visual de circuitos aún requiere aprobación del cliente.'));
+    if(group.key==='suministros')title.append(el('p','rt-note','Edita las fotos, títulos y descripciones; el circuito se adapta al número y orden de las tarjetas visibles.'));
     if(group.key==='cotizador')title.append(el('p','rt-note','Estos canales se usan para generar el mensaje rápido y las solicitudes de cotización. Las demás vías de contacto se editan en Contacto y Navegación.'));
     contentNode.append(title);
     // Collections first: client can quickly find the cards.
@@ -117,7 +119,7 @@
   function renderCard(col,row,index){
     const list=working.collections[col.key],card=el('details','rt-edit-card');card.open=openCard===row.id;
     const summary=el('summary','rt-card-summary');
-    if(row.image&&/^(https?:\/\/|\/ingenieria\/media\/)/i.test(row.image)){const img=el('img','rt-thumb');img.src=row.image;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';summary.append(img);}
+    if(row.image&&imagePreviewUrl(row.image)){const img=el('img','rt-thumb');img.src=imagePreviewUrl(row.image);img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';summary.append(img);}
     summary.append(el('strong','rt-card-title',row.title||'Sin título'));
     const stateTag=el('span','rt-tag '+(row.visible?'rt-tag-visible':'rt-tag-hidden'),row.visible?'Visible':'Oculta');
     summary.append(stateTag,el('span','rt-chevron','⌄'));card.append(summary);
@@ -162,7 +164,7 @@
     if(hint&&f.kind!=='image')wrapper.append(el('small','rt-field-hint','Original: '+hint));
     if(f.kind==='image'){
       const tools=el('div','rt-image-tools');const preview=el('img','rt-image-preview');preview.alt='Vista previa de la imagen';preview.referrerPolicy='no-referrer';
-      function updatePreview(){const url=input.value.trim();preview.hidden=!/^(https?:\/\/|\/ingenieria\/media\/)/i.test(url);if(!preview.hidden)preview.src=url;else preview.removeAttribute('src');}
+      function updatePreview(){const url=imagePreviewUrl(input.value.trim());preview.hidden=!url;if(url)preview.src=url;else preview.removeAttribute('src');}
       updatePreview();input.addEventListener('input',updatePreview);
       const fileLabel=el('label','rt-upload-label','Subir JPG, PNG o WEBP (máx. 5 MB)');const file=el('input','');file.type='file';file.accept='image/jpeg,image/png,image/webp';fileLabel.append(file);
       file.addEventListener('change',async()=>{

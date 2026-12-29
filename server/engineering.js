@@ -6,7 +6,7 @@ const {schema,defaults,createMysqlStore,ValidationError}=require('./store');
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
-const assets = new Set(['index.html','calculadora.html','css/calculadora.css','js/calculo-sincrono.js','js/calculadora.js','css/style-soluciones.css','css/temas.css','css/ingenieria.css','js/main.js','js/contenido.js','content/defaults.json','admin/admin.css','admin/admin.js']);
+const assets = new Set(['index.html','calculadora.html','css/calculadora.css','js/calculo-sincrono.js','js/calculadora.js','css/style-soluciones.css','css/temas.css','css/ingenieria.css','css/suministros.css','js/suministros.js','assets/suministros/volumen.webp','assets/suministros/herramientas.webp','assets/suministros/componentes.webp','assets/suministros/equipos.webp','assets/suministros/repuestos.webp','assets/suministros/fondo.webp','js/main.js','js/contenido.js','content/defaults.json','admin/admin.css','admin/admin.js']);
 const safeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function reply(res,code,body,type='text/plain; charset=utf-8'){
   res.statusCode=code;res.setHeader('Content-Type',type);res.end(body);

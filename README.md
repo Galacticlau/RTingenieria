@@ -5,12 +5,12 @@ Beta de landing page y módulo de contenidos de Ingeniería. Este repositorio es
 ## Alcance de esta versión
 
 - Soluciones eléctricas: reverso interactivo con el contenido técnico del beta anterior; se conserva el frente fotográfico. Giro por hover, toque o teclado, con soporte de movimiento reducido.
-- Aparición escalonada al bajar por la página. No se modifica la presentación de Abastecimiento: se conserva la cuadrícula de cinco tarjetas y su contenido inicial. El futuro circuito dorado queda pendiente de aprobación.
+- Aparición escalonada al bajar por la página. Abastecimiento utiliza la propuesta visual aprobada: fondo azul texturizado, marco dorado, trazado de circuitos y pulsos luminosos; cinco fotos iniciales, detalles desplegables y distribución responsiva según las tarjetas visibles.
 - Se respetan las decisiones previas: las secciones Ventajas y Contacto estaban ocultas por CSS; ahora se mantienen ocultas por defecto y se pueden activar desde el editor. La portada y experiencia ya habían sido eliminadas y no se reincorporan.
 - Cotizador de cuatro datos (Área, nombre, teléfono, correo). Se corrigen los tres nombres de área, las referencias a campos ya eliminados y una etiqueta HTML incompleta. Se preparan WhatsApp, Gmail y Outlook; la persona visitante confirma el envío en el servicio correspondiente.
 - El formulario rápido, si se activa la sección Contacto, abre WhatsApp con un borrador: el beta simulaba un envío que no ocurría. No se almacenan datos de visitantes.
 - El editor permite cambiar textos, enlaces, metadatos, visibilidad, destinos operativos, imágenes, y crear, editar, reordenar, ocultar o eliminar elementos de ocho colecciones (eléctricas, industriales, abastecimiento, ventajas, áreas, contactos y dos listas de enlaces del pie).
-- No se implementa todavía una calculadora de ingeniería: faltan variables, unidades, fórmulas y criterios que confirme el cliente.
+- Se conserva el piloto ME-07 de Engineering Tools (interfaz aprobada); la migración de las demás herramientas queda en pausa.
 
 ## Probar en local (modo independiente)
 
@@ -77,4 +77,10 @@ Desde «Calculadoras» en la landing (o `/ingenieria/calculadora.html`) se acced
 
 El núcleo independiente `js/calculo-sincrono.js` conserva el modelo ME-07 de la revisión E8 (nₛ = 120 f/p; frecuencia mínima 0,000001 Hz, polos enteros pares de 2 a 100). No se modifican el motor ni el sitio original. El contenido editorial, las ayudas, la interpretación y la visibilidad se editan en el módulo existente de Ingeniería, grupo «Calculadoras · Velocidad síncrona (piloto)». Los documentos anteriores reciben únicamente las claves nuevas faltantes, sin perder cambios ni revisar automáticamente otras secciones. La fórmula y validaciones están en código, no en el CMS.
 
-Este piloto no es la migración de las demás calculadoras. Antes de trasladarlas, aprobar la interfaz, revisar los textos con el especialista y obtener el código autorizado original. La integración en RTPower sigue pendiente.
+Este piloto no es la migración de las demás calculadoras. La interfaz del piloto fue aprobada. Antes de trasladarlas, revisar los textos con el especialista y obtener el código autorizado original. La integración en RTPower sigue pendiente.
+
+## Abastecimiento: red de continuidad operacional
+
+Las cinco fotos y la textura inicial son imágenes ilustrativas generadas para el diseño aprobado; se guardan localmente como WebP en `assets/suministros/`. El cliente puede sustituir las fotos por las suyas desde el editor. También puede editar títulos, texto ampliado, descripción alternativa, destino del botón, orden y visibilidad. Las tarjetas muestran su descripción con ratón, teclado o toque mediante `details` nativo; el circuito decorativo (`js/suministros.js`) calcula la posición real de las tarjetas visibles y conecta filas adicionales por un canal lateral. Los pulsos se detienen fuera de pantalla y con preferencia de movimiento reducido. Las migraciones completan imágenes y textos alternativos faltantes en los documentos guardados sin cambiar sus revisiones, descripciones, orden o visibilidad.
+
+La landing y el CMS quedan en la rama de revisión. No se realiza la integración en RTPower ni se publica en producción.

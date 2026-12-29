@@ -6,12 +6,17 @@ const defaults = require('../content/defaults.json');
 const schema = require('../content/schema.json');
 const clone = value => JSON.parse(JSON.stringify(value));
 const initial = () => ({revision:0, publishedRevision:0, draft:clone(defaults), published:clone(defaults), updatedAt:null, publishedAt:null});
-// Añade solo las claves nuevas del piloto a documentos existentes; no cambia revisiones ni ediciones.
-function withPilotDefaults(state) {
+// Completa campos nuevos en documentos existentes, sin cambiar revisiones ni ediciones.
+function withNewDefaults(state) {
   for(const key of ['draft','published']) {
     if(!state[key]?.fields)continue;
     for(const [field,value] of Object.entries(defaults.fields)) {
       if(field.startsWith('calc.')&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
+    }
+    for(const row of state[key].collections?.suministros || []){
+      const seed=defaults.collections.suministros.find(x=>x.template===row.template);
+      if(!Object.hasOwn(row,'image'))row.image=seed?.image||'';
+      if(!Object.hasOwn(row,'alt'))row.alt='';
     }
   }
   return state;
@@ -33,7 +38,7 @@ function validateValue(value, field) {
     if(!v)return v;
     if(/[\x00-\x1f\\]/.test(v)||v.startsWith('//'))fail(label+': enlace inválido.');
     if(kind==='image'){
-      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
+      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v)&&!/^assets\/suministros\/(volumen|herramientas|componentes|equipos|repuestos)\.webp$/.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
     }else if(!/^(https?:\/\/|mailto:|tel:|#[-\w]+$|\/(?!\/))/i.test(v))fail(label+': enlace no permitido.');
     if(/^https?:\/\//i.test(v)){try{const u=new URL(v);if(!u.hostname||u.username||u.password)throw Error();}catch{fail(label+': URL inválida.');}}
   }
@@ -83,7 +88,7 @@ function update(state,revision,command,content) {
 function createFileStore(file) {
   let queue=Promise.resolve();
   async function get(){
-    try{return withPilotDefaults(JSON.parse(await fs.readFile(file,'utf8')))}
+    try{return withNewDefaults(JSON.parse(await fs.readFile(file,'utf8')))}
     catch(e){if(e.code==='ENOENT')return initial();throw e}
   }
   function write(revision,command,content){
@@ -113,7 +118,7 @@ function createMysqlStore(pool) {
     await ensure();
     const [rows]=await pool.execute('SELECT documento FROM rt_ingenieria_contenido WHERE id=1');
     if(!rows.length)throw Error('No se encontró contenido de ingeniería');
-    return withPilotDefaults(JSON.parse(rows[0].documento));
+    return withNewDefaults(JSON.parse(rows[0].documento));
   }
   async function write(revision,command,content){
     const next=update(await get(),revision,command,content);

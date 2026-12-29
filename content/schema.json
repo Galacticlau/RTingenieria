@@ -502,44 +502,44 @@
         },
         {
           "key": "suministros-1.1",
-          "label": "Texto",
+          "label": "Texto superior",
           "kind": "text"
         },
         {
           "key": "suministros-1.2",
-          "label": "Título",
+          "label": "Título (primera línea)",
           "kind": "text"
         },
         {
           "key": "suministros-1.3",
-          "label": "Texto",
+          "label": "Texto dentro del marco luminoso",
           "kind": "text"
         },
         {
           "key": "suministros-1.4",
-          "label": "Descripción",
+          "label": "Descripción ampliada al desplegar",
           "kind": "textarea"
         },
         {
           "key": "suministros-1.5",
-          "label": "Destino del enlace",
+          "label": "Destino del botón",
           "kind": "url"
         },
         {
           "key": "suministros-1.6",
-          "label": "Texto",
+          "label": "Texto del botón",
           "kind": "text"
         },
         {
           "key": "suministros-1.7",
-          "label": "Descripción",
+          "label": "Texto de cierre",
           "kind": "textarea"
         }
       ],
       "collections": [
         {
           "key": "suministros",
-          "label": "Tarjetas (diseño actual; rediseño pendiente de aprobación)",
+          "label": "Tarjetas conectadas de Abastecimiento",
           "fields": [
             {
               "key": "title",
@@ -548,12 +548,22 @@
             },
             {
               "key": "description",
-              "label": "Descripción",
+              "label": "Descripción al abrir la tarjeta",
               "kind": "textarea"
             },
             {
+              "key": "image",
+              "label": "Fotografía de la tarjeta",
+              "kind": "image"
+            },
+            {
+              "key": "alt",
+              "label": "Descripción alternativa de la foto (opcional)",
+              "kind": "text"
+            },
+            {
               "key": "icon",
-              "label": "Icono",
+              "label": "Icono de respaldo si falta la fotografía",
               "kind": "icon"
             }
           ],

@@ -41,6 +41,14 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     const uploaded=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:png});
     assert.equal(uploaded.status,201);const {url}=await uploaded.json();assert.equal((await response(url)).status,200);
     const landing=await response('/ingenieria/');assert.equal(landing.status,200);assert.match(await landing.text(),/rt-flip-card/);
+    assert.equal((await response('/ingenieria/css/suministros.css')).status,200);
+    assert.equal((await response('/ingenieria/js/suministros.js')).status,200);
+    for(const name of ['volumen','herramientas','componentes','equipos','repuestos','fondo']){
+      const asset=await response('/ingenieria/assets/suministros/'+name+'.webp');
+      assert.equal(asset.status,200);assert.equal(asset.headers.get('content-type'),'image/webp');
+      const bytes=Buffer.from(await asset.arrayBuffer());assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    }
+    assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
     assert.equal((await response('/ingenieria/calculadora.html')).status,200);
     assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
     assert.equal((await response('/ingenieria/js/calculo-sincrono.js')).status,200);

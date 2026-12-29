@@ -225,6 +225,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   iniciarMenuMovil();
   iniciarBarraAlDesplazar();
   iniciarTarjetasReversibles();
+  window.RTSupply?.init();
   iniciarCotizadorProyecto();
   iniciarSelectorWhatsApp();
   iniciarFormularioContacto();
@@ -260,6 +261,7 @@ function iniciarApariciones() {
   const targets = [
     ...document.querySelectorAll('#soluciones-electricas .rt-flip-card'),
     ...document.querySelectorAll('#soluciones-industriales .tarjeta-industrial'),
+    ...document.querySelectorAll('#suministros .rt-supply-tile'),
     ...document.querySelectorAll('#ventajas [data-cms-item]'),
     ...document.querySelectorAll('#contacto [data-cms-item]'),
     ...document.querySelectorAll('#banner-tecnico h2, #cotizador > div > div:first-child')

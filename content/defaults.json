@@ -358,7 +358,9 @@
         "icon": "shopping-cart",
         "id": "suministros-1",
         "template": "suministros-1",
-        "visible": true
+        "visible": true,
+        "image": "assets/suministros/volumen.webp",
+        "alt": ""
       },
       {
         "title": "Herramientas y componentes",
@@ -366,7 +368,9 @@
         "icon": "wrench",
         "id": "suministros-2",
         "template": "suministros-2",
-        "visible": true
+        "visible": true,
+        "image": "assets/suministros/herramientas.webp",
+        "alt": ""
       },
       {
         "title": "Componentes certificados",
@@ -374,7 +378,9 @@
         "icon": "shield-check",
         "id": "suministros-3",
         "template": "suministros-3",
-        "visible": true
+        "visible": true,
+        "image": "assets/suministros/componentes.webp",
+        "alt": ""
       },
       {
         "title": "Equipos especializados",
@@ -382,7 +388,9 @@
         "icon": "settings",
         "id": "suministros-4",
         "template": "suministros-4",
-        "visible": true
+        "visible": true,
+        "image": "assets/suministros/equipos.webp",
+        "alt": ""
       },
       {
         "title": "Análisis de repuestos críticos",
@@ -390,7 +398,9 @@
         "icon": "search-check",
         "id": "suministros-5",
         "template": "suministros-5",
-        "visible": true
+        "visible": true,
+        "image": "assets/suministros/repuestos.webp",
+        "alt": ""
       }
     ],
     "ventajas": [

@@ -52,4 +52,4 @@ Si se desea trasladar el contenido editado en el modo independiente, primero exp
 
 ## 4. Validación antes de integración
 
-Probar login y permisos con el admin existente, CSRF, rutas de publicación, imágenes persistentes tras reinicio, carga de la landing, tema y navegación, y regresión del e-commerce. La calculadora y el diseño final de Abastecimiento se incorporarán cuando el cliente confirme su alcance.
+Probar login y permisos con el admin existente, CSRF, rutas de publicación, imágenes persistentes tras reinicio, carga de la landing, tema y navegación, y regresión del e-commerce. El diseño final de Abastecimiento ya forma parte de la landing. El piloto ME-07 permanece sin cambios; la migración de otras calculadoras queda en pausa. Validar en el entorno de desarrollo antes de integrar en RTPower.
