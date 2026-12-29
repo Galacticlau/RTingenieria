@@ -105,3 +105,13 @@ test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
   assert.match(supply,/min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
   assert.match(js,/new ResizeObserver\(medirBarra\)/);
 });
+
+test('Experiencia y Suministros destacan en ambos menús sin perder los enlaces editables',()=>{
+  for(const id of ['banner-tecnico','suministros']){
+    const links=[...html.matchAll(new RegExp('<a href="#'+id+'" class="[^"]*rt-nav-highlight[^"]*" data-cms-field-href="[^"]+"','g'))];
+    assert.equal(links.length,2,id);
+    for(const [link] of links)assert.equal(link.includes('rt-nav-highlight--supply'),id==='suministros');
+  }
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  assert.match(css,/#barra-navegacion-principal nav \.rt-nav-highlight\{[\s\S]*?height:2\.5rem/);
+});

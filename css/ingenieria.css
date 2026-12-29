@@ -187,3 +187,46 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
 }
 /* Si el gestor agrega tarjetas, la cuadrícula puede crecer y nunca se recorta.
    En móvil se mantiene la lectura vertical con tarjetas cómodas. */
+
+/* Menú: la misma familia de botones que Industrial, con acentos más sobrios
+   para Experiencia y Suministros. Se mantienen los enlaces editables del CMS. */
+.rt-nav-highlight{
+  --rt-nav-accent:#b9c9dc;
+  --rt-nav-fill:#91acc715;
+  --rt-nav-border:#91acc740;
+  --rt-nav-hover:#91acc724;
+  --rt-nav-hover-border:#91acc780;
+}
+.rt-nav-highlight--supply{
+  --rt-nav-accent:#ebc080;
+  --rt-nav-fill:#d9aa5c15;
+  --rt-nav-border:#d9aa5c45;
+  --rt-nav-hover:#d9aa5c24;
+  --rt-nav-hover-border:#d9aa5c80;
+}
+#barra-navegacion-principal nav .rt-nav-highlight,
+#menu-movil nav .rt-nav-highlight{
+  color:var(--rt-nav-accent)!important;
+  background:var(--rt-nav-fill)!important;
+  border:1px solid var(--rt-nav-border)!important;
+  border-radius:.75rem!important;
+  font-weight:700!important;
+  box-shadow:0 1px 2px #0208172e;
+  transition:background .25s,border-color .25s,box-shadow .25s;
+}
+#barra-navegacion-principal nav .rt-nav-highlight{
+  display:flex;align-items:center;justify-content:center;
+  height:2.5rem;min-height:2.5rem;box-sizing:border-box;white-space:nowrap;
+  padding-inline:.875rem;
+}
+#menu-movil nav .rt-nav-highlight{padding:.875rem}
+#barra-navegacion-principal nav .rt-nav-highlight:hover,
+#menu-movil nav .rt-nav-highlight:hover{
+  background:var(--rt-nav-hover)!important;
+  border-color:var(--rt-nav-hover-border)!important;
+  box-shadow:0 2px 12px var(--rt-nav-fill);
+}
+#barra-navegacion-principal nav .rt-nav-highlight:focus-visible,
+#menu-movil nav .rt-nav-highlight:focus-visible{
+  outline:2px solid var(--rt-nav-accent);outline-offset:3px;
+}
