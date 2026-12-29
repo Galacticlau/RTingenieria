@@ -36,3 +36,30 @@ test('cotizador de cuatro entradas en una columna, sin panel estirado y acciones
   assert.match(css,/\.rt-quote-fields\{display:flex;flex-direction:column/);
   assert.match(css,/\.rt-quote-actions\{display:flex;flex-direction:column/);
 });
+
+test('navegación recupera experiencia y deja el enlace piloto en pausa sin desactivar la herramienta',()=>{
+  assert.equal(defaults.fields['calc.navVisible'],false);
+  assert.equal(defaults.fields['calc.visible'],true);
+  assert.equal(defaults.fields['nav.experienceHref'],'#banner-tecnico');
+  const navs=[...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].slice(0,2);
+  for(const [,nav] of navs){
+    assert.ok(nav.indexOf('href="#banner-tecnico"')<nav.indexOf('href="#soluciones-electricas"'));
+    assert.match(nav,/<a href="calculadora\.html"[^>]*data-cms-visibility="calc.navVisible"[^>]*rt-cms-hidden/);
+    assert.ok(nav.indexOf('href="#soluciones-electricas"')<nav.indexOf('href="#soluciones-industriales"'));
+    assert.ok(nav.indexOf('href="#soluciones-industriales"')<nav.indexOf('href="#suministros"'));
+  }
+});
+
+test('seis fichas técnicas con foto y numeración sincronizadas, datos editables y controles accesibles',()=>{
+  const cards=[...html.matchAll(/<article class="rt-flip-card"[\s\S]*?<\/article>/g)].map(m=>m[0]);
+  assert.equal(cards.length,6);
+  for(const card of cards){
+    assert.equal((card.match(/data-cms-prop-src="image"/g)||[]).length,2);
+    assert.equal((card.match(/data-cms-number=""/g)||[]).length,2);
+    assert.match(card,/class="rt-flip-back" aria-hidden="true" inert=""/);
+    assert.match(card,/class="rt-flip-scroll" tabindex="0" role="region"/);
+    for(const field of ['backTitle','backDescription','cta'])assert.ok(card.includes('data-cms-prop="'+field+'"'),field);
+    assert.match(card,/data-cms-prop-list="bullets"/);
+    assert.match(card,/class="rt-flip-close" type="button"/);
+  }
+});

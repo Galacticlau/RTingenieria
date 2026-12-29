@@ -53,7 +53,7 @@
     window.rtContenido = content;
     applyBindings(document.documentElement, 'data-cms-field', content.fields);
     document.querySelectorAll('[data-cms-visibility]').forEach(el => {
-      el.classList.toggle('rt-cms-hidden', content.fields[el.dataset.cmsVisibility] === false);
+      el.classList.toggle('rt-cms-hidden', content.fields[el.dataset.cmsVisibility] === false || (el.hasAttribute('data-calc-link') && content.fields['calc.visible'] === false));
     });
     for (const parent of document.querySelectorAll('[data-cms-collection]')) {
       const key = parent.dataset.cmsCollection;

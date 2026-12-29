@@ -239,20 +239,25 @@ function iniciarTarjetasReversibles() {
     const front=card.querySelector('.rt-flip-front'), back=card.querySelector('.rt-flip-back');
     const open=card.querySelector('.rt-flip-open'), close=card.querySelector('.rt-flip-close');
     if (!front || !back || !open || !close) return;
-    let pinned=false;
+    let pinned=false, pointerInside=false;
     function flip(on, focus=false) {
       card.dataset.flipped=String(on);
-      front.inert=on; back.inert=!on;
-      front.setAttribute('aria-hidden', String(on)); back.setAttribute('aria-hidden',String(!on));
+      const shown=on?back:front, hidden=on?front:back;
+      shown.inert=false;
+      shown.setAttribute('aria-hidden','false');
       open.setAttribute('aria-expanded',String(on));
+      // Move the focus before making its previous container inert.
       if(focus) (on?close:open).focus({preventScroll:true});
+      hidden.inert=true;
+      hidden.setAttribute('aria-hidden','true');
+      if(!on) {const scroll=back.querySelector('.rt-flip-scroll');if(scroll)scroll.scrollTop=0;}
     }
-    card.addEventListener('pointerenter', event => {if(hover.matches && event.pointerType==='mouse' && !pinned)flip(true);});
-    card.addEventListener('pointerleave', event => {if(hover.matches && event.pointerType==='mouse' && !pinned && !back.contains(document.activeElement))flip(false);});
+    card.addEventListener('pointerenter', event => {if(hover.matches && event.pointerType==='mouse'){pointerInside=true;if(!pinned && !front.contains(document.activeElement))flip(true);}});
+    card.addEventListener('pointerleave', event => {if(hover.matches && event.pointerType==='mouse'){pointerInside=false;if(!pinned && !back.contains(document.activeElement))flip(false);}});
     open.addEventListener('click',()=>{pinned=true;flip(true,true);});
     close.addEventListener('click',()=>{pinned=false;flip(false,true);});
     card.addEventListener('keydown',e=>{if(e.key==='Escape' && card.dataset.flipped==='true'){e.preventDefault();pinned=false;flip(false,true);}});
-    card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget) && pinned){pinned=false;flip(false);}});
+    card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget) && (pinned || !pointerInside)){pinned=false;flip(false);}});
   });
 }
 

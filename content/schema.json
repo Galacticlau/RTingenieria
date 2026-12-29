@@ -6,6 +6,21 @@
       "label": "Navegación y marca",
       "fields": [
         {
+          "key": "nav.experienceHref",
+          "label": "Destino de Experiencia",
+          "kind": "url"
+        },
+        {
+          "key": "nav.experienceLabel",
+          "label": "Experiencia (escritorio)",
+          "kind": "text"
+        },
+        {
+          "key": "nav.experienceMobileLabel",
+          "label": "Experiencia (móvil)",
+          "kind": "text"
+        },
+        {
           "key": "navegacion-1.1",
           "label": "Destino del enlace",
           "kind": "url"
@@ -1286,6 +1301,11 @@
         {
           "key": "calc.visible",
           "label": "Mostrar herramienta piloto",
+          "kind": "boolean"
+        },
+        {
+          "key": "calc.navVisible",
+          "label": "Mostrar enlace a calculadoras en el menú de Ingeniería",
           "kind": "boolean"
         },
         {
