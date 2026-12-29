@@ -230,3 +230,20 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
 #menu-movil nav .rt-nav-highlight:focus-visible{
   outline:2px solid var(--rt-nav-accent);outline-offset:3px;
 }
+
+/* Acceso a la tienda de RT Power, integrado en las dos navegaciones. */
+.rt-nav-highlight--store{
+  --rt-nav-accent:#a9d9ce;
+  --rt-nav-fill:#61bda516;
+  --rt-nav-border:#61bda547;
+  --rt-nav-hover:#61bda52d;
+  --rt-nav-hover-border:#61bda580;
+  display:flex;align-items:center;gap:.42rem;
+}
+#barra-navegacion-principal>div:first-child{max-width:90rem;gap:.55rem}
+#barra-navegacion-principal nav a[href="#soluciones-industriales"]{width:auto!important;min-width:0!important}
+@media(min-width:1280px) and (max-width:1360px){
+  #barra-navegacion-principal>div:first-child{padding-inline:1rem}
+  #barra-navegacion-principal nav .rt-nav-highlight{padding-inline:.65rem}
+  #barra-navegacion-principal nav a[href="#soluciones-industriales"]{padding-inline:.65rem!important}
+}

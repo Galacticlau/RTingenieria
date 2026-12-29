@@ -115,3 +115,10 @@ test('Experiencia y Suministros destacan en ambos menús sin perder los enlaces 
   const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
   assert.match(css,/#barra-navegacion-principal nav \.rt-nav-highlight\{[\s\S]*?height:2\.5rem/);
 });
+
+test('Tienda enlaza al catálogo real en escritorio y móvil con contenido editable',()=>{
+  assert.equal(defaults.fields['nav.storeHref'],'https://rtpower.cl/productos');
+  assert.equal(defaults.fields['nav.storeLabel'],'Tienda');
+  assert.equal((html.match(/data-cms-field-href="nav.storeHref"/g)||[]).length,2);
+  assert.equal((html.match(/data-cms-field="nav.storeLabel"/g)||[]).length,2);
+});

@@ -24,7 +24,7 @@ function withNewDefaults(state) {
       if(state[key].fields[field]===oldValue)state[key].fields[field]=clone(defaults.fields[field]);
     }
     for(const [field,value] of Object.entries(defaults.fields)) {
-      if(field.startsWith('calc.')&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
+      if((field.startsWith('calc.')||field.startsWith('nav.store'))&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
     }
     for(const row of state[key].collections?.suministros || []){
       const seed=defaults.collections.suministros.find(x=>x.template===row.template);

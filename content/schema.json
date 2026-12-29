@@ -21,6 +21,16 @@
           "kind": "text"
         },
         {
+          "key": "nav.storeHref",
+          "label": "Destino de Tienda",
+          "kind": "url"
+        },
+        {
+          "key": "nav.storeLabel",
+          "label": "Texto de Tienda",
+          "kind": "text"
+        },
+        {
           "key": "navegacion-1.1",
           "label": "Destino del enlace",
           "kind": "url"
