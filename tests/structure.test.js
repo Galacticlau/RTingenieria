@@ -19,7 +19,7 @@ test('secciones retiradas siguen ocultas, sin anclas huérfanas ni campos de cot
   assert.ok(html.includes('data-cms-collection="suministros"'));
 });
 
-test('cotizador de cuatro entradas en una columna, sin panel estirado y acciones debajo',()=>{
+test('cotizador con cuatro entradas verticales a la izquierda y vista previa y acciones a la derecha',()=>{
   const section=html.match(/<section id="cotizador"[\s\S]*?<\/section>/)[0];
   const form=section.match(/<form id="formulario-cotizacion-proyecto"[\s\S]*?<\/form>/)[0];
   assert.deepEqual([...form.matchAll(/<(?:input|select)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]),[
@@ -33,6 +33,10 @@ test('cotizador de cuatro entradas en una columna, sin panel estirado y acciones
     assert.ok(section.indexOf('id="enviar-cotizacion-'+channel+'"')>section.indexOf('id="resumen-cotizacion"'));
   }
   const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  assert.match(section,/<div class="rt-quote-layout">[\s\S]*?<form id="formulario-cotizacion-proyecto" class="rt-quote-fields rt-quote-panel">/);
+  assert.match(section,/<div class="rt-quote-result rt-quote-panel"/);
+  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css,/@media\(max-width:820px\)\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css,/\.rt-quote-fields\{display:flex;flex-direction:column/);
   assert.match(css,/\.rt-quote-actions\{display:flex;flex-direction:column/);
 });
@@ -64,11 +68,11 @@ test('seis fichas técnicas con foto y numeración sincronizadas, datos editable
   }
 });
 
-test('la vista previa es opcional y las acciones siguen debajo del formulario',()=>{
+test('la vista previa permanece visible en el panel derecho y los botones aparecen debajo',()=>{
   const section=html.match(/<section id="cotizador"[\s\S]*?<\/section>/)[0];
-  assert.match(section,/<details class="rt-quote-preview-toggle">[\s\S]*?id="resumen-cotizacion"[\s\S]*?<\/details>/);
-  assert.ok(section.indexOf('</details>')<section.indexOf('id="enviar-cotizacion-whatsapp"'));
-  assert.match(section,/<summary class="rt-quote-preview-heading">/);
+  assert.doesNotMatch(section,/<details\b/);
+  assert.match(section,/<div class="rt-quote-result rt-quote-panel"[\s\S]*?id="resumen-cotizacion"[\s\S]*?class="rt-quote-actions"/);
+  assert.ok(section.indexOf('id="resumen-cotizacion"')<section.indexOf('id="enviar-cotizacion-whatsapp"'));
 });
 
 test('industrial: resalta con hover y teclado, no con el foco provocado por un clic',()=>{

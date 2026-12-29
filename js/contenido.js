@@ -77,7 +77,12 @@
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       const target = document.getElementById(a.getAttribute('href').slice(1));
-      a.classList.toggle('rt-cms-hidden',Boolean(target?.classList.contains('rt-cms-hidden')) || (a.dataset.cmsVisibility && content.fields[a.dataset.cmsVisibility]===false));
+      // La visibilidad debe ser siempre true o false. Cuando el enlace no tenía
+      // data-cms-visibility, la expresión anterior devolvía undefined y toggle()
+      // invertía el estado (ocultaba incluso logo, navegación y llamadas a cotizar).
+      const hiddenByTarget = Boolean(target?.closest('.rt-cms-hidden'));
+      const hiddenByField = Boolean(a.dataset.cmsVisibility && content.fields[a.dataset.cmsVisibility] === false);
+      a.classList.toggle('rt-cms-hidden', hiddenByTarget || hiddenByField);
     });
   }
 
