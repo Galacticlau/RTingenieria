@@ -23,8 +23,21 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     const headers={cookie,origin:base,'Content-Type':'application/json'};
     const init=await(await response('/admin/ingenieria/api',{headers})).json();
     assert.ok(init.csrf);assert.equal(init.revision,0);
-    assert.ok(!init.schema.groups.some(group=>group.key==='calculadora'));
-    assert.equal(init.schema.groups.find(group=>group.key==='ventajas').label,'Diferenciadores de la empresa');
+    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','electricas','banner','industriales','suministros','cotizador','contacto','pie','seo']);
+    const group=key=>init.schema.groups.find(g=>g.key===key);
+    assert.equal(group('banner').label,'Experiencia');
+    assert.equal(group('contacto').label,'WhatsApp flotante');
+    assert.deepEqual(group('contacto').fields.map(f=>f.key),['contacto-2.1','contacto-2.2','contacto-2.3','contacto-2.4']);
+    assert.deepEqual(group('contacto').collections,[]);
+    for(const key of ['navegacion-1.12','navegacion-1.13','navegacion-1.14','navegacion-1.15','navegacion-2.11','navegacion-2.12','navegacion-2.15','navegacion-2.16']) {
+      assert.ok(!group('navegacion').fields.some(f=>f.key===key));
+    }
+    for(const key of ['pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible','pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13']) {
+      assert.ok(!group('pie').fields.some(f=>f.key===key));
+    }
+    assert.ok(group('navegacion').fields.some(f=>f.key==='nav.storeHref'));
+    assert.ok(group('pie').fields.some(f=>f.key==='pie-1.16'));
+    assert.equal(group('suministros').collections[0].key,'suministros');
     assert.equal(init.draft.fields['calc.visible'],true);
     assert.equal(init.draft.fields['ventajas.visible'],false);
     const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';
@@ -39,6 +52,8 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:1})})).status,200);
     const public2=await(await response('/ingenieria/api/contenido')).json();
     assert.equal(public2.content.collections.electricas[0].title,'Servicio editado');
+    assert.deepEqual(public2.content.collections.ventajas,init.published.collections.ventajas);
+    assert.equal(public2.content.fields['ventajas.visible'],false);
     const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aK2sAAAAASUVORK5CYII=','base64');
     const bad=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:'not a png'});
     assert.equal(bad.status,400);

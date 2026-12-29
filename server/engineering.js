@@ -3,8 +3,29 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {schema,defaults,createMysqlStore,ValidationError}=require('./store');
-// El piloto sigue disponible en el código, pero no se ofrece en el editor durante la pausa.
-const editorSchema={...schema,groups:schema.groups.filter(group=>group.key!=='calculadora')};
+// El editor refleja exclusivamente el diseño aprobado. El esquema completo
+// conserva el contenido histórico para no alterar borradores ni publicaciones.
+const archivedFields=new Set([
+  'navegacion-1.12','navegacion-1.13','navegacion-1.14','navegacion-1.15',
+  'navegacion-2.11','navegacion-2.12','navegacion-2.15','navegacion-2.16',
+  'pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible',
+  'pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13'
+]);
+const whatsappLabels={
+  'contacto-2.1':'Título de la ventana',
+  'contacto-2.2':'Enlace de WhatsApp',
+  'contacto-2.3':'Título del mensaje de contacto',
+  'contacto-2.4':'Descripción del mensaje de contacto'
+};
+const editorSchema={...schema,groups:schema.groups
+  .filter(group=>!['ventajas','calculadora'].includes(group.key))
+  .map(group=>{
+    if(group.key==='contacto')return {...group,label:'WhatsApp flotante',
+      fields:group.fields.filter(f=>Object.hasOwn(whatsappLabels,f.key))
+        .map(f=>({...f,label:whatsappLabels[f.key]})),collections:[]};
+    return {...group,label:group.key==='banner'?'Experiencia':group.label,
+      fields:group.fields.filter(f=>!archivedFields.has(f.key))};
+  })};
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
@@ -39,7 +60,7 @@ function imageType(buffer){
   return null;
 }
 function editorMarkup(csrf){
-  return '<link rel="stylesheet" href="/ingenieria/admin/admin.css"><section id="rt-ingenieria-admin" data-csrf="'+safeHtml(csrf)+'" data-api="/admin/ingenieria/api" data-landing="/ingenieria/"><div class="rt-admin-loading">Cargando editor de Ingeniería…</div></section><script src="/ingenieria/admin/admin.js?v=20261229-2" defer></script>';
+  return '<link rel="stylesheet" href="/ingenieria/admin/admin.css"><section id="rt-ingenieria-admin" data-csrf="'+safeHtml(csrf)+'" data-api="/admin/ingenieria/api" data-landing="/ingenieria/"><div class="rt-admin-loading">Cargando editor de Ingeniería…</div></section><script src="/ingenieria/admin/admin.js?v=20261229-3" defer></script>';
 }
 function adminPage(csrf){
   return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingeniería | RT POWER · Admin</title><link rel="stylesheet" href="/ingenieria/admin/admin.css"></head><body class="rt-admin-standalone"><header class="rt-admin-top"><strong>RT POWER <span>Administración</span></strong><a href="/admin/logout">Salir</a></header><main>'+editorMarkup(csrf)+'</main></body></html>';
