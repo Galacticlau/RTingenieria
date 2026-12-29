@@ -3,6 +3,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const {schema,defaults,createMysqlStore,ValidationError}=require('./store');
+// El piloto sigue disponible en el código, pero no se ofrece en el editor durante la pausa.
+const editorSchema={...schema,groups:schema.groups.filter(group=>group.key!=='calculadora')};
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
@@ -37,7 +39,7 @@ function imageType(buffer){
   return null;
 }
 function editorMarkup(csrf){
-  return '<link rel="stylesheet" href="/ingenieria/admin/admin.css"><section id="rt-ingenieria-admin" data-csrf="'+safeHtml(csrf)+'" data-api="/admin/ingenieria/api" data-landing="/ingenieria/"><div class="rt-admin-loading">Cargando editor de Ingeniería…</div></section><script src="/ingenieria/admin/admin.js" defer></script>';
+  return '<link rel="stylesheet" href="/ingenieria/admin/admin.css"><section id="rt-ingenieria-admin" data-csrf="'+safeHtml(csrf)+'" data-api="/admin/ingenieria/api" data-landing="/ingenieria/"><div class="rt-admin-loading">Cargando editor de Ingeniería…</div></section><script src="/ingenieria/admin/admin.js?v=20261229-2" defer></script>';
 }
 function adminPage(csrf){
   return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingeniería | RT POWER · Admin</title><link rel="stylesheet" href="/ingenieria/admin/admin.css"></head><body class="rt-admin-standalone"><header class="rt-admin-top"><strong>RT POWER <span>Administración</span></strong><a href="/admin/logout">Salir</a></header><main>'+editorMarkup(csrf)+'</main></body></html>';
@@ -80,7 +82,7 @@ function createEngineeringModule({store,mediaRoot,isAdmin,getCsrf,checkCsrf}){
       if(!isAdmin(req))return json(res,401,{error:'Inicia sesión como administrador.'});
       const p=new URL(req.url,'http://localhost').pathname;
       if(req.method==='GET'&&p==='/api'){
-        const state=await store.get();return json(res,200,{...state,schema,defaults,csrf:getCsrf(req,res)});
+        const state=await store.get();return json(res,200,{...state,schema:editorSchema,defaults,csrf:getCsrf(req,res)});
       }
       if(req.method==='GET'&&(p==='/'||p==='')){res.setHeader('Cache-Control','no-store');return reply(res,200,adminPage(getCsrf(req,res)),MIME['.html']);}
       if(!['POST','PUT'].includes(req.method)){if(next)return next();return reply(res,405,'Método no permitido');}

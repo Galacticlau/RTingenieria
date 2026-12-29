@@ -23,6 +23,10 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaciÃ³n e imÃ
     const headers={cookie,origin:base,'Content-Type':'application/json'};
     const init=await(await response('/admin/ingenieria/api',{headers})).json();
     assert.ok(init.csrf);assert.equal(init.revision,0);
+    assert.ok(!init.schema.groups.some(group=>group.key==='calculadora'));
+    assert.equal(init.schema.groups.find(group=>group.key==='ventajas').label,'Diferenciadores de la empresa');
+    assert.equal(init.draft.fields['calc.visible'],true);
+    assert.equal(init.draft.fields['ventajas.visible'],false);
     const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';
     const body=JSON.stringify({revision:0,content:draft});
     assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body})).status,403);

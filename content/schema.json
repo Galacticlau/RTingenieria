@@ -594,11 +594,11 @@
     },
     {
       "key": "ventajas",
-      "label": "Ventajas",
+      "label": "Diferenciadores de la empresa",
       "fields": [
         {
           "key": "ventajas.visible",
-          "label": "Mostrar sección",
+          "label": "Mostrar sección de diferenciadores en la página",
           "kind": "boolean"
         },
         {

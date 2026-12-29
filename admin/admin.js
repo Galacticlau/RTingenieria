@@ -71,6 +71,7 @@
     const group=baseSchema.groups.find(x=>x.key===active);contentNode.replaceChildren();
     root.querySelectorAll('.rt-section-link').forEach(b=>{const selected=b.dataset.section===active;b.classList.toggle('rt-active',selected);b.setAttribute('aria-current',selected?'page':'false');});
     const title=el('div','rt-section-title');title.append(el('h2','',group.label));
+    if(group.key==='ventajas')title.append(el('p','rt-note','Esta sección es opcional y está oculta por defecto. Corresponde al bloque «Un solo equipo para diferentes necesidades»: certificación SEC, evaluación técnica, diseño, soporte y documentación. Solo aparece en la página si activas Mostrar sección de diferenciadores y publicas los cambios.'));
     if(group.key==='suministros')title.append(el('p','rt-note','Edita las fotos, títulos y descripciones; el circuito se adapta al número y orden de las tarjetas visibles.'));
     if(group.key==='cotizador')title.append(el('p','rt-note','Estos canales se usan para generar el mensaje rápido y las solicitudes de cotización. Las demás vías de contacto se editan en Contacto y Navegación.'));
     contentNode.append(title);
