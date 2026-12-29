@@ -1,0 +1,40 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const os=require('node:os');
+const path=require('node:path');
+const {calculate,defaults}=require('../js/calculo-sincrono');
+const {initial,createFileStore}=require('../server/store');
+
+test('ME-07: relación 120 f/p y valores de ejemplo',()=>{
+  assert.equal(calculate(defaults.frequency,defaults.poles).rpm,1500);
+  assert.equal(calculate(60,4).rpm,1800);
+  assert.equal(calculate(50,2).rpm,3000);
+  assert.equal(calculate(50,8).rpm,750);
+  assert.equal(calculate(50,100).rpm,60);
+  assert.equal(calculate(0.000001,100).rpm,0.0000012);
+  assert.equal(calculate(50,6).numerator,6000);
+});
+test('ME-07: rechaza campos vacíos, infinitos, frecuencia no positiva y polos no pares',()=>{
+  for(const frequency of ['',0,-50,Infinity,NaN,Number.MAX_VALUE])assert.equal(calculate(frequency,4).ok,false);
+  for(const poles of ['',0,-2,2.5,3,101,102,Infinity])assert.equal(calculate(50,poles).ok,false);
+});
+test('CMS: carga registros previos al piloto sin perder cambios ni revisiones',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'rt-calc-'));
+  try{
+    const file=path.join(dir,'data.json');
+    const before=initial();before.revision=7;before.publishedRevision=4;
+    for(const key of ['draft','published'])for(const f of Object.keys(before[key].fields))if(f.startsWith('calc.'))delete before[key].fields[f];
+    before.draft.collections.electricas[0].title='Editado antes';
+    await fs.writeFile(file,JSON.stringify(before));
+    const store=createFileStore(file),state=await store.get();
+    assert.equal(state.revision,7);assert.equal(state.publishedRevision,4);
+    assert.equal(state.draft.collections.electricas[0].title,'Editado antes');
+    assert.equal(state.published.fields['calc.visible'],true);
+    state.draft.fields['calc.question']='Pregunta editada';
+    await store.write(7,'draft',state.draft);
+    assert.notEqual((await store.get()).published.fields['calc.question'],'Pregunta editada');
+    await store.write(8,'publish');
+    assert.equal((await store.get()).published.fields['calc.question'],'Pregunta editada');
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});

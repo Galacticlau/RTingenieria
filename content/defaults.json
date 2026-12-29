@@ -1,0 +1,608 @@
+{
+  "fields": {
+    "navegacion-1.1": "#inicio",
+    "navegacion-1.2": "RT",
+    "navegacion-1.3": "POWER",
+    "navegacion-1.4": "Ingeniería y Servicios",
+    "navegacion-1.5": "#soluciones-electricas",
+    "navegacion-1.6": "Soluciones Eléctricas",
+    "navegacion-1.7": "CEN",
+    "navegacion-1.8": "#soluciones-industriales",
+    "navegacion-1.9": "Soluciones Industriales",
+    "navegacion-1.10": "#suministros",
+    "navegacion-1.11": "Suministros",
+    "navegacion-1.12": "#ventajas",
+    "navegacion-1.13": "Ventajas",
+    "navegacion-1.14": "#contacto",
+    "navegacion-1.15": "Contacto",
+    "navegacion-1.16": "#cotizador",
+    "navegacion-1.17": "Cotizar Proyecto",
+    "navegacion-2.1": "RT",
+    "navegacion-2.2": "POWER",
+    "navegacion-2.3": "Ingeniería y Servicios",
+    "navegacion-2.4": "#soluciones-electricas",
+    "navegacion-2.5": "Soluciones Eléctricas & CEN",
+    "navegacion-2.6": "Destacado",
+    "navegacion-2.7": "#soluciones-industriales",
+    "navegacion-2.8": "Soluciones Industriales",
+    "navegacion-2.9": "#suministros",
+    "navegacion-2.10": "Suministros y Ferretería Técnica",
+    "navegacion-2.11": "#ventajas",
+    "navegacion-2.12": "Nuestras Ventajas (SEC A)",
+    "navegacion-2.13": "#cotizador",
+    "navegacion-2.14": "Cotizador de Proyectos",
+    "navegacion-2.15": "#contacto",
+    "navegacion-2.16": "Contacto Directo",
+    "navegacion-2.17": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20t%C3%A9cnica.",
+    "navegacion-2.18": "WhatsApp Área Comercial (Elizabeth)",
+    "navegacion-2.19": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20comercial.",
+    "navegacion-2.20": "WhatsApp Área Comercial (Elizabeth)",
+    "electricas-1.1": "Nuestra especialidad",
+    "electricas-1.2": "Soluciones Eléctricas &",
+    "electricas-1.3": "Sector Energético",
+    "electricas-1.4": "En RT POWER desarrollamos soluciones para proyectos",
+    "electricas-1.5": "PMGD y Netbilling",
+    "electricas-1.6": ", alineadas con los requerimientos técnicos y normativos del",
+    "electricas-1.7": "Coordinador Eléctrico Nacional (CEN)",
+    "electricas-1.8": ".",
+    "electricas.visible": true,
+    "banner-1.1": "⚡ Soporte Integral en Terreno y Remoto",
+    "banner-1.2": "Contamos con especialistas preparados para evaluar, implementar y dar cumplimiento a las nuevas exigencias del CEN.",
+    "banner-1.3": "Evita sanciones y retrasos en la conexión de tu central. Agendamos levantamientos técnicos inmediatos en todo Chile.",
+    "banner-1.4": "#contacto",
+    "banner-1.5": "Solicitar Evaluación Técnica",
+    "banner-1.6": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20evaluar%20un%20proyecto%20el%C3%A9ctrico%20en%20terreno.",
+    "banner-1.7": "Hablar con el Área Comercial",
+    "banner.visible": true,
+    "banner.image": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=80",
+    "industriales-1.1": "Control y Automatización",
+    "industriales-1.2": "Control y automatización",
+    "industriales-1.3": "para que su proceso funcione mejor.",
+    "industriales-1.4": "Diseñamos, integramos y mejoramos sistemas eléctricos y de control para operaciones",
+    "industriales-1.5": "industriales, agrícolas y productivas",
+    "industriales-1.6": ".",
+    "industriales-1.7": "Partimos por entender el problema y desarrollamos una solución técnica que pueda implementarse y mantenerse en el tiempo.",
+    "industriales-1.8": "Desde una mejora puntual hasta una solución completa",
+    "industriales-1.9": "Nos adaptamos a la infraestructura, operación y nivel tecnológico de cada empresa.",
+    "industriales-1.10": "#cotizador",
+    "industriales-1.11": "Evaluar una necesidad",
+    "industriales.visible": true,
+    "suministros-1.1": "Ferretería y Suministro Especializado",
+    "suministros-1.2": "Abastecimiento pensado para la",
+    "suministros-1.3": "continuidad operacional",
+    "suministros-1.4": "Podemos responder a una compra puntual o desarrollar una estrategia de suministro para materiales de uso frecuente y repuestos críticos.",
+    "suministros-1.5": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20quisiera%20enviar%20un%20requerimiento%20de%20suministros.",
+    "suministros-1.6": "Enviar requerimiento",
+    "suministros-1.7": "Más que vender productos, buscamos la alternativa correcta y coordinamos el suministro con respaldo técnico.",
+    "suministros.visible": true,
+    "ventajas-1.1": "Diferenciadores Clave",
+    "ventajas-1.2": "Un solo equipo para",
+    "ventajas-1.3": "diferentes necesidades",
+    "ventajas-1.4": "Ingeniería que conecta. Soluciones que impulsan.",
+    "ventajas-1.5": "En RT POWER combinamos la rigurosidad técnica de los estándares eléctricos chilenos con la agilidad y cercanía que tu empresa necesita.",
+    "ventajas-1.6": "Certificación SEC Clase A",
+    "ventajas-1.7": "Máxima categoría regulatoria para proyectos de alta complejidad",
+    "ventajas-1.8": "#contacto",
+    "ventajas-1.9": "Conversemos sobre tu próximo proyecto",
+    "ventajas.visible": false,
+    "cotizador-1.1": "Asistente de Cotización Rápida",
+    "cotizador-1.2": "Cotiza tu Proyecto en",
+    "cotizador-1.3": "1 Minuto",
+    "cotizador-1.4": "Selecciona el tipo de solución eléctrica o industrial que necesitas. Puedes enviar la solicitud directamente a WhatsApp o por correo formal.",
+    "cotizador-1.5": "Área requerida *",
+    "cotizador-1.6": "Tu Nombre *",
+    "cotizador-1.7": "Ej: Roberto Valenzuela",
+    "cotizador-1.8": "Teléfono / WhatsApp *",
+    "cotizador-1.9": "Ej: +56 9 1234 5678",
+    "cotizador-1.10": "Correo Electrónico *",
+    "cotizador-1.11": "Ej: r.valenzuela@empresa.cl",
+    "cotizador-1.12": "Vista Previa del Mensaje",
+    "cotizador-1.13": "Auto-generado",
+    "cotizador-1.14": "Enviar Cotización por WhatsApp",
+    "cotizador-1.15": "Abrir Gmail",
+    "cotizador-1.16": "Outlook / Hotmail",
+    "cotizador-1.17": "🔒 Tus datos serán tratados con estricta confidencialidad por el equipo de RT POWER.",
+    "cotizador.visible": true,
+    "contact.whatsapp": "56942584408",
+    "contact.email": "elisabet.tobar@rtpower.cl",
+    "contacto-1.1": "Canales Oficiales",
+    "contacto-1.2": "Conversemos Sobre tu",
+    "contacto-1.3": "Próximo Proyecto",
+    "contacto-1.4": "Atención técnica y comercial directa. Solicita una evaluación técnica, agenda una visita en terreno o envíanos tu requerimiento.",
+    "contacto-1.5": "Envíanos un mensaje rápido",
+    "contacto-1.6": "Te responderemos a la brevedad con la asesoría requerida.",
+    "contacto-1.7": "Nombre completo",
+    "contacto-1.8": "Correo electrónico",
+    "contacto-1.9": "Teléfono",
+    "contacto-1.10": "¿En qué te podemos ayudar? (Ej: Evaluación técnica para central PMGD o mantenimiento de tableros)",
+    "contacto-1.11": "Se abrió WhatsApp para que puedas revisar y enviar tu mensaje.",
+    "contacto-1.12": "Abrir mensaje en WhatsApp",
+    "contacto-2.1": "WhatsApp RT POWER",
+    "contacto-2.2": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20asesor%C3%ADa%20t%C3%A9cnica%20sobre%20soluciones%20el%C3%A9ctricas.",
+    "contacto-2.3": "¡Contáctate con nosotros!",
+    "contacto-2.4": "Cuéntanos qué necesitas y nuestro equipo te responderá a la brevedad.",
+    "contacto-2.5": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20una%20cotizaci%C3%B3n%20comercial%20de%20RT%20POWER.",
+    "contacto-2.6": "Área Comercial (Elizabeth Tobar)",
+    "contacto-2.7": "Cotizaciones, listas de suministros y compras",
+    "contacto.visible": false,
+    "contacto.whatsappSegundo": false,
+    "pie-1.1": "RT",
+    "pie-1.2": "POWER",
+    "pie-1.3": "Ingeniería y Servicios",
+    "pie-1.4": "Empresa chilena dedicada a ingeniería, servicios y productos eléctricos para el sector energético, industrias y profesionales de la electricidad.",
+    "pie-1.5": "SEC CLASE A",
+    "pie-1.6": "NORMATIVA CEN",
+    "pie-1.7": "Soluciones Eléctricas",
+    "pie-1.8": "Automatización & Control",
+    "pie-1.9": "Contacto Directo",
+    "pie-1.10": "Área Comercial:",
+    "pie-1.11": "tel:+56942584408",
+    "pie-1.12": "+56 9 6814 15257",
+    "pie-1.13": "elisabet.tobar@rtpower.cl",
+    "pie-1.14": "Área Comercial:",
+    "pie-1.15": "tel:+56942584408",
+    "pie-1.16": "+56 9 4258 4408",
+    "pie-1.17": "elisabet.tobar@rtpower.cl",
+    "pie-1.18": "https://www.rtpower.cl",
+    "pie-1.19": "www.rtpower.cl",
+    "pie-1.20": "© 2026 RT POWER SpA. Todos los derechos reservados.",
+    "pie-1.21": "#inicio",
+    "pie-1.22": "Volver arriba ↑",
+    "pie.resumenVisible": false,
+    "pie.sellosVisible": false,
+    "pie.contactoExtraVisible": false,
+    "seo.1": "RT POWER | Ingeniería, Servicios y Soluciones Eléctricas",
+    "seo.2": "RT POWER es una empresa chilena dedicada a ingeniería, servicios y productos eléctricos para el sector energético, industrias y profesionales de la electricidad. Especialistas en PMGD, normativa CEN y automatización.",
+    "seo.3": "RT POWER, soluciones eléctricas, PMGD, Netbilling, CEN, SITR, SLRP, PMU, sincronización horaria, tableros eléctricos, SEC Clase A, ingeniería eléctrica Chile, VIR ingeniería",
+    "seo.4": "RT POWER | Energía, Ingeniería e Innovación Eléctrica",
+    "seo.5": "Soluciones integrales en generación, transmisión y distribución de energía. Certificación SEC Clase A y cumplimiento normativo CEN.",
+    "seo.6": "https://www.rtpower.cl",
+    "calc.visible": true,
+    "calc.nav": "Calculadoras",
+    "calc.title": "Velocidad síncrona",
+    "calc.question": "¿A qué velocidad gira el campo magnético de un motor eléctrico?",
+    "calc.frequencyHelp": "Es el número de ciclos eléctricos por segundo. Consulta la frecuencia nominal en la documentación o placa del motor; si se alimenta mediante un variador, utiliza la frecuencia efectiva correspondiente al caso estudiado.",
+    "calc.polesHelp": "Describe la configuración de polos magnéticos del estator. Es un número entero y par; busca este dato en la ficha técnica o documentación del fabricante. No es la cantidad de fases.",
+    "calc.interpretation": "La velocidad calculada corresponde al campo magnético giratorio. En un motor de inducción que entrega par, la velocidad del rotor normalmente es menor.",
+    "calc.scope": "Modelo de velocidad síncrona en máquinas convencionales de corriente alterna. No calcula el deslizamiento ni la velocidad real del rotor.",
+    "calc.explore": "A igual frecuencia, una mayor cantidad de polos implica una menor velocidad síncrona.",
+    "calc.fundamentals": "En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p."
+  },
+  "collections": {
+    "electricas": [
+      {
+        "title": "PMGD y Netbilling",
+        "description": "Ingeniería, conexión, telemedida y cumplimiento normativo para proyectos de generación distribuida.",
+        "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+        "alt": "Proyecto PMGD y Netbilling",
+        "backTitle": "Soluciones Integrales para PMGD y Netbilling",
+        "backDescription": "Desarrollamos soluciones técnicas llave en mano para Pequeños Medios de Generación Distribuida (PMGD) y sistemas Netbilling, asegurando el estricto cumplimiento de los estándares exigidos por el Coordinador Eléctrico Nacional.",
+        "bullets": [
+          "Diseño e ingeniería de conexión conforme a la Norma Técnica de Conexión y Operación (NTCO).",
+          "Integración de protecciones eléctricas, reconectadores y celdas de media tensión.",
+          "Sistemas de telemedida y comunicación hacia centros de control y distribuidoras.",
+          "Tramitación y declaración SEC con Ingenieros Certificados Clase A."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-1",
+        "template": "electricas-1",
+        "visible": true
+      },
+      {
+        "title": "SITR (Tiempo Real CEN)",
+        "description": "Integración y transmisión continua de datos al CEN mediante protocolos homologados (DNP3, ICCP, 104).",
+        "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+        "alt": "SITR tiempo real CEN",
+        "backTitle": "SITR - Sistema de Información en Tiempo Real para el CEN",
+        "backDescription": "Implementación integral de la plataforma de transmisión y monitoreo de datos operativos en tiempo real entre la central de generación o subestación y el Coordinador Eléctrico Nacional (CEN).",
+        "bullets": [
+          "Configuración y enlace mediante protocolos DNP3 TCP/IP, ICCP/TASE.2 o IEC 60870-5-104.",
+          "Integración de RTUs, gateways industriales y switches rugerizados.",
+          "Pruebas de enlace de datos punto a punto en coordinación directa con ingenieros del CEN.",
+          "Redundancia en canales de comunicación mediante fibra óptica, enlaces dedicados o 4G/LTE industrial."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-2",
+        "template": "electricas-2",
+        "visible": true
+      },
+      {
+        "title": "PMU (Phasor Measurement Unit)",
+        "description": "Monitoreo sincronizado de variables fasoriales en tiempo real para análisis de estabilidad del SEN.",
+        "image": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80",
+        "alt": "Medición fasorial PMU",
+        "backTitle": "PMU - Unidades de Medición Fasorial",
+        "backDescription": "Monitoreo sincronizado de fasores de tensión y corriente en tiempo real con alta resolución temporal para análisis dinámico del Sistema Eléctrico Nacional.",
+        "bullets": [
+          "Medición de fasores sincrónicos conforme a la norma IEEE C37.118.",
+          "Integración de concentradores de datos fasoriales locales y transmisión remota.",
+          "Detección temprana de oscilaciones de potencia y perturbaciones en la red.",
+          "Sincronización horaria absoluta vía GPS con precisión de microsegundos."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-3",
+        "template": "electricas-3",
+        "visible": true
+      },
+      {
+        "title": "SLRP (Oscilografías y Registros)",
+        "description": "Acceso remoto y descarga automatizada de eventos y registros COMTRADE para auditorías del CEN.",
+        "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+        "alt": "SLRP oscilografías",
+        "backTitle": "SLRP - Sistema de Lectura Remota de Parámetros y Oscilografías",
+        "backDescription": "Plataforma automatizada que permite al Coordinador Eléctrico Nacional acceder de forma remota y segura a los registros oscilográficos y secuencias de eventos de los relés de protección.",
+        "bullets": [
+          "Descarga y conversión automatizada a formato COMTRADE (IEEE C37.111).",
+          "Conexión segura y encriptada mediante VPN o SSH para auditoría de eventos posteriores a una falla.",
+          "Compatible con relés de marcas líderes como SEL, Siemens, ABB, GE y Schneider.",
+          "Almacenamiento local redundante con respaldo histórico para auditorías regulatorias."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-4",
+        "template": "electricas-4",
+        "visible": true
+      },
+      {
+        "title": "Sincronización Horaria",
+        "description": "Sincronización horaria de alta precisión mediante GPS y protocolos PTP, IRIG-B y NTP para subestaciones.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+        "alt": "Sincronización horaria GPS",
+        "backTitle": "Sincronización Horaria de Alta Precisión (GPS / PTP / IRIG-B)",
+        "backDescription": "Sistemas maestros de sincronización de tiempo mediante receptores satelitales GPS/GNSS para garantizar la concordancia cronológica exacta de todos los relés, PMU y sistemas SCADA.",
+        "bullets": [
+          "Relojes maestros GPS con salidas PTP, IRIG-B y NTP.",
+          "Antenas exteriores de alta ganancia con supresores de transitorios y rayos.",
+          "Garantía de sincronismo temporal para análisis forense de fallas.",
+          "Cumplimiento de las exigencias de tiempo del Coordinador Eléctrico Nacional."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-5",
+        "template": "electricas-5",
+        "visible": true
+      },
+      {
+        "title": "Monitoreo y Control Remoto",
+        "description": "Supervisión y operación remota de interruptores y procesos eléctricos con plataformas SCADA.",
+        "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+        "alt": "Monitoreo y control remoto",
+        "backTitle": "Monitoreo, Control y SCADA Remoto",
+        "backDescription": "Sistemas avanzados de supervisión y control para centrales de generación, plantas solares, subestaciones e industrias con paneles de información en tiempo real.",
+        "bullets": [
+          "Desarrollo de pantallas HMI intuitivas con diagramas unilineales interactivos.",
+          "Control de interruptores, reconectadores, inversores fotovoltaicos y generadores.",
+          "Alarmas tempranas en tiempo real y notificaciones ante eventos críticos.",
+          "Acceso web seguro desde distintos dispositivos para operadores y gerencia técnica."
+        ],
+        "cta": "Solicitar cotización",
+        "id": "electricas-6",
+        "template": "electricas-6",
+        "visible": true
+      }
+    ],
+    "industriales": [
+      {
+        "title": "Diseño de control",
+        "description": "Convertimos una necesidad o idea operacional en una solución de control viable, segura y eficiente.",
+        "image": "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=85",
+        "alt": "Tableros de fuerza y control",
+        "bullets": [
+          "Filosofía y arquitectura de control",
+          "Selección de equipos",
+          "Planos y documentación"
+        ],
+        "id": "industriales-1",
+        "template": "industriales-1",
+        "visible": true
+      },
+      {
+        "title": "Automatización de procesos",
+        "description": "Automatizamos operaciones repetitivas o críticas para mejorar productividad, continuidad y control del proceso.",
+        "image": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85",
+        "alt": "Instrumentación y procesos",
+        "bullets": [
+          "Programación de PLC",
+          "Secuencias, enclavamientos y alarmas",
+          "Integración con equipos existentes"
+        ],
+        "id": "industriales-2",
+        "template": "industriales-2",
+        "visible": true
+      },
+      {
+        "title": "Soluciones integradas de potencia",
+        "description": "Integramos equipos y sistemas eléctricos para distribuir, proteger y controlar la energía de forma confiable.",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+        "alt": "HMI y SCADA industrial",
+        "bullets": [
+          "Tableros de fuerza y control",
+          "Protecciones y maniobras",
+          "Medición y supervisión"
+        ],
+        "id": "industriales-3",
+        "template": "industriales-3",
+        "visible": true
+      },
+      {
+        "title": "Ingeniería inversa",
+        "description": "Analizamos sistemas existentes, recuperamos su lógica y documentación e identificamos mejoras implementables.",
+        "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85",
+        "alt": "Salas de bombas y motores",
+        "bullets": [
+          "Levantamiento de circuitos y señales",
+          "Recuperación de lógicas",
+          "Actualización de planos y respaldos"
+        ],
+        "id": "industriales-4",
+        "template": "industriales-4",
+        "visible": true
+      },
+      {
+        "title": "Mantenimiento industrial",
+        "description": "Diagnosticamos, prevenimos y corregimos fallas para sostener la continuidad operacional de equipos y procesos.",
+        "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=85",
+        "alt": "Mantenimiento y termografía",
+        "bullets": [
+          "Diagnóstico y solución de fallas",
+          "Pruebas funcionales",
+          "Planes preventivos y recomendaciones"
+        ],
+        "id": "industriales-5",
+        "template": "industriales-5",
+        "visible": true
+      }
+    ],
+    "suministros": [
+      {
+        "title": "Venta por volumen",
+        "description": "Abastecimiento para empresas, contratistas, ferreterías y equipos de trabajo con condiciones según cantidad.",
+        "icon": "shopping-cart",
+        "id": "suministros-1",
+        "template": "suministros-1",
+        "visible": true,
+        "image": "assets/suministros/volumen.webp",
+        "alt": ""
+      },
+      {
+        "title": "Herramientas y componentes",
+        "description": "Productos seleccionados para trabajo eléctrico, mantenimiento, montaje y operación industrial.",
+        "icon": "wrench",
+        "id": "suministros-2",
+        "template": "suministros-2",
+        "visible": true,
+        "image": "assets/suministros/herramientas.webp",
+        "alt": ""
+      },
+      {
+        "title": "Componentes certificados",
+        "description": "Suministro de materiales y equipos eléctricos con respaldo técnico y certificaciones aplicables.",
+        "icon": "shield-check",
+        "id": "suministros-3",
+        "template": "suministros-3",
+        "visible": true,
+        "image": "assets/suministros/componentes.webp",
+        "alt": ""
+      },
+      {
+        "title": "Equipos especializados",
+        "description": "Búsqueda y suministro de equipos de control, comunicación, medición y automatización.",
+        "icon": "settings",
+        "id": "suministros-4",
+        "template": "suministros-4",
+        "visible": true,
+        "image": "assets/suministros/equipos.webp",
+        "alt": ""
+      },
+      {
+        "title": "Análisis de repuestos críticos",
+        "description": "Identificamos materiales esenciales y proponemos un stock acorde con la continuidad de su operación.",
+        "icon": "search-check",
+        "id": "suministros-5",
+        "template": "suministros-5",
+        "visible": true,
+        "image": "assets/suministros/repuestos.webp",
+        "alt": ""
+      }
+    ],
+    "ventajas": [
+      {
+        "title": "Evaluación técnica en terreno",
+        "description": "Inspección física y diagnóstico in situ de tus activos.",
+        "id": "ventajas-1",
+        "template": "ventajas-1",
+        "visible": true
+      },
+      {
+        "title": "Diseño e integración a medida",
+        "description": "Soluciones adaptadas a tu infraestructura real.",
+        "id": "ventajas-2",
+        "template": "ventajas-2",
+        "visible": true
+      },
+      {
+        "title": "Puesta en servicio y soporte",
+        "description": "Acompañamiento técnico hasta la operación definitiva.",
+        "id": "ventajas-3",
+        "template": "ventajas-3",
+        "visible": true
+      },
+      {
+        "title": "Ingenieros Multidisciplinarios",
+        "description": "Eléctricos SEC A, Automatización y Software.",
+        "id": "ventajas-4",
+        "template": "ventajas-4",
+        "visible": true
+      },
+      {
+        "title": "Documentación e Ingeniería Final",
+        "description": "Planos as-built, memorias y protocolos completos.",
+        "id": "ventajas-5",
+        "template": "ventajas-5",
+        "visible": true
+      },
+      {
+        "title": "Atención Técnica y Comercial Directa",
+        "description": "Contacto directo con los líderes de proyecto sin demoras.",
+        "id": "ventajas-6",
+        "template": "ventajas-6",
+        "visible": true
+      }
+    ],
+    "areas": [
+      {
+        "title": "Energía",
+        "id": "areas-1",
+        "template": "areas-1",
+        "visible": true
+      },
+      {
+        "title": "Control y automatización industrial",
+        "id": "areas-2",
+        "template": "areas-2",
+        "visible": true
+      },
+      {
+        "title": "Abastecimiento",
+        "id": "areas-3",
+        "template": "areas-3",
+        "visible": true
+      }
+    ],
+    "pie-enlaces-1": [
+      {
+        "title": "Proyectos PMGD & Netbilling",
+        "href": "#soluciones-electricas",
+        "id": "pie-enlaces-1-1",
+        "template": "pie-enlaces-1-1",
+        "visible": true
+      },
+      {
+        "title": "Integración SITR (Tiempo Real)",
+        "href": "#soluciones-electricas",
+        "id": "pie-enlaces-1-2",
+        "template": "pie-enlaces-1-2",
+        "visible": true
+      },
+      {
+        "title": "Medición Fasorial PMU",
+        "href": "#soluciones-electricas",
+        "id": "pie-enlaces-1-3",
+        "template": "pie-enlaces-1-3",
+        "visible": true
+      },
+      {
+        "title": "Descarga SLRP & Oscilografías",
+        "href": "#soluciones-electricas",
+        "id": "pie-enlaces-1-4",
+        "template": "pie-enlaces-1-4",
+        "visible": true
+      },
+      {
+        "title": "Sincronización Horaria GPS",
+        "href": "#soluciones-electricas",
+        "id": "pie-enlaces-1-5",
+        "template": "pie-enlaces-1-5",
+        "visible": true
+      }
+    ],
+    "pie-enlaces-2": [
+      {
+        "title": "Tableros de Fuerza y Control",
+        "href": "#soluciones-industriales",
+        "id": "pie-enlaces-2-1",
+        "template": "pie-enlaces-2-1",
+        "visible": true
+      },
+      {
+        "title": "Instrumentación de Procesos",
+        "href": "#soluciones-industriales",
+        "id": "pie-enlaces-2-2",
+        "template": "pie-enlaces-2-2",
+        "visible": true
+      },
+      {
+        "title": "Desarrollo HMI y SCADA",
+        "href": "#soluciones-industriales",
+        "id": "pie-enlaces-2-3",
+        "template": "pie-enlaces-2-3",
+        "visible": true
+      },
+      {
+        "title": "Salas de Bombas y Motores",
+        "href": "#soluciones-industriales",
+        "id": "pie-enlaces-2-4",
+        "template": "pie-enlaces-2-4",
+        "visible": true
+      },
+      {
+        "title": "Mantenimiento y Termografía",
+        "href": "#soluciones-industriales",
+        "id": "pie-enlaces-2-5",
+        "template": "pie-enlaces-2-5",
+        "visible": true
+      }
+    ],
+    "contactos": [
+      {
+        "title": "Área Comercial",
+        "description": "Soluciones eléctricas, cumplimiento CEN, especificaciones de ingeniería y visitas a terreno.",
+        "name": "Elizabeth Tobar",
+        "badge": "Liderazgo Técnico",
+        "cta": "Contactar a Elizabeth por WhatsApp",
+        "ctaHref": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20te%20contacto%20desde%20la%20web%20rtpower.cl%20para%20una%20consulta%20t%C3%A9cnica.",
+        "icon": "wrench",
+        "email": "elisabet.tobar@rtpower.cl",
+        "emailHref": "mailto:elisabet.tobar@rtpower.cl",
+        "phone": "+56 9 6814 15257",
+        "phoneHref": "tel:+56942584408",
+        "coverage": "",
+        "site": "",
+        "siteHref": "",
+        "schedule": "",
+        "id": "contactos-1",
+        "template": "contactos-1",
+        "visible": true
+      },
+      {
+        "title": "Área Comercial",
+        "description": "Cotizaciones formales, contratos de abastecimiento, órdenes de compra y facturación.",
+        "name": "Elizabeth Tobar",
+        "badge": "Gestión Comercial",
+        "cta": "Contactar a Elizabeth por WhatsApp",
+        "ctaHref": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20te%20contacto%20desde%20la%20web%20rtpower.cl%20para%20una%20cotizaci%C3%B3n%20comercial.",
+        "icon": "briefcase",
+        "email": "elisabet.tobar@rtpower.cl",
+        "emailHref": "mailto:elisabet.tobar@rtpower.cl",
+        "phone": "+56 9 4258 4408",
+        "phoneHref": "tel:+56942584408",
+        "coverage": "",
+        "site": "",
+        "siteHref": "",
+        "schedule": "",
+        "id": "contactos-2",
+        "template": "contactos-2",
+        "visible": true
+      },
+      {
+        "title": "RT POWER Chile",
+        "description": "Servicios en terreno en todo Chile y soporte remoto continuo.",
+        "name": "",
+        "badge": "Cobertura Nacional",
+        "cta": "Abrir Cotizador Online",
+        "ctaHref": "#cotizador",
+        "icon": "globe",
+        "email": "",
+        "emailHref": "",
+        "phone": "",
+        "phoneHref": "",
+        "coverage": "Operaciones en todo el territorio nacional",
+        "site": "www.rtpower.cl",
+        "siteHref": "https://www.rtpower.cl",
+        "schedule": "Lunes a Viernes: 08:30 a 18:30 hrs",
+        "id": "contactos-3",
+        "template": "contactos-3",
+        "visible": true
+      }
+    ]
+  },
+  "version": 1
+}

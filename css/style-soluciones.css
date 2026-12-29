@@ -330,65 +330,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* La sección de ventajas fue retirada de la navegación y de la vista del sitio. */
-#ventajas,
-a[href="#ventajas"] {
-  display: none !important;
-}
-
-/* Cotizador compacto en escritorio: aprovecha mejor la altura disponible
-   para que el encabezado, formulario y botones queden visibles en una sola pantalla. */
-@media (min-width: 1024px) {
-  #cotizador {
-    min-height: calc(100vh - 5rem);
-    padding-top: 2.5rem !important;
-    padding-bottom: 2rem !important;
-  }
-
-  #cotizador > div > .text-center {
-    margin-bottom: 2rem !important;
-  }
-
-  #cotizador > div > .grid {
-    gap: 1.5rem !important;
-    align-items: stretch !important;
-  }
-
-  #formulario-cotizacion-proyecto {
-    --tw-space-y-reverse: 0;
-  }
-
-  #formulario-cotizacion-proyecto > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 1rem !important;
-  }
-
-  #formulario-cotizacion-proyecto textarea {
-    min-height: 5.25rem;
-  }
-
-  #resumen-cotizacion {
-    max-height: 13rem !important;
-  }
-
-  #cotizador #resumen-cotizacion + div {
-    margin-top: 1rem !important;
-  }
-
-  /* Igualamos visualmente las dos ventanas principales del cotizador. */
-  #cotizador > div > .grid > div:nth-child(2) {
-    height: 100%;
-  }
-
-  #cotizador > div > .grid > div:nth-child(2) > div {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #cotizador > div > .grid > div:nth-child(2) > div > .mt-4.text-center {
-    margin-top: auto !important;
-    padding-top: 1rem;
-  }
-}
+/* Visibilidad editable desde el gestor de Ingeniería. */
 
 /* Navegación desde el menú superior con barra fija.
    La barra se reduce a unos 4.25rem al hacer scroll, por lo que las secciones
@@ -409,8 +351,7 @@ a[href="#ventajas"] {
     min-height: calc(100vh - 4.25rem) !important;
   }
 
-  #suministros,
-  #cotizador {
+  #suministros {
     min-height: calc(100vh - 4.25rem) !important;
   }
 
@@ -422,21 +363,13 @@ a[href="#ventajas"] {
 }
 
 /* Sección de contacto retirada de la vista y de la navegación. */
-#contacto,
-a[href="#contacto"] {
-  display: none !important;
-}
+/* Visibilidad editable desde el gestor de Ingeniería. */
 
 /* Pie de página simplificado: a la izquierda queda solo el logo y
    en contacto se muestra un único dato de Elizabeth Tobar. */
-footer > div > .grid > div:first-child > p,
-footer > div > .grid > div:first-child > div:last-child {
-  display: none !important;
-}
+/* Visibilidad editable desde el gestor de Ingeniería. */
 
-footer > div > .grid > div:last-child ul > li:first-child {
-  display: none !important;
-}
+/* Visibilidad editable desde el gestor de Ingeniería. */
 
 footer > div > .grid > div:last-child ul > li:nth-child(2) {
   padding-top: 0 !important;
@@ -473,7 +406,7 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   justify-content: center !important;
   gap: 0.5rem !important;
   font-weight: 700 !important;
-  font-size: 0 !important;
+  font-size: 0.875rem !important;
   white-space: nowrap;
   box-shadow: 0 1px 2px rgba(2, 8, 23, 0.18);
   transition: all 0.25s ease;
@@ -484,11 +417,7 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   border-color: rgba(56, 189, 248, 0.50) !important;
 }
 
-#barra-navegacion-principal nav a[href="#soluciones-industriales"]::before {
-  content: "Soluciones Industriales";
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
+
 
 #barra-navegacion-principal nav a[href="#soluciones-industriales"]::after {
   content: none !important;
@@ -506,13 +435,10 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   align-items: center !important;
   justify-content: flex-start !important;
   font-weight: 700 !important;
-  font-size: 0 !important;
+  font-size: 1rem !important;
 }
 
-#menu-movil nav a[href="#soluciones-industriales"]::before {
-  content: "Soluciones Industriales";
-  font-size: 1rem;
-}
+
 
 #menu-movil nav a[href="#soluciones-industriales"]::after {
   content: none !important;
@@ -528,19 +454,11 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
 }
 
 /* Selector flotante de WhatsApp simplificado a una sola opción. */
-#selector-whatsapp > div:first-child > span > span {
-  font-size: 0 !important;
-}
 
-#selector-whatsapp > div:first-child > span > span::after {
-  content: "WhatsApp RT POWER";
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
 
-#selector-whatsapp > .space-y-2 > a:nth-child(2) {
-  display: none !important;
-}
+
+
+
 
 #selector-whatsapp > .space-y-2 > a:first-child {
   padding: 1rem !important;
@@ -553,12 +471,9 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   background: rgba(16, 185, 129, 0.08) !important;
 }
 
-#selector-whatsapp > .space-y-2 > a:first-child > * {
-  display: none !important;
-}
 
-#selector-whatsapp > .space-y-2 > a:first-child::before {
-  content: "¡Contáctate con nosotros!";
+
+#selector-whatsapp .rt-wsp-title {
   display: block;
   color: #34d399;
   font-size: 0.875rem;
@@ -567,8 +482,7 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   margin-bottom: 0.35rem;
 }
 
-#selector-whatsapp > .space-y-2 > a:first-child::after {
-  content: "Cuéntanos qué necesitas y nuestro equipo te responderá a la brevedad.";
+#selector-whatsapp .rt-wsp-description {
   display: block;
   color: #94a3b8;
   font-size: 0.75rem;
@@ -792,3 +706,4 @@ footer {
     background: #f8fafc !important;
   }
 }
+

@@ -1,0 +1,1340 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "key": "navegacion",
+      "label": "Navegación y marca",
+      "fields": [
+        {
+          "key": "navegacion-1.1",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.2",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.4",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.5",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.6",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.7",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.8",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.9",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.10",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.11",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.12",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.13",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.14",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.15",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-1.16",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-1.17",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.2",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.4",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.5",
+          "label": "Texto complementario",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.6",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.7",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.8",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.9",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.10",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.11",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.12",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.13",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.14",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.15",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.16",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.17",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.18",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "navegacion-2.19",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "navegacion-2.20",
+          "label": "Texto",
+          "kind": "text"
+        }
+      ],
+      "collections": []
+    },
+    {
+      "key": "electricas",
+      "label": "Soluciones eléctricas",
+      "fields": [
+        {
+          "key": "electricas.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "electricas-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.2",
+          "label": "Título",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.4",
+          "label": "Descripción",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.5",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.6",
+          "label": "Texto complementario",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.7",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "electricas-1.8",
+          "label": "Texto complementario",
+          "kind": "text"
+        }
+      ],
+      "collections": [
+        {
+          "key": "electricas",
+          "label": "Tarjetas reversibles",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Descripción breve",
+              "kind": "textarea"
+            },
+            {
+              "key": "image",
+              "label": "Fotografía",
+              "kind": "image"
+            },
+            {
+              "key": "alt",
+              "label": "Texto alternativo de la imagen",
+              "kind": "text"
+            },
+            {
+              "key": "backTitle",
+              "label": "Título del reverso",
+              "kind": "text"
+            },
+            {
+              "key": "backDescription",
+              "label": "Información del reverso",
+              "kind": "textarea"
+            },
+            {
+              "key": "bullets",
+              "label": "Detalles técnicos (uno por línea)",
+              "kind": "list"
+            },
+            {
+              "key": "cta",
+              "label": "Texto del botón",
+              "kind": "text"
+            }
+          ],
+          "templates": [
+            {
+              "key": "electricas-1",
+              "label": "PMGD y Netbilling"
+            },
+            {
+              "key": "electricas-2",
+              "label": "SITR (Tiempo Real CEN)"
+            },
+            {
+              "key": "electricas-3",
+              "label": "PMU (Phasor Measurement Unit)"
+            },
+            {
+              "key": "electricas-4",
+              "label": "SLRP (Oscilografías y Registros)"
+            },
+            {
+              "key": "electricas-5",
+              "label": "Sincronización Horaria"
+            },
+            {
+              "key": "electricas-6",
+              "label": "Monitoreo y Control Remoto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "banner",
+      "label": "Banner técnico",
+      "fields": [
+        {
+          "key": "banner.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "banner-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "banner-1.2",
+          "label": "Título",
+          "kind": "textarea"
+        },
+        {
+          "key": "banner-1.3",
+          "label": "Descripción",
+          "kind": "textarea"
+        },
+        {
+          "key": "banner-1.4",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "banner-1.5",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "banner-1.6",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "banner-1.7",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "banner.image",
+          "label": "Fotografía de fondo del banner",
+          "kind": "image"
+        }
+      ],
+      "collections": []
+    },
+    {
+      "key": "industriales",
+      "label": "Soluciones industriales",
+      "fields": [
+        {
+          "key": "industriales.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "industriales-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.2",
+          "label": "Título",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.4",
+          "label": "Descripción",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.5",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.6",
+          "label": "Texto complementario",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.7",
+          "label": "Descripción",
+          "kind": "textarea"
+        },
+        {
+          "key": "industriales-1.8",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.9",
+          "label": "Descripción",
+          "kind": "text"
+        },
+        {
+          "key": "industriales-1.10",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "industriales-1.11",
+          "label": "Texto",
+          "kind": "text"
+        }
+      ],
+      "collections": [
+        {
+          "key": "industriales",
+          "label": "Tarjetas de soluciones industriales",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Descripción breve",
+              "kind": "textarea"
+            },
+            {
+              "key": "image",
+              "label": "Fotografía",
+              "kind": "image"
+            },
+            {
+              "key": "alt",
+              "label": "Texto alternativo de la imagen",
+              "kind": "text"
+            },
+            {
+              "key": "bullets",
+              "label": "Detalles (uno por línea)",
+              "kind": "list"
+            }
+          ],
+          "templates": [
+            {
+              "key": "industriales-1",
+              "label": "Diseño de control"
+            },
+            {
+              "key": "industriales-2",
+              "label": "Automatización de procesos"
+            },
+            {
+              "key": "industriales-3",
+              "label": "Soluciones integradas de potencia"
+            },
+            {
+              "key": "industriales-4",
+              "label": "Ingeniería inversa"
+            },
+            {
+              "key": "industriales-5",
+              "label": "Mantenimiento industrial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "suministros",
+      "label": "Abastecimiento",
+      "fields": [
+        {
+          "key": "suministros.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "suministros-1.1",
+          "label": "Texto superior",
+          "kind": "text"
+        },
+        {
+          "key": "suministros-1.2",
+          "label": "Título (primera línea)",
+          "kind": "text"
+        },
+        {
+          "key": "suministros-1.3",
+          "label": "Texto dentro del marco luminoso",
+          "kind": "text"
+        },
+        {
+          "key": "suministros-1.4",
+          "label": "Descripción ampliada al desplegar",
+          "kind": "textarea"
+        },
+        {
+          "key": "suministros-1.5",
+          "label": "Destino del botón",
+          "kind": "url"
+        },
+        {
+          "key": "suministros-1.6",
+          "label": "Texto del botón",
+          "kind": "text"
+        },
+        {
+          "key": "suministros-1.7",
+          "label": "Texto de cierre",
+          "kind": "textarea"
+        }
+      ],
+      "collections": [
+        {
+          "key": "suministros",
+          "label": "Tarjetas conectadas de Abastecimiento",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Descripción al abrir la tarjeta",
+              "kind": "textarea"
+            },
+            {
+              "key": "image",
+              "label": "Fotografía de la tarjeta",
+              "kind": "image"
+            },
+            {
+              "key": "alt",
+              "label": "Descripción alternativa de la foto (opcional)",
+              "kind": "text"
+            },
+            {
+              "key": "icon",
+              "label": "Icono de respaldo si falta la fotografía",
+              "kind": "icon"
+            }
+          ],
+          "templates": [
+            {
+              "key": "suministros-1",
+              "label": "Venta por volumen"
+            },
+            {
+              "key": "suministros-2",
+              "label": "Herramientas y componentes"
+            },
+            {
+              "key": "suministros-3",
+              "label": "Componentes certificados"
+            },
+            {
+              "key": "suministros-4",
+              "label": "Equipos especializados"
+            },
+            {
+              "key": "suministros-5",
+              "label": "Análisis de repuestos críticos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ventajas",
+      "label": "Ventajas",
+      "fields": [
+        {
+          "key": "ventajas.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "ventajas-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.2",
+          "label": "Título",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.4",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.5",
+          "label": "Texto complementario",
+          "kind": "textarea"
+        },
+        {
+          "key": "ventajas-1.6",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.7",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "ventajas-1.8",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "ventajas-1.9",
+          "label": "Texto",
+          "kind": "text"
+        }
+      ],
+      "collections": [
+        {
+          "key": "ventajas",
+          "label": "Tarjetas de ventajas",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Descripción",
+              "kind": "textarea"
+            }
+          ],
+          "templates": [
+            {
+              "key": "ventajas-1",
+              "label": "Evaluación técnica en terreno"
+            },
+            {
+              "key": "ventajas-2",
+              "label": "Diseño e integración a medida"
+            },
+            {
+              "key": "ventajas-3",
+              "label": "Puesta en servicio y soporte"
+            },
+            {
+              "key": "ventajas-4",
+              "label": "Ingenieros Multidisciplinarios"
+            },
+            {
+              "key": "ventajas-5",
+              "label": "Documentación e Ingeniería Final"
+            },
+            {
+              "key": "ventajas-6",
+              "label": "Atención Técnica y Comercial Directa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cotizador",
+      "label": "Cotizador",
+      "fields": [
+        {
+          "key": "cotizador.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "cotizador-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.2",
+          "label": "Título",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.4",
+          "label": "Descripción",
+          "kind": "textarea"
+        },
+        {
+          "key": "cotizador-1.5",
+          "label": "Etiqueta de formulario",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.6",
+          "label": "Etiqueta de formulario",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.7",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.8",
+          "label": "Etiqueta de formulario",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.9",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.10",
+          "label": "Etiqueta de formulario",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.11",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.12",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.13",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.14",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.15",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.16",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "cotizador-1.17",
+          "label": "Descripción",
+          "kind": "text"
+        },
+        {
+          "key": "contact.whatsapp",
+          "label": "Destino WhatsApp del cotizador y mensaje rápido (código de país y número, sin +)",
+          "kind": "phone"
+        },
+        {
+          "key": "contact.email",
+          "label": "Destino Gmail y Outlook del cotizador",
+          "kind": "email"
+        }
+      ],
+      "collections": [
+        {
+          "key": "areas",
+          "label": "Áreas que ofrece el cotizador",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Nombre del área",
+              "kind": "text"
+            }
+          ],
+          "templates": [
+            {
+              "key": "areas-1",
+              "label": "Energía"
+            },
+            {
+              "key": "areas-2",
+              "label": "Control y automatización industrial"
+            },
+            {
+              "key": "areas-3",
+              "label": "Abastecimiento"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "label": "Contacto",
+      "fields": [
+        {
+          "key": "contacto.whatsappSegundo",
+          "label": "Mostrar segundo acceso en WhatsApp flotante",
+          "kind": "boolean"
+        },
+        {
+          "key": "contacto.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "contacto-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.2",
+          "label": "Título",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.4",
+          "label": "Descripción",
+          "kind": "textarea"
+        },
+        {
+          "key": "contacto-1.5",
+          "label": "Subtítulo",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.6",
+          "label": "Descripción",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.7",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.8",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.9",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.10",
+          "label": "Texto de ejemplo",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.11",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-1.12",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-2.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-2.2",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "contacto-2.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-2.4",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-2.5",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "contacto-2.6",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "contacto-2.7",
+          "label": "Texto",
+          "kind": "text"
+        }
+      ],
+      "collections": [
+        {
+          "key": "contactos",
+          "label": "Tarjetas de contacto",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "kind": "text"
+            },
+            {
+              "key": "badge",
+              "label": "Etiqueta",
+              "kind": "text"
+            },
+            {
+              "key": "name",
+              "label": "Nombre (tarjeta de persona)",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Descripción",
+              "kind": "textarea"
+            },
+            {
+              "key": "icon",
+              "label": "Icono",
+              "kind": "icon"
+            },
+            {
+              "key": "email",
+              "label": "Correo que se muestra",
+              "kind": "text"
+            },
+            {
+              "key": "emailHref",
+              "label": "Enlace de correo",
+              "kind": "url"
+            },
+            {
+              "key": "phone",
+              "label": "Teléfono que se muestra",
+              "kind": "text"
+            },
+            {
+              "key": "phoneHref",
+              "label": "Enlace de teléfono",
+              "kind": "url"
+            },
+            {
+              "key": "coverage",
+              "label": "Cobertura (tarjeta institucional)",
+              "kind": "text"
+            },
+            {
+              "key": "site",
+              "label": "Sitio web (texto)",
+              "kind": "text"
+            },
+            {
+              "key": "siteHref",
+              "label": "Sitio web (enlace)",
+              "kind": "url"
+            },
+            {
+              "key": "schedule",
+              "label": "Horario",
+              "kind": "text"
+            },
+            {
+              "key": "cta",
+              "label": "Texto del botón",
+              "kind": "text"
+            },
+            {
+              "key": "ctaHref",
+              "label": "Destino del botón",
+              "kind": "url"
+            }
+          ],
+          "templates": [
+            {
+              "key": "contactos-1",
+              "label": "Área Comercial"
+            },
+            {
+              "key": "contactos-2",
+              "label": "Área Comercial"
+            },
+            {
+              "key": "contactos-3",
+              "label": "RT POWER Chile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pie",
+      "label": "Pie de página",
+      "fields": [
+        {
+          "key": "pie.contactoExtraVisible",
+          "label": "Mostrar contacto adicional en el pie",
+          "kind": "boolean"
+        },
+        {
+          "key": "pie.sellosVisible",
+          "label": "Mostrar sellos y certificaciones",
+          "kind": "boolean"
+        },
+        {
+          "key": "pie.resumenVisible",
+          "label": "Mostrar descripción de la empresa",
+          "kind": "boolean"
+        },
+        {
+          "key": "pie-1.1",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.2",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.3",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.4",
+          "label": "Descripción",
+          "kind": "textarea"
+        },
+        {
+          "key": "pie-1.5",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.6",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.7",
+          "label": "Subtítulo",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.8",
+          "label": "Subtítulo",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.9",
+          "label": "Subtítulo",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.10",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.11",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "pie-1.12",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.13",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.14",
+          "label": "Texto destacado",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.15",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "pie-1.16",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.17",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.18",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "pie-1.19",
+          "label": "Texto del enlace",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.20",
+          "label": "Texto",
+          "kind": "text"
+        },
+        {
+          "key": "pie-1.21",
+          "label": "Destino del enlace",
+          "kind": "url"
+        },
+        {
+          "key": "pie-1.22",
+          "label": "Texto del enlace",
+          "kind": "text"
+        }
+      ],
+      "collections": [
+        {
+          "key": "pie-enlaces-1",
+          "label": "Soluciones eléctricas (enlaces)",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Texto del enlace",
+              "kind": "text"
+            },
+            {
+              "key": "href",
+              "label": "Destino",
+              "kind": "url"
+            }
+          ],
+          "templates": [
+            {
+              "key": "pie-enlaces-1-1",
+              "label": "Proyectos PMGD & Netbilling"
+            },
+            {
+              "key": "pie-enlaces-1-2",
+              "label": "Integración SITR (Tiempo Real)"
+            },
+            {
+              "key": "pie-enlaces-1-3",
+              "label": "Medición Fasorial PMU"
+            },
+            {
+              "key": "pie-enlaces-1-4",
+              "label": "Descarga SLRP & Oscilografías"
+            },
+            {
+              "key": "pie-enlaces-1-5",
+              "label": "Sincronización Horaria GPS"
+            }
+          ]
+        },
+        {
+          "key": "pie-enlaces-2",
+          "label": "Soluciones industriales (enlaces)",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Texto del enlace",
+              "kind": "text"
+            },
+            {
+              "key": "href",
+              "label": "Destino",
+              "kind": "url"
+            }
+          ],
+          "templates": [
+            {
+              "key": "pie-enlaces-2-1",
+              "label": "Tableros de Fuerza y Control"
+            },
+            {
+              "key": "pie-enlaces-2-2",
+              "label": "Instrumentación de Procesos"
+            },
+            {
+              "key": "pie-enlaces-2-3",
+              "label": "Desarrollo HMI y SCADA"
+            },
+            {
+              "key": "pie-enlaces-2-4",
+              "label": "Salas de Bombas y Motores"
+            },
+            {
+              "key": "pie-enlaces-2-5",
+              "label": "Mantenimiento y Termografía"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "seo",
+      "label": "Posicionamiento y redes",
+      "fields": [
+        {
+          "key": "seo.1",
+          "label": "Título del sitio",
+          "kind": "textarea"
+        },
+        {
+          "key": "seo.2",
+          "label": "Metadato: description",
+          "kind": "textarea"
+        },
+        {
+          "key": "seo.3",
+          "label": "Metadato: keywords",
+          "kind": "textarea"
+        },
+        {
+          "key": "seo.4",
+          "label": "Metadato: og:title",
+          "kind": "textarea"
+        },
+        {
+          "key": "seo.5",
+          "label": "Metadato: og:description",
+          "kind": "textarea"
+        },
+        {
+          "key": "seo.6",
+          "label": "Metadato: og:url",
+          "kind": "textarea"
+        }
+      ],
+      "collections": []
+    },
+    {
+      "key": "calculadora",
+      "label": "Calculadoras · Velocidad síncrona (piloto)",
+      "fields": [
+        {
+          "key": "calc.visible",
+          "label": "Mostrar herramienta piloto",
+          "kind": "boolean"
+        },
+        {
+          "key": "calc.nav",
+          "label": "Nombre del enlace en la página",
+          "kind": "text"
+        },
+        {
+          "key": "calc.title",
+          "label": "Título de la calculadora",
+          "kind": "text"
+        },
+        {
+          "key": "calc.question",
+          "label": "Pregunta inicial",
+          "kind": "text"
+        },
+        {
+          "key": "calc.frequencyHelp",
+          "label": "Ayuda: frecuencia eléctrica",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.polesHelp",
+          "label": "Ayuda: número de polos",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.interpretation",
+          "label": "Interpretación del resultado",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.scope",
+          "label": "Alcance y limitaciones",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.explore",
+          "label": "Descripción del gráfico",
+          "kind": "textarea"
+        },
+        {
+          "key": "calc.fundamentals",
+          "label": "Fundamento de la fórmula",
+          "kind": "textarea"
+        }
+      ],
+      "collections": []
+    }
+  ]
+}

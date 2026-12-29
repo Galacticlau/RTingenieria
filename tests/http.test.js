@@ -1,0 +1,64 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const os=require('node:os');
+const path=require('node:path');
+const net=require('node:net');
+const {spawn}=require('node:child_process');
+async function getPort(){return new Promise(r=>{const s=net.createServer().listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>r(p));});});}
+test('servidor independiente: acceso, CSRF, borrador privado, publicación e imágenes',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'rt-http-'));
+  const port=await getPort(),base='http://127.0.0.1:'+port;
+  const child=spawn(process.execPath,['server/app.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,NODE_ENV:'test',PORT:String(port),STORAGE_ROOT:dir,ADMIN_USER:'test',ADMIN_PASSWORD:'prueba-segura-123'},stdio:'ignore'});
+  const response=(url,opts={})=>fetch(base+url,{redirect:'manual',...opts});
+  try{
+    for(let i=0;i<50;i++){try{if((await response('/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,40));}
+    assert.equal((await response('/admin/ingenieria/api')).status,401);
+    assert.equal((await response('/ingenieria/api/contenido?preview=1')).status,401);
+    const page=await response('/admin/login');assert.equal(page.status,200);
+    const nonce=page.headers.get('set-cookie').match(/rtingenieria_login=([a-f0-9]+)/)[1];
+    const login=await response('/admin/login',{method:'POST',headers:{cookie:'rtingenieria_login='+nonce,origin:base,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({usuario:'test',password:'prueba-segura-123',csrf:nonce})});
+    assert.equal(login.status,303);
+    const cookie=login.headers.get('set-cookie').split(';')[0];
+    const headers={cookie,origin:base,'Content-Type':'application/json'};
+    const init=await(await response('/admin/ingenieria/api',{headers})).json();
+    assert.ok(init.csrf);assert.equal(init.revision,0);
+    const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';
+    const body=JSON.stringify({revision:0,content:draft});
+    assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body})).status,403);
+    headers['X-CSRF-Token']=init.csrf;
+    assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body})).status,200);
+    const public1=await(await response('/ingenieria/api/contenido')).json();
+    assert.notEqual(public1.content.collections.electricas[0].title,'Servicio editado');
+    const preview=await(await response('/ingenieria/api/contenido?preview=1',{headers})).json();
+    assert.equal(preview.content.collections.electricas[0].title,'Servicio editado');
+    assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:1})})).status,200);
+    const public2=await(await response('/ingenieria/api/contenido')).json();
+    assert.equal(public2.content.collections.electricas[0].title,'Servicio editado');
+    const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aK2sAAAAASUVORK5CYII=','base64');
+    const bad=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:'not a png'});
+    assert.equal(bad.status,400);
+    const uploaded=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:png});
+    assert.equal(uploaded.status,201);const {url}=await uploaded.json();assert.equal((await response(url)).status,200);
+    const landing=await response('/ingenieria/');assert.equal(landing.status,200);assert.match(await landing.text(),/rt-flip-card/);
+    assert.equal((await response('/ingenieria/css/suministros.css')).status,200);
+    assert.equal((await response('/ingenieria/js/suministros.js')).status,200);
+    for(const name of ['volumen','herramientas','componentes','equipos','repuestos','fondo']){
+      const asset=await response('/ingenieria/assets/suministros/'+name+'.webp');
+      assert.equal(asset.status,200);assert.equal(asset.headers.get('content-type'),'image/webp');
+      const bytes=Buffer.from(await asset.arrayBuffer());assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    }
+    assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,200);
+    assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
+    assert.equal((await response('/ingenieria/js/calculo-sincrono.js')).status,200);
+    assert.equal((await response('/ingenieria/js/calculadora.js')).status,200);
+    const calcInit=await(await response('/admin/ingenieria/api',{headers})).json();
+    const calcDraft=calcInit.draft;calcDraft.fields['calc.visible']=false;
+    assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body:JSON.stringify({revision:calcInit.revision,content:calcDraft})})).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html?preview=1',{headers})).status,404);
+    assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:calcInit.revision+1})})).status,200);
+    assert.equal((await response('/ingenieria/calculadora.html')).status,404);
+  }finally{child.kill();await fs.rm(dir,{recursive:true,force:true});}
+});

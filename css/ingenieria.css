@@ -1,0 +1,81 @@
+/* RT Ingeniería · cambios aprobados. Abastecimiento usa css/suministros.css. */
+.rt-cms-hidden{display:none!important}
+#soluciones-electricas > div > div:first-child{padding-top:7.5rem}
+#soluciones-electricas > div > div:first-child > .text-center h2,
+#soluciones-electricas > div > div:first-child > .text-center p{white-space:normal!important;max-width:100%!important;width:auto!important}
+#soluciones-electricas .rt-flip-card{min-width:0;perspective:1200px;position:relative;border-radius:1.25rem}
+.rt-flip-inner{position:relative;display:grid;height:16rem;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.22,1);border-radius:inherit}
+.rt-flip-card[data-flipped=true] .rt-flip-inner{transform:rotateY(180deg)}
+.rt-flip-front,.rt-flip-back{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit;min-width:0}
+.rt-flip-front{min-height:16rem}
+.rt-flip-front img{height:16rem;min-height:16rem;width:100%;object-fit:cover}
+.rt-flip-open{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;border-radius:inherit;z-index:3}
+.rt-flip-open:focus-visible{outline:3px solid #eab308;outline-offset:-4px}
+.rt-flip-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:1.15rem;background:linear-gradient(150deg,#152c48,#0a1424 80%);color:#eef2f7;border:1px solid #b48a4b;box-shadow:0 14px 35px #0003;max-height:16rem;overflow:hidden}
+.rt-flip-scroll{overflow:auto;min-height:0;padding-right:.3rem;overscroll-behavior:contain;scrollbar-width:thin}
+.rt-flip-title{color:#f3c66b;font-size:1rem;line-height:1.3;font-weight:800;margin-bottom:.45rem}
+.rt-flip-description{font-size:.82rem;line-height:1.5;color:#dbe5f0;margin-bottom:.6rem}
+.rt-flip-bullets{list-style:disc;padding-left:1rem;font-size:.78rem;line-height:1.45;color:#dbe5f0;display:grid;gap:.2rem}
+.rt-flip-actions{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding-top:.65rem;flex-shrink:0}
+.rt-flip-cta,.rt-flip-close{font-size:.76rem;font-weight:700;border-radius:.5rem;padding:.5rem .7rem;line-height:1.2}
+.rt-flip-cta{background:#e8ad46;color:#101b2a}
+.rt-flip-close{border:1px solid #607086;color:#e2e8f0;background:transparent;cursor:pointer}
+.rt-flip-cta:focus-visible,.rt-flip-close:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+body.tema-claro .rt-flip-back{background:linear-gradient(150deg,#fff,#e5edf5);color:#0f253c;border-color:#c59a56}
+body.tema-claro .rt-flip-title{color:#8a5716}
+body.tema-claro .rt-flip-description,body.tema-claro .rt-flip-bullets{color:#334155!important}
+body.tema-claro .rt-flip-close{color:#1e293b;border-color:#aab8c7}
+.fondo-banner-foto{background-image:linear-gradient(rgba(6,14,26,.88),rgba(6,14,26,.88)),var(--rt-banner-image,url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=80'))}
+.rt-reveal{opacity:0;translate:0 22px;transition:opacity .55s ease,translate .65s cubic-bezier(.2,.65,.2,1);transition-delay:var(--rt-reveal-delay,0ms)}
+.rt-reveal.rt-visible{opacity:1;translate:0 0}
+.rt-preview-indicator{position:fixed;bottom:.7rem;left:.7rem;padding:.5rem .8rem;color:#172033;background:#f3bd55;z-index:99;font-size:.8rem;font-weight:bold;border-radius:.5rem;max-width:calc(100% - 5rem)}
+@media(prefers-reduced-motion:reduce){.rt-reveal{opacity:1;translate:none;transition:none}.rt-flip-inner{transition:none}}
+@media(max-width:640px){#soluciones-electricas > div > div:first-child{padding-top:6rem}.rt-flip-front,.rt-flip-front img{min-height:16rem}}
+/* Los accesos ocultos respetan el estado del CMS incluso con reglas antiguas del menú. */
+#inicio #barra-navegacion-principal .rt-cms-hidden,#inicio #menu-movil .rt-cms-hidden{display:none!important}
+
+
+/* Cotizador de cuatro datos: una sola columna, altura natural y acciones debajo. */
+#cotizador.rt-quote-section{
+  padding:clamp(3.5rem,6vw,5rem) 0;
+  min-height:0;
+}
+.rt-quote-container{width:100%;max-width:56rem;margin-inline:auto;padding-inline:clamp(1rem,3.2vw,2rem)}
+.rt-quote-heading{margin:0 auto clamp(1.6rem,3vw,2.25rem)}
+.rt-quote-card{
+  width:100%;max-width:38rem;margin-inline:auto;min-width:0;
+  padding:clamp(1.15rem,3vw,1.85rem);border:1px solid #26374c;border-radius:1.4rem;
+  background:linear-gradient(155deg,#131f30,#101827);box-shadow:0 12px 42px #0004;
+}
+.rt-quote-fields{display:flex;flex-direction:column;gap:1rem}
+.rt-quote-field{min-width:0;width:100%;display:flex;flex-direction:column;gap:.35rem}
+.rt-quote-label{font-size:.75rem;line-height:1.4;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#aebcd0}
+.rt-quote-input{
+  display:block;box-sizing:border-box;width:100%;min-width:0;min-height:2.85rem;
+  padding:.65rem .85rem;border-radius:.65rem;border:1px solid #2b3b50;background:#080f1d;
+  color:#e8eff8;font-size:.925rem;line-height:1.4;outline:none;color-scheme:dark
+}
+.rt-quote-input::placeholder{color:#8798b0;opacity:1}
+.rt-quote-input:focus{border-color:#edb85d;box-shadow:0 0 0 2px #edb85d28}
+.rt-quote-result{min-width:0;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid #29384a}
+.rt-quote-preview-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.rt-quote-preview{
+  margin-top:.65rem;padding:.8rem .9rem;background:#090f1c;border:1px solid #29384a;border-radius:.65rem;
+  color:#cbd5e1;font-family:"JetBrains Mono",monospace;font-size:.75rem;line-height:1.55;
+  white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;
+}
+.rt-quote-actions{display:flex;flex-direction:column;gap:.55rem;margin-top:1rem}
+.rt-quote-send{
+  display:flex;align-items:center;justify-content:center;gap:.55rem;text-align:center;box-sizing:border-box;width:100%;
+  min-height:2.8rem;padding:.65rem .9rem;border-radius:.65rem;font-weight:750;font-size:.875rem;cursor:pointer;
+  transition:background-color .2s,border-color .2s;white-space:normal;overflow-wrap:anywhere;
+}
+.rt-quote-send svg{flex-shrink:0}
+.rt-quote-send-primary{background:#087f5b;color:white;border:1px solid #1d9870}
+.rt-quote-send-primary:hover{background:#0a9067}
+.rt-quote-send-secondary{background:#1c293b;color:#e2e8f0;border:1px solid #34465d}
+.rt-quote-send-secondary:hover{background:#27384c;border-color:#47617b}
+.rt-quote-send:focus-visible{outline:2px solid #edb85d;outline-offset:3px}
+.rt-quote-send:disabled{opacity:.45;cursor:not-allowed}
+.rt-quote-privacy{margin:.85rem 0 0;color:#9caec2;font-size:.7rem;line-height:1.5;text-align:center}
+@media(max-width:400px){.rt-quote-card{padding:1rem}.rt-quote-input{font-size:1rem}.rt-quote-section .rt-quote-preview{font-size:.7rem}}
