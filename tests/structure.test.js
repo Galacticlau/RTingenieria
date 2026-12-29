@@ -18,3 +18,21 @@ test('secciones retiradas siguen ocultas, sin anclas huérfanas ni campos de cot
   assert.equal((html.match(/class="rt-flip-card"/g)||[]).length,6);
   assert.ok(html.includes('data-cms-collection="suministros"'));
 });
+
+test('cotizador de cuatro entradas en una columna, sin panel estirado y acciones debajo',()=>{
+  const section=html.match(/<section id="cotizador"[\s\S]*?<\/section>/)[0];
+  const form=section.match(/<form id="formulario-cotizacion-proyecto"[\s\S]*?<\/form>/)[0];
+  assert.deepEqual([...form.matchAll(/<(?:input|select)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]),[
+    'cotizacion-servicio','cotizacion-nombre','cotizacion-telefono','cotizacion-correo'
+  ]);
+  assert.equal((form.match(/class="rt-quote-field"/g)||[]).length,4);
+  assert.equal((form.match(/class="rt-quote-input"/g)||[]).length,4);
+  assert.ok(!/grid-cols-|col-span-/.test(form));
+  assert.ok(section.indexOf('id="resumen-cotizacion"')>section.indexOf('</form>'));
+  for(const channel of ['whatsapp','gmail','outlook']){
+    assert.ok(section.indexOf('id="enviar-cotizacion-'+channel+'"')>section.indexOf('id="resumen-cotizacion"'));
+  }
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  assert.match(css,/\.rt-quote-fields\{display:flex;flex-direction:column/);
+  assert.match(css,/\.rt-quote-actions\{display:flex;flex-direction:column/);
+});

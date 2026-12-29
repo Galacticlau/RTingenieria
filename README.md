@@ -7,7 +7,7 @@ Beta de landing page y módulo de contenidos de Ingeniería. Este repositorio es
 - Soluciones eléctricas: reverso interactivo con el contenido técnico del beta anterior; se conserva el frente fotográfico. Giro por hover, toque o teclado, con soporte de movimiento reducido.
 - Aparición escalonada al bajar por la página. Abastecimiento utiliza la propuesta visual aprobada: fondo azul texturizado, marco dorado, trazado de circuitos y pulsos luminosos; cinco fotos iniciales, detalles desplegables y distribución responsiva según las tarjetas visibles.
 - Se respetan las decisiones previas: las secciones Ventajas y Contacto estaban ocultas por CSS; ahora se mantienen ocultas por defecto y se pueden activar desde el editor. La portada y experiencia ya habían sido eliminadas y no se reincorporan.
-- Cotizador de cuatro datos (Área, nombre, teléfono, correo). Se corrigen los tres nombres de área, las referencias a campos ya eliminados y una etiqueta HTML incompleta. Se preparan WhatsApp, Gmail y Outlook; la persona visitante confirma el envío en el servicio correspondiente.
+- Cotizador de cuatro datos (Área, nombre, teléfono, correo) en una columna centrada de altura natural; vista previa y acciones debajo. Se corrigen los tres nombres de área, las referencias a campos ya eliminados y una etiqueta HTML incompleta. Se preparan WhatsApp, Gmail y Outlook; la persona visitante confirma el envío en el servicio correspondiente.
 - El formulario rápido, si se activa la sección Contacto, abre WhatsApp con un borrador: el beta simulaba un envío que no ocurría. No se almacenan datos de visitantes.
 - El editor permite cambiar textos, enlaces, metadatos, visibilidad, destinos operativos, imágenes, y crear, editar, reordenar, ocultar o eliminar elementos de ocho colecciones (eléctricas, industriales, abastecimiento, ventajas, áreas, contactos y dos listas de enlaces del pie).
 - Se conserva el piloto ME-07 de Engineering Tools (interfaz aprobada); la migración de las demás herramientas queda en pausa.
@@ -17,7 +17,7 @@ Beta de landing page y módulo de contenidos de Ingeniería. Este repositorio es
 Requiere Node.js 20 o superior. Este modo no necesita MySQL ni instalar dependencias externas. En PowerShell:
 
 ```powershell
-git clone -b desarrollo/ingenieria-cms https://github.com/Galacticlau/RTingenieria.git
+git clone https://github.com/Galacticlau/RTingenieria.git
 cd RTingenieria
 $env:ADMIN_USER = "admin"
 $env:ADMIN_PASSWORD = Read-Host "Elige una contraseña de prueba de al menos 12 caracteres"
@@ -83,4 +83,4 @@ Este piloto no es la migración de las demás calculadoras. La interfaz del pilo
 
 Las cinco fotos y la textura inicial son imágenes ilustrativas generadas para el diseño aprobado; se guardan localmente como WebP en `assets/suministros/`. El cliente puede sustituir las fotos por las suyas desde el editor. También puede editar títulos, texto ampliado, descripción alternativa, destino del botón, orden y visibilidad. Las tarjetas muestran su descripción con ratón, teclado o toque mediante `details` nativo; el circuito decorativo (`js/suministros.js`) calcula la posición real de las tarjetas visibles y conecta filas adicionales por un canal lateral. Los pulsos se detienen fuera de pantalla y con preferencia de movimiento reducido. Las migraciones completan imágenes y textos alternativos faltantes en los documentos guardados sin cambiar sus revisiones, descripciones, orden o visibilidad.
 
-La landing y el CMS quedan en la rama de revisión. No se realiza la integración en RTPower ni se publica en producción.
+La landing está preparada para revisión mediante GitHub Pages del repositorio RTingenieria (rama main). El CMS requiere el servidor Node. No se realiza la integración ni el despliegue en producción de RTPower.
