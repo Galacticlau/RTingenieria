@@ -181,3 +181,33 @@
   .chip-shell{margin:0}.result-hero{border:1px solid #aaa}.result-number{font-size:29pt}
   .formula-card{margin-top:14px}
 }
+
+/* Escala de escritorio más compacta, sin recurrir a zoom ni afectar el móvil. */
+@media screen and (min-width:1001px){
+  .shell,.professional-mode .shell{max-width:1220px;padding:clamp(20px,2.7vh,32px) 34px 20px}
+  .intro.circuit-intro,.professional-mode .intro.circuit-intro{margin-bottom:clamp(21px,3.1vh,32px)}
+  .intro.circuit-intro h1,.professional-mode .intro.circuit-intro h1{font-size:clamp(2.3rem,4.1vw,3.75rem)}
+  .intro.circuit-intro p{font-size:clamp(.95rem,1.55vw,1.37rem)}
+  .mode-switch button,.professional-mode .mode-switch button{min-width:clamp(90px,9.5vw,137px);padding:9px 13px;font-size:clamp(.88rem,1.25vw,1.08rem)}
+  .workspace.circuit-workspace{gap:clamp(54px,6.5vw,110px)}
+  .circuit-field,.professional-mode .circuit-field{grid-template-columns:clamp(56px,6.2vw,85px) minmax(0,1fr);gap:clamp(11px,1.55vw,21px);padding:clamp(12px,1.45vw,20px);margin-bottom:clamp(15px,1.7vw,23px)}
+  .module-icon{width:clamp(44px,4.8vw,64px);height:clamp(44px,4.8vw,64px)}
+  .module-controls{padding-left:clamp(12px,1.55vw,22px)}
+  .circuit-field label,.professional-mode .circuit-field label{font-size:clamp(1rem,1.6vw,1.4rem);margin-bottom:8px}
+  .circuit-field .input-unit input,.professional-mode .circuit-field .input-unit input{min-height:41px;font-size:clamp(1.2rem,1.95vw,1.75rem);padding:7px 11px}
+  .circuit-field .quick-poles,.professional-mode .circuit-field .quick-poles{margin-top:10px}
+  .circuit-field .quick-poles button,.professional-mode .circuit-field .quick-poles button{font-size:clamp(1rem,1.4vw,1.25rem);padding:7px 5px}
+  .inputs .gold-button,.professional-mode .inputs .gold-button{min-height:clamp(48px,4.35vw,61px);font-size:clamp(1.2rem,2vw,1.75rem)}
+  .chip-shell{margin:7px auto 24px;padding-block:14px}
+  .chip-pins{height:15px}
+  .chip-shell .result-hero,.professional-mode .chip-shell .result-hero{min-height:clamp(115px,12.3vw,184px);padding-block:21px}
+  .chip-shell .result-number,.professional-mode .chip-shell .result-number{font-size:clamp(2.15rem,5.05vw,4.85rem)}
+  .output .formula-card,.professional-mode .output .formula-card{padding:clamp(12px,1.45vw,19px)}
+  .output .equation,.professional-mode .output .equation{font-size:clamp(1.25rem,2.3vw,2.45rem)}
+  .output .substitution-equation,.professional-mode .output .substitution-equation{font-size:clamp(1rem,1.65vw,1.65rem)}
+  .output .scope-note,.professional-mode .output .scope-note{font-size:clamp(.75rem,1.05vw,.96rem);margin-top:13px;padding-top:10px}
+  .result-actions{margin-top:19px}
+  .result-actions .print-button{padding:10px 22px;font-size:clamp(.95rem,1.5vw,1.25rem)}
+  .technical{margin-top:22px}
+  .footer{max-width:1220px;padding-inline:34px}
+}
