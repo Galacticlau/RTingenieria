@@ -50,3 +50,16 @@ body.rt-tools::before { display:none; }
 .footer { max-width:none; }
 @media(max-width:1000px) { .tool-route .view { max-width:850px; } .tool-route .workspace.circuit-workspace { grid-template-columns:1fr; gap:24px; } .tool-route .module-terminal,.tool-route .chip-contacts { display:none; } }
 @media(max-width:580px) { .tool-route .view { padding:18px 15px; } .context-inner { padding-inline:15px; } .catalog-back { font-size:11px; } .header-main .brand strong { font-size:19px; } .tool-route .field-box input { font-size:20px; } .tool-route .chip-shell .result-number { font-size:clamp(2.3rem,10vw,4rem); } .tool-route .formula-row { grid-template-columns:1fr; } .tool-route .substitution-equation { border-left:0; padding-left:0; } }
+@media(min-width:1001px){
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .circuit-field { grid-template-columns:54px minmax(0,1fr); padding:12px 16px; gap:13px; margin-bottom:12px; border-radius:15px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .module-icon { width:48px;height:48px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .module-controls { padding-left:15px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .field label { font-size:18px; margin-bottom:6px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .field-box input { font-size:22px; min-height:36px; padding-block:5px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .quick-poles button { padding-block:5px; font-size:17px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .chip-shell .result-hero { min-height:138px; }
+ .tool-route .workspace:has(.input-panel form>.fields>.field:nth-child(4)) .chip-shell { margin-bottom:16px; }
+}
+.tool-route .input-panel form>.fields>.field .module-terminal{display:none}
+@media(min-width:1001px){.tool-route .input-panel form>.fields>.field.wired .module-terminal{display:block}}
+.suite-equations math{font-size:1.1rem;overflow-wrap:anywhere}

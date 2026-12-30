@@ -140,7 +140,7 @@ function formulaMarkup(t,calc,d){
  const guide=DIDACTIC[t.id]||{},qualitative=["CC-02","CC-03"].includes(t.id);
  const symbols=guide.symbols?.length?'<details class="symbol-legend"><summary>Significado de las variables</summary><dl>'+guide.symbols.map(([a,b])=>'<div><dt>'+html(a)+'</dt><dd>'+html(b)+'</dd></div>').join("")+'</dl></details>':"";
  const direct=t.id==="ME-07"&&calc&&d;
- const equations=direct?'<div class="formula-row"><div class="equation">'+rtMath(RT_TEX`n_s=\frac{120f}{p}`)+'</div><div class="equation substitution-equation">'+rtMath(RT_TEX`\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div></div><div class="suite-equations">'+rtMath(RT_TEX`n=n_s·(1−\frac{s}{100})`)+'</div>':'<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
+ const equations=direct?'<div class="formula-row"><div class="equation">'+rtMath(RT_TEX`n_s=\frac{120f}{p}`)+'</div><div class="equation substitution-equation">'+rtMath(RT_TEX`\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div></div><div class="suite-equations">'+rtMath(RT_TEX`n=n_s·(1−\frac{s}{100})=${resultNumber(calc.results[1].value)}·(1−\frac{${d.motorType==="synchronous"?0:number(d.slip)}}{100})=${resultNumber(calc.results[0].value)}\text{ rpm}`)+'</div>':'<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
  return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+symbols;
 }
 function sourceMarkup(entries){
@@ -242,7 +242,7 @@ function drawToolCircuit(){
  if(innerWidth<=1000)return;
  const chip=workspace.querySelector(".chip-shell");if(!chip)return;
  const target=chip.getBoundingClientRect();
- const fields=[...workspace.querySelectorAll(".input-panel form>.fields>.field:not([hidden])")].slice(0,2);
+ const all=[...workspace.querySelectorAll(".input-panel form>.fields>.field")];const visible=all.filter(f=>!f.hidden);const numeric=visible.filter(f=>f.querySelector("input[type=number]"));const fields=(numeric.length>=2?numeric:visible).slice(0,2);all.forEach(field=>field.classList.toggle("wired",fields.includes(field)));
  fields.forEach((field,i)=>{
   const terminal=field.querySelector(".module-terminal"),contact=chip.querySelectorAll(".chip-contacts span")[i]; if(!terminal||!contact)return;const a=terminal.getBoundingClientRect(),b=contact.getBoundingClientRect(),x1=a.x+a.width/2-rect.left,y1=a.y+a.height/2-rect.top,x2=b.x+b.width/2-rect.left,y2=b.y+b.height/2-rect.top;
   if(x2-x1<15)return;
