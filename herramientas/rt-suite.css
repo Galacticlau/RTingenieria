@@ -354,7 +354,7 @@ body.rt-tools::before { display:none; }
 .learning-method .formula-title h3,.learning-method .development h3 { color:var(--text);font:650 17px Outfit,sans-serif; }
 .learning-method .math-step { margin:7px 0 0;background:var(--field);border-color:var(--line);padding:10px 12px;overflow-x:auto; }
 .learning-method .math-step math { font-size:1.12rem; }
-.learning-method .math-step>math[display="block"] { display:block;overflow-x:auto;text-align:center; }
+.learning-method .math-step>math[display="block"] { display:block;overflow:visible;width:max-content;min-width:100%;padding:5px 0;text-align:center; }
 .learning-method .formula math { font-size:1.45rem; }
 .learning-empty { color:var(--muted);padding:8px; }
 .tool-route #learning-content>.interpretation { margin:14px 0 0; }
@@ -379,4 +379,22 @@ body.rt-tools::before { display:none; }
  .reference-pane .ric-panel-head { padding:13px; }
  .reference-pane .ric-title { font-size:12px; }
  .tool-route .result-scope { flex-wrap:wrap; }
+}
+
+/* Mantener el área de resultados despejada, con acceso directo a las fuentes. */
+.tool-route .technical-section { scroll-margin-top:90px;padding:13px 16px; }
+.tool-route .technical-section>summary { font:650 15px Outfit,sans-serif;color:var(--muted);cursor:pointer; }
+.tool-route .technical-section[open]>summary { color:var(--text);margin-bottom:14px; }
+.tool-route .citation-list { background:var(--field); }
+.tool-route .citation-list li { border-color:var(--line);background:var(--panel); }
+.tool-route .citation-list li strong { color:var(--text); }
+.tool-route .citation-list p,.tool-route .citation-list .citation-detail,.tool-route .citation-kind { color:var(--muted); }
+.tool-route .citation-list .citation-link { color:var(--circuit-blue); }
+.tool-route .learning-method .formula math { overflow:visible;padding-block:5px; }
+.tool-route .learning-method .math-step math { overflow:visible; }
+.reference-tabs button[aria-pressed=true]:hover { color:var(--gold-text); }
+.catalog-route .board-module .tool-symbol { font-size:clamp(13px,1.2vw,16px); }
+@media(min-width:1001px) {
+ .reference-pane[data-pane="rgr"] .ric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .reference-pane[data-pane="rgr"] .ric-doc { min-height:86px; }
 }
