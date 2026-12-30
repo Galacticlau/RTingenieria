@@ -251,3 +251,31 @@ td:last-child,thead th:last-child{text-align:right}
     .professional-mode .steps{grid-template-columns:1fr}
   }
 }
+
+/* En pantallas de portátil el modo directo prioriza el contenido operativo:
+   escala el espacio vertical sin reducir la legibilidad de los controles. */
+@media screen and (min-width:761px) and (max-height:1000px){
+  .professional-mode .shell{padding-top:16px;padding-bottom:24px}
+  .professional-mode .breadcrumb{margin-bottom:12px}
+  .professional-mode .intro{padding:0 0 3px;margin-bottom:17px}
+  .professional-mode .intro h1{font-size:clamp(2.4rem,3.8vw,3.25rem);margin:7px 0}
+  .professional-mode .mode-bar{padding:8px 12px 8px 16px;margin-bottom:15px}
+  .professional-mode .mode-switch button{padding-block:8px}
+  .professional-mode .panel{padding:20px}
+  .professional-mode .panel-header{padding-bottom:10px;margin-bottom:13px}
+  .professional-mode .sample-note{margin-bottom:15px}
+  .professional-mode .field{margin-bottom:14px}
+  .professional-mode .field label{margin-bottom:5px}
+  .professional-mode .input-unit{min-height:45px}
+  .professional-mode .input-unit input{padding-block:8px;font-size:19px}
+  .professional-mode .quick-poles{margin-top:6px}
+  .professional-mode .quick-poles button{padding-block:5px}
+  .professional-mode .gold-button{padding-block:10px}
+  .professional-mode .form-note{margin:6px 0 11px}
+  .professional-mode .formula-card{padding:11px 14px}
+  .professional-mode .formula-card .equation{margin:7px 0;font-size:25px}
+  .professional-mode .result-hero{min-height:170px;padding-block:20px}
+  .professional-mode .result-number{font-size:clamp(3.2rem,5.7vw,4.8rem)}
+  .professional-mode .steps{margin-top:18px}
+  .professional-mode .scope-note{margin-top:16px;padding-top:12px}
+}
