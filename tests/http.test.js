@@ -31,7 +31,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaciÃ³n e imÃ
     assert.equal(group('contacto').label,'WhatsApp flotante');
     assert.deepEqual(group('contacto').fields.map(f=>f.key),['contacto-2.1','contacto-2.2','contacto-2.3','contacto-2.4']);
     assert.deepEqual(group('contacto').collections,[]);
-    for(const key of ['navegacion-1.12','navegacion-1.13','navegacion-1.14','navegacion-1.15','navegacion-2.11','navegacion-2.12','navegacion-2.15','navegacion-2.16']) {
+    for(const key of ['nav.aboutHref','nav.aboutLabel','nav.experienceHref','nav.experienceLabel','nav.experienceMobileLabel','navegacion-1.12','navegacion-1.13','navegacion-1.14','navegacion-1.15','navegacion-2.11','navegacion-2.12','navegacion-2.15','navegacion-2.16']) {
       assert.ok(!group('navegacion').fields.some(f=>f.key===key));
     }
     for(const key of ['pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible','pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13']) {

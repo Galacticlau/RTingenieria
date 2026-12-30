@@ -41,13 +41,14 @@ test('cotizador con cuatro entradas verticales a la izquierda y vista previa y a
   assert.match(css,/\.rt-quote-actions\{display:flex;flex-direction:column/);
 });
 
-test('navegación recupera experiencia y deja el enlace piloto en pausa sin desactivar la herramienta',()=>{
+test('navegación omite Nosotros y Experiencia y deja la calculadora en pausa',()=>{
   assert.equal(defaults.fields['calc.navVisible'],false);
   assert.equal(defaults.fields['calc.visible'],true);
-  assert.equal(defaults.fields['nav.experienceHref'],'#banner-tecnico');
+  assert.ok(!Object.hasOwn(defaults.fields,'nav.experienceHref'));
+  assert.ok(!Object.hasOwn(defaults.fields,'nav.aboutHref'));
   const navs=[...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].slice(0,2);
   for(const [,nav] of navs){
-    assert.ok(nav.indexOf('href="#banner-tecnico"')<nav.indexOf('href="#soluciones-electricas"'));
+    assert.doesNotMatch(nav,/href="#(?:nosotros|banner-tecnico)"/);
     assert.match(nav,/<a href="calculadora\.html"[^>]*data-cms-visibility="calc.navVisible"[^>]*rt-cms-hidden/);
     assert.ok(nav.indexOf('href="#soluciones-electricas"')<nav.indexOf('href="#soluciones-industriales"'));
     assert.ok(nav.indexOf('href="#soluciones-industriales"')<nav.indexOf('href="#suministros"'));
@@ -106,8 +107,8 @@ test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
   assert.match(js,/new ResizeObserver\(medirBarra\)/);
 });
 
-test('Experiencia y Suministros destacan en ambos menús sin perder los enlaces editables',()=>{
-  for(const id of ['banner-tecnico','suministros']){
+test('Suministros destaca en ambos menús sin perder los enlaces editables',()=>{
+  for(const id of ['suministros']){
     const links=[...html.matchAll(new RegExp('<a href="#'+id+'" class="[^"]*rt-nav-highlight[^"]*" data-cms-field-href="[^"]+"','g'))];
     assert.equal(links.length,2,id);
     for(const [link] of links)assert.equal(link.includes('rt-nav-highlight--supply'),id==='suministros');
@@ -144,7 +145,7 @@ test('Nosotros abre la landing y el panel industrial sigue a Soluciones Industri
   assert.equal(ids.indexOf('suministros'),ids.indexOf('experiencia-industrial')+1);
   assert.equal((html.match(/data-rt-accent-period/g)||[]).length,2);
   assert.ok(ids.indexOf('soluciones-electricas')<ids.indexOf('experiencia-industrial'));
-  assert.equal((html.match(/data-cms-field-href="nav.aboutHref"/g)||[]).length,2);
+  assert.equal((html.match(/data-cms-field-href="nav.aboutHref"/g)||[]).length,0);
   for(const key of ['nosotros.title','nosotros.description','nosotros.mission','nosotros.vision','industrialIntro.title','industrialIntro.description'])assert.ok(html.includes('data-cms-field="'+key+'"'));
   for(const key of ['nosotros.image','industrialIntro.image'])assert.ok(html.includes('data-cms-field-src="'+key+'"'));
   assert.equal(defaults.fields['nosotros.visible'],true);

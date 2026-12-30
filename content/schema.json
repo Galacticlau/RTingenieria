@@ -6,31 +6,6 @@
       "label": "Navegación y marca",
       "fields": [
         {
-          "key": "nav.aboutHref",
-          "label": "Destino de Nosotros",
-          "kind": "url"
-        },
-        {
-          "key": "nav.aboutLabel",
-          "label": "Texto de Nosotros",
-          "kind": "text"
-        },
-        {
-          "key": "nav.experienceHref",
-          "label": "Destino de Experiencia",
-          "kind": "url"
-        },
-        {
-          "key": "nav.experienceLabel",
-          "label": "Experiencia (escritorio)",
-          "kind": "text"
-        },
-        {
-          "key": "nav.experienceMobileLabel",
-          "label": "Experiencia (móvil)",
-          "kind": "text"
-        },
-        {
           "key": "nav.storeHref",
           "label": "Destino de Tienda",
           "kind": "url"

@@ -1,10 +1,5 @@
 {
   "fields": {
-    "nav.aboutHref": "#nosotros",
-    "nav.aboutLabel": "Nosotros",
-    "nav.experienceHref": "#banner-tecnico",
-    "nav.experienceLabel": "Experiencia",
-    "nav.experienceMobileLabel": "Experiencia & Empresa",
     "nav.storeHref": "https://rtpower.cl/productos",
     "nav.storeLabel": "Tienda",
     "navegacion-1.1": "#inicio",
