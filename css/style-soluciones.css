@@ -1,26 +1,20 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 :root {
   --fuente-titulos: 'Outfit', sans-serif;
   --fuente-cuerpo: 'Plus Jakarta Sans', sans-serif;
   --fuente-mono: 'JetBrains Mono', monospace;
-
   /* Colores de la identidad visual de RT POWER */
   --marca-azul-oscuro-950: #060e1a;
   --marca-azul-oscuro-900: #0b192c;
   --marca-azul-oscuro-800: #132742;
   --marca-azul-oscuro-700: #1e3a5f;
-  
   --marca-dorado-500: #d89b3f;
   --marca-dorado-400: #eab308;
   --marca-dorado-300: #facc15;
   --marca-dorado-600: #b45309;
-
   --marca-azul-500: #0284c7;
   --marca-azul-400: #38bdf8;
   --marca-azul-600: #0369a1;
-
   --marca-slate-50: #f8fafc;
   --marca-slate-100: #f1f5f9;
   --marca-slate-200: #e2e8f0;
@@ -28,7 +22,6 @@
   --marca-slate-700: #334155;
   --marca-slate-800: #1e293b;
 }
-
 body {
   font-family: var(--fuente-cuerpo);
   color: #1e293b;
@@ -36,20 +29,13 @@ body {
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
-
 /* Alinea los enlaces del menú justo debajo de la barra fija. */
 section[id] {
   scroll-margin-top: 5.5rem;
 }
-
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--fuente-titulos);
 }
-
-.fuente-mono-tecnica {
-  font-family: var(--fuente-mono);
-}
-
 /* Tarjetas de imagen: ampliación y oscurecimiento al pasar el cursor */
 .contenedor-tarjeta-imagen {
   position: relative;
@@ -57,21 +43,17 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 1.25rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .contenedor-tarjeta-imagen img {
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .contenedor-tarjeta-imagen:hover img {
   transform: scale(1.06);
 }
-
 .capa-tarjeta-imagen {
   isolation: isolate;
   background: linear-gradient(180deg, rgba(6, 14, 26, 0.08) 0%, rgba(6, 14, 26, 0.56) 54%, rgba(6, 14, 26, 0.96) 100%);
   transition: all 0.4s ease;
 }
-
 /* El desenfoque aparece gradualmente hacia la base de la fotografía. */
 .capa-tarjeta-imagen::before {
   content: "";
@@ -85,16 +67,13 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 48%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 48%);
 }
-
 .capa-tarjeta-imagen > * {
   position: relative;
   z-index: 1;
 }
-
 .contenedor-tarjeta-imagen:hover .capa-tarjeta-imagen {
   background: linear-gradient(180deg, rgba(6, 14, 26, 0.25) 0%, rgba(6, 14, 26, 0.75) 50%, rgba(6, 14, 26, 0.98) 100%);
 }
-
 /* Lectura progresiva industrial: sin estado de selección al hacer clic.
    El celeste aparece con el puntero, el teclado o una pulsación táctil. */
 .tarjeta-industrial {
@@ -103,20 +82,17 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
   transition: outline-color .22s ease, box-shadow .3s ease;
 }
-
 /* Posición uniforme del contenido en las cuatro tarjetas de la cuadrícula. */
 .tarjeta-industrial-regular .capa-tarjeta-imagen {
   justify-content: flex-start;
   padding-top: 4.25rem;
 }
-
 .tarjeta-industrial .resumen-tarjeta-industrial {
   opacity: 1;
   max-height: 5rem;
   overflow: hidden;
   transition: opacity 0.25s ease, max-height 0.3s ease, margin 0.3s ease;
 }
-
 .tarjeta-industrial .detalles-tarjeta-industrial {
   opacity: 0;
   max-height: 0;
@@ -124,155 +100,48 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0.5rem);
   transition: opacity 0.25s ease, max-height 0.35s ease, transform 0.3s ease;
 }
-
 @media (hover: hover) and (pointer: fine) {
-  .tarjeta-industrial:hover {outline-color:rgba(56,189,248,.8)}
-  .tarjeta-industrial:hover .resumen-tarjeta-industrial {opacity:0;max-height:0;margin:0}
-  .tarjeta-industrial:hover .detalles-tarjeta-industrial {opacity:1;max-height:6rem;overflow:auto;transform:translateY(0)}
+  .tarjeta-industrial:hover {
+    outline-color: rgba(56,189,248,.8);
+  }
+  .tarjeta-industrial:hover .resumen-tarjeta-industrial {
+    opacity: 0;
+    max-height: 0;
+    margin: 0;
+  }
+  .tarjeta-industrial:hover .detalles-tarjeta-industrial {
+    opacity: 1;
+    max-height: 6rem;
+    overflow: auto;
+    transform: translateY(0);
+  }
   .tarjeta-industrial:hover .capa-tarjeta-imagen {
-    background:linear-gradient(180deg,rgba(6,14,26,.23),rgba(6,30,49,.83) 52%,rgba(6,14,26,.98));
+    background: linear-gradient(180deg,rgba(6,14,26,.23),rgba(6,30,49,.83) 52%,rgba(6,14,26,.98));
   }
 }
-
 /* :focus-visible no deja un anillo celeste persistente tras el clic del ratón. */
 .tarjeta-industrial:focus-visible,
-.tarjeta-industrial[data-touch-open="true"] {outline-color:rgba(56,189,248,.8)}
+.tarjeta-industrial[data-touch-open="true"] {
+  outline-color: rgba(56,189,248,.8);
+}
 .tarjeta-industrial:focus-visible .resumen-tarjeta-industrial,
-.tarjeta-industrial[data-touch-open="true"] .resumen-tarjeta-industrial {opacity:0;max-height:0;margin:0}
+.tarjeta-industrial[data-touch-open="true"] .resumen-tarjeta-industrial {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+}
 .tarjeta-industrial:focus-visible .detalles-tarjeta-industrial,
-.tarjeta-industrial[data-touch-open="true"] .detalles-tarjeta-industrial {opacity:1;max-height:6rem;overflow:auto;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){
-  .tarjeta-industrial,.tarjeta-industrial .resumen-tarjeta-industrial,.tarjeta-industrial .detalles-tarjeta-industrial {transition:none}
+.tarjeta-industrial[data-touch-open="true"] .detalles-tarjeta-industrial {
+  opacity: 1;
+  max-height: 6rem;
+  overflow: auto;
+  transform: translateY(0);
 }
-
-/* Fondo fotográfico de la portada */
-.fondo-portada-foto {
-  background: linear-gradient(180deg, rgba(6, 14, 26, 0.82) 0%, rgba(11, 25, 44, 0.92) 65%, rgba(6, 14, 26, 0.98) 100%),
-              url('https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1920&q=80') center center / cover no-repeat;
-}
-
-/* Fondo fijo del banner central */
-.fondo-banner-foto {
-  background: linear-gradient(rgba(6, 14, 26, 0.88), rgba(6, 14, 26, 0.88)),
-              url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=80') center center / cover fixed no-repeat;
-}
-
-/* Efectos de resplandor */
-.resplandor-dorado {
-  box-shadow: 0 0 30px -5px rgba(216, 155, 63, 0.35);
-}
-
-.resplandor-azul {
-  box-shadow: 0 0 30px -5px rgba(56, 189, 248, 0.35);
-}
-
-.tarjeta-resplandor {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.tarjeta-resplandor:hover {
-  box-shadow: 0 20px 40px -15px rgba(11, 25, 44, 0.12), 0 0 0 1px rgba(216, 155, 63, 0.35);
-  transform: translateY(-4px);
-}
-
-.tarjeta-resplandor-oscura {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.tarjeta-resplandor-oscura:hover {
-  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(216, 155, 63, 0.25);
-  border-color: rgba(216, 155, 63, 0.6);
-  transform: translateY(-4px);
-}
-
-/* Paneles translúcidos con desenfoque */
-.panel-cristal-claro {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-}
-
-.panel-cristal-oscuro {
-  background: rgba(11, 25, 44, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Botones de las pestañas técnicas */
-.boton-pestana-tecnica {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 3.5rem;
-  padding-inline: clamp(0.55rem, 0.9vw, 1rem);
-  justify-content: center;
-  gap: clamp(0.35rem, 0.55vw, 0.55rem);
-  border-radius: 0.85rem;
-  font-size: clamp(0.68rem, 0.82vw, 0.82rem);
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.boton-pestana-tecnica span {
-  display: block;
-  min-width: 0;
-  white-space: nowrap;
-}
-
-/* Las etiquetas no tienen el mismo largo: PMU y SCADA reciben más espacio. */
-.boton-pestana-tecnica[data-pestana="pmu"] {
-  flex-grow: 1.28;
-}
-
-.boton-pestana-tecnica[data-pestana="scada"] {
-  flex-grow: 1.12;
-}
-
-/* Evita que una etiqueta pueda dibujarse sobre la pestaña siguiente. */
-.boton-pestana-tecnica {
-  overflow: hidden;
-}
-
-.boton-pestana-tecnica svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex: 0 0 auto;
-}
-
-.boton-pestana-tecnica:not(.activa):hover {
-  background-color: rgba(30, 41, 59, 0.95);
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow:
-    inset 0 0 0 1px rgba(56, 189, 248, 0.08),
-    0 6px 16px rgba(2, 8, 23, 0.28);
-}
-
-.boton-pestana-tecnica.activa {
-  background: linear-gradient(135deg, #e7aa48 0%, #d89b3f 100%) !important;
-  color: #07111f !important;
-  font-weight: 700 !important;
-  box-shadow:
-    0 8px 22px rgba(216, 155, 63, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
-  border-color: #e7aa48 !important;
-}
-
-@media (max-width: 1100px) {
-  .boton-pestana-tecnica {
-    flex: 0 0 auto;
-    min-width: max-content;
-    padding-inline: 1rem;
-    font-size: 0.78rem;
+@media(prefers-reduced-motion:reduce) {
+  .tarjeta-industrial,.tarjeta-industrial .resumen-tarjeta-industrial,.tarjeta-industrial .detalles-tarjeta-industrial {
+    transition: none;
   }
 }
-
 /* Barra de desplazamiento personalizada */
 ::-webkit-scrollbar {
   width: 8px;
@@ -287,112 +156,30 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: #facc15;
 }
-
-/* Insignia para certificaciones SEC y CEN */
-.insignia-sec {
-  background: linear-gradient(135deg, #0b192c 0%, #1e3a5f 100%);
-  border: 1px solid rgba(216, 155, 63, 0.6);
-}
-
-/* Animación suave de aparición */
-@keyframes aparecerSuavemente {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animar-aparicion {
-  animation: aparecerSuavemente 0.4s ease-out forwards;
-}
-
-/* Ajustes para pantallas pequeñas */
-@media (max-width: 768px) {
-  .titulo-portada {
-    font-size: 2.25rem;
-    line-height: 1.18;
-  }
-}
-
-/* Composición de la sección de suministros en escritorio.
-   El encabezado queda un poco más alto y se aumenta el aire antes de las tarjetas,
-   manteniendo toda la sección dentro de una pantalla. */
-@media (min-width: 1280px) {
-  #suministros > div > .grid:first-child {
-    transform: translateY(-2rem);
-  }
-
-  #suministros > div > .grid:first-child + .grid {
-    margin-top: 4.25rem;
-  }
-}
-
-/* La sección de ventajas fue retirada de la navegación y de la vista del sitio. */
-/* Visibilidad editable desde el gestor de Ingeniería. */
-
 /* Navegación desde el menú superior con barra fija.
    La barra se reduce a unos 4.25rem al hacer scroll, por lo que las secciones
    comienzan justo debajo de ella, sin quedar tapadas ni mostrar una franja
    de la sección anterior. Las secciones cortas ocupan el alto visible restante. */
 @media (min-width: 1024px) {
-  #experiencia,
   #soluciones-electricas,
   #soluciones-industriales,
   #suministros,
-  #cotizador,
-  #contacto {
+  #cotizador {
     scroll-margin-top: 4.25rem !important;
   }
-
-  #experiencia {
-    height: calc(100vh - 4.25rem) !important;
-    min-height: calc(100vh - 4.25rem) !important;
-  }
-
   #suministros {
     min-height: calc(100vh - 4.25rem) !important;
   }
-
   #soluciones-electricas,
-  #soluciones-industriales,
-  #contacto {
+  #soluciones-industriales {
     min-height: auto !important;
   }
 }
-
-/* Sección de contacto retirada de la vista y de la navegación. */
-/* Visibilidad editable desde el gestor de Ingeniería. */
-
-/* Pie de página simplificado: a la izquierda queda solo el logo y
-   en contacto se muestra un único dato de Elizabeth Tobar. */
-/* Visibilidad editable desde el gestor de Ingeniería. */
-
-/* Visibilidad editable desde el gestor de Ingeniería. */
-
-footer > div > .grid > div:last-child ul > li:nth-child(2) {
-  padding-top: 0 !important;
-}
-
-@media (min-width: 1024px) {
-  footer > div > .grid {
-    grid-template-columns: 1.25fr 1fr 1fr 0.9fr !important;
-  }
-
-  footer > div > .grid > div:first-child {
-    grid-column: auto !important;
-  }
-}
-
 /* Navegación superior simplificada: el logo ya funciona como acceso al inicio. */
 #barra-navegacion-principal nav a[href="#inicio"],
 #menu-movil nav a[href="#inicio"] {
   display: none !important;
 }
-
 /* Soluciones Industriales usa el mismo lenguaje visual de Soluciones Eléctricas,
    pero con el celeste propio de la sección industrial. */
 #barra-navegacion-principal nav a[href="#soluciones-industriales"] {
@@ -413,19 +200,14 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   box-shadow: 0 1px 2px rgba(2, 8, 23, 0.18);
   transition: all 0.25s ease;
 }
-
 #barra-navegacion-principal nav a[href="#soluciones-industriales"]:hover {
   background: rgba(14, 165, 233, 0.18) !important;
   border-color: rgba(56, 189, 248, 0.50) !important;
 }
-
-
-
 #barra-navegacion-principal nav a[href="#soluciones-industriales"]::after {
   content: none !important;
   display: none !important;
 }
-
 /* Versión móvil del acceso a Soluciones Industriales. */
 #menu-movil nav a[href="#soluciones-industriales"] {
   padding: 0.875rem !important;
@@ -439,14 +221,10 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   font-weight: 700 !important;
   font-size: 1rem !important;
 }
-
-
-
 #menu-movil nav a[href="#soluciones-industriales"]::after {
   content: none !important;
   display: none !important;
 }
-
 /* Ambos accesos destacados del nav tienen exactamente la misma altura. */
 #barra-navegacion-principal nav a[href="#soluciones-electricas"],
 #barra-navegacion-principal nav a[href="#soluciones-industriales"] {
@@ -454,27 +232,16 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   min-height: 2.5rem !important;
   box-sizing: border-box;
 }
-
 /* Selector flotante de WhatsApp simplificado a una sola opción. */
-
-
-
-
-
-
 #selector-whatsapp > .space-y-2 > a:first-child {
   padding: 1rem !important;
   border-color: rgba(16, 185, 129, 0.35) !important;
   background: rgba(15, 23, 42, 0.95) !important;
 }
-
 #selector-whatsapp > .space-y-2 > a:first-child:hover {
   border-color: rgba(52, 211, 153, 0.75) !important;
   background: rgba(16, 185, 129, 0.08) !important;
 }
-
-
-
 #selector-whatsapp .rt-wsp-title {
   display: block;
   color: #34d399;
@@ -483,7 +250,6 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   font-weight: 800;
   margin-bottom: 0.35rem;
 }
-
 #selector-whatsapp .rt-wsp-description {
   display: block;
   color: #94a3b8;
@@ -491,11 +257,9 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   line-height: 1.1rem;
   font-weight: 400;
 }
-
 /* ========================================================================== */
 /* PROPUESTA BICOLOR: PORTADA OSCURA + CUERPO CLARO                           */
 /* ========================================================================== */
-
 :root {
   --tema-claro-fondo: #ffffff;
   --tema-claro-alterno: #f5f7fa;
@@ -505,207 +269,95 @@ footer > div > .grid > div:last-child ul > li:nth-child(2) {
   --tema-claro-texto: #475569;
   --tema-claro-texto-suave: #64748b;
 }
-
 /* Experiencia: primera transición desde la portada oscura hacia blanco. */
-#experiencia {
-  background: var(--tema-claro-fondo) !important;
-  border-color: var(--tema-claro-borde) !important;
-}
-
-#experiencia > div > .grid > div:first-child h2 {
-  color: var(--tema-claro-titulo) !important;
-}
-
-#experiencia > div > .grid > div:first-child p {
-  color: var(--tema-claro-texto) !important;
-}
-
-#experiencia > div > .grid > div:first-child strong {
-  color: #1e293b !important;
-}
-
-#experiencia > div > .grid > div:first-child .grid.grid-cols-2 > div {
-  background: #f8fafc !important;
-  border-color: var(--tema-claro-borde) !important;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
-}
-
-#experiencia > div > .grid > div:first-child .grid.grid-cols-2 .text-slate-300 {
-  color: #334155 !important;
-}
-
-#experiencia .contenedor-tarjeta-imagen {
-  border-color: #dbe3ec !important;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10) !important;
-}
-
 /* Soluciones eléctricas: gris muy claro para diferenciar la sección sin volver al oscuro. */
 #soluciones-electricas {
   background: #f8fafc !important;
   border-color: var(--tema-claro-borde) !important;
 }
-
 #soluciones-electricas > div > div:first-child > .text-center h2 {
   color: var(--tema-claro-titulo) !important;
 }
-
 #soluciones-electricas > div > div:first-child > .text-center p {
   color: var(--tema-claro-texto) !important;
 }
-
 #soluciones-electricas > div > div:first-child > .text-center p strong {
   color: #1e293b !important;
 }
-
 #soluciones-electricas > div > div:first-child .contenedor-tarjeta-imagen {
   border-color: #dbe3ec !important;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10) !important;
 }
-
-/* Explorador técnico pasa de panel oscuro a una superficie blanca corporativa. */
-#explorador-tecnico > div {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-color: var(--tema-claro-borde) !important;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08) !important;
-}
-
-#explorador-tecnico > div > div:first-child {
-  border-color: var(--tema-claro-borde) !important;
-}
-
-#explorador-tecnico h3,
-#explorador-tecnico #contenido-pestana-tecnica .text-white {
-  color: var(--tema-claro-titulo) !important;
-}
-
-#explorador-tecnico .text-slate-300,
-#explorador-tecnico .text-slate-400 {
-  color: var(--tema-claro-texto-suave) !important;
-}
-
-#explorador-tecnico .bg-slate-950,
-#explorador-tecnico .bg-slate-900,
-#explorador-tecnico .bg-slate-900\/80 {
-  background-color: #f8fafc !important;
-}
-
-#explorador-tecnico .border-slate-800,
-#explorador-tecnico .border-slate-700 {
-  border-color: var(--tema-claro-borde) !important;
-}
-
-#explorador-tecnico .boton-pestana-tecnica:not(.activa) {
-  background: #ffffff !important;
-  color: #475569 !important;
-  border-color: #dbe3ec !important;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-}
-
-#explorador-tecnico .boton-pestana-tecnica:not(.activa):hover {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
 /* Los textos sobre fotografías se mantienen blancos para asegurar legibilidad. */
 #soluciones-electricas .capa-tarjeta-imagen .text-white,
 #soluciones-electricas .capa-tarjeta-imagen .text-slate-300,
-#soluciones-electricas .capa-tarjeta-imagen .text-slate-100,
-#explorador-tecnico .capa-tarjeta-imagen .text-white,
-#explorador-tecnico .capa-tarjeta-imagen .text-slate-300 {
+#soluciones-electricas .capa-tarjeta-imagen .text-slate-100 {
   color: #ffffff !important;
 }
-
 /* Soluciones industriales: blanco puro + acentos celestes. */
 #soluciones-industriales {
   background: var(--tema-claro-fondo) !important;
   border-color: var(--tema-claro-borde) !important;
 }
-
 #soluciones-industriales > div > .grid > div:first-child h2 {
   color: var(--tema-claro-titulo) !important;
 }
-
 #soluciones-industriales > div > .grid > div:first-child p {
   color: var(--tema-claro-texto) !important;
 }
-
 #soluciones-industriales > div > .grid > div:first-child strong {
   color: #1e293b !important;
 }
-
 #soluciones-industriales > div > .grid > div:first-child .bg-slate-950 {
   background: #f8fafc !important;
   border-color: var(--tema-claro-borde) !important;
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
 }
-
 #soluciones-industriales > div > .grid > div:first-child .bg-slate-950 .text-slate-300 {
   color: #475569 !important;
 }
-
 #soluciones-industriales .contenedor-tarjeta-imagen {
   border-color: #dbe3ec !important;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10) !important;
 }
-
 #soluciones-industriales .capa-tarjeta-imagen .text-white,
 #soluciones-industriales .capa-tarjeta-imagen .text-slate-100,
 #soluciones-industriales .capa-tarjeta-imagen .text-slate-300 {
   color: #ffffff !important;
 }
-
 /* Suministros: un segundo tono claro ligeramente gris azulado. */
 #suministros {
   background: var(--tema-claro-alterno) !important;
   border-color: var(--tema-claro-borde) !important;
 }
-
-#suministros > div > .grid:first-child h2 {
-  color: var(--tema-claro-titulo) !important;
-}
-
-#suministros > div > .grid:first-child p,
-#suministros > div > .mt-7 p {
-  color: var(--tema-claro-texto) !important;
-}
-
 #suministros article {
   background: var(--tema-claro-tarjeta) !important;
   border-color: var(--tema-claro-borde) !important;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
 }
-
 #suministros article:hover {
   box-shadow: 0 18px 38px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(216, 155, 63, 0.20) !important;
 }
-
 #suministros article h3 {
   color: var(--tema-claro-titulo) !important;
 }
-
 #suministros article p {
   color: var(--tema-claro-texto) !important;
 }
-
 /* Cotizador y footer permanecen oscuros: cierre visual y contraste de acción. */
 #cotizador {
   background: var(--marca-azul-oscuro-950) !important;
 }
-
 footer {
   background: var(--marca-azul-oscuro-950) !important;
 }
-
 /* En móvil se conserva la misma lógica de contraste sin perder legibilidad. */
 @media (max-width: 1023px) {
-  #experiencia,
   #soluciones-industriales {
     background: #ffffff !important;
   }
-
   #soluciones-electricas,
   #suministros {
     background: #f8fafc !important;
   }
 }
-

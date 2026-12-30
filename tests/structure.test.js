@@ -3,17 +3,19 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {defaults,schema}=require('../server/store');
 const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+const compactCss=source=>source.replace(/\s*([{}:;])\s*/g,'$1').replace(/;}/g,'}').replace(/\s+!important/g,'!important').replace(/@media\s+\(/g,'@media(');
 const calculator=fs.readFileSync(require('node:path').join(__dirname,'..','calculadora.html'),'utf8');
 test('secciones retiradas siguen ocultas, sin anclas huérfanas ni campos de cotización eliminados',()=>{
   assert.equal(defaults.fields['ventajas.visible'],false);
   assert.equal(defaults.fields['contacto.visible'],false);
+  assert.doesNotMatch(html,/<section id="(?:ventajas|contacto)"|href="#(?:ventajas|contacto)"|data-cms-visibility="contacto.whatsappSegundo"/);
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const a of html.matchAll(/\bhref="#([^"]+)"/g))assert.ok(ids.has(a[1]),a[1]);
   assert.ok(ids.has('cotizacion-nombre'));assert.ok(ids.has('cotizacion-telefono'));assert.ok(ids.has('cotizacion-correo'));
   for(const id of ['cotizacion-empresa','cotizacion-region','cotizacion-urgencia','cotizacion-detalles'])assert.ok(!ids.has(id));
   for(const g of schema.groups)for(const f of g.fields){
     if(['pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible','pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13','pie-1.14','pie-1.18','pie-1.19'].includes(f.key))continue;
-    if(f.key==='contact.email'||f.key==='contact.whatsapp'||['banner','experiencia-industrial'].includes(g.key))continue;
+    if(f.key==='contact.email'||f.key==='contact.whatsapp'||['banner','experiencia-industrial','ventajas'].includes(g.key)||/^navegacion-(?:1\.(?:12|13|14|15)|2\.(?:11|12|15|16))$/.test(f.key)||(g.key==='contacto'&&!/^contacto-2\.[1-4]$/.test(f.key)))continue;
     assert.ok((html+calculator).includes('"'+f.key+'"'),f.key);
   }
   assert.equal((html.match(/class="rt-flip-card"/g)||[]).length,6);
@@ -33,7 +35,7 @@ test('cotizador con cuatro entradas verticales a la izquierda y vista previa y a
   for(const channel of ['whatsapp','gmail','outlook']){
     assert.ok(section.indexOf('id="enviar-cotizacion-'+channel+'"')>section.indexOf('id="resumen-cotizacion"'));
   }
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8'));
   assert.match(section,/<div class="rt-quote-layout">[\s\S]*?<form id="formulario-cotizacion-proyecto" class="rt-quote-fields rt-quote-panel">/);
   assert.match(section,/<div class="rt-quote-result rt-quote-panel"/);
   assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
@@ -78,7 +80,7 @@ test('la vista previa permanece visible en el panel derecho y los botones aparec
 });
 
 test('industrial: resalta con hover y teclado, no con el foco provocado por un clic',()=>{
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','style-soluciones.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','style-soluciones.css'),'utf8'));
   assert.match(css,/\.tarjeta-industrial:hover[^}]*outline-color:/);
   assert.match(css,/\.tarjeta-industrial:focus-visible/);
   assert.doesNotMatch(css,/\.tarjeta-industrial:focus(?=[\s{,])/);
@@ -98,8 +100,8 @@ test('requerimientos convergen en cotizador, sin promesas de rapidez ni CTA come
   assert.equal(defaults.fields['cotizador-1.2']+' '+defaults.fields['cotizador-1.3'],'Cotiza con nosotros');
 });
 test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
-  const supply=fs.readFileSync(require('node:path').join(__dirname,'..','css','suministros.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8'));
+  const supply=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','suministros.css'),'utf8'));
   const js=fs.readFileSync(require('node:path').join(__dirname,'..','js','main.js'),'utf8');
   assert.match(css,/scroll-margin-top:var\(--rt-nav-height\)!important/);
   assert.match(css,/#soluciones-industriales\{\s*min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
@@ -114,7 +116,7 @@ test('Suministros destaca en ambos menús sin perder los enlaces editables',()=>
     assert.equal(links.length,2,id);
     for(const [link] of links)assert.equal(link.includes('rt-nav-highlight--supply'),id==='suministros');
   }
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8'));
   assert.match(css,/#barra-navegacion-principal nav \.rt-nav-highlight\{[\s\S]*?height:2\.5rem/);
 });
 
@@ -137,14 +139,14 @@ test('los paneles de experiencia salen del flujo sin dejar huecos y Nosotros con
   for(const key of ['nosotros.title','nosotros.description','nosotros.mission','nosotros.vision'])assert.ok(html.includes('data-cms-field="'+key+'"'));
   assert.ok(html.includes('data-cms-field-src="nosotros.image"'));
   assert.equal(defaults.fields['nosotros.visible'],true);
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css/ingenieria.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css/ingenieria.css'),'utf8'));
   assert.doesNotMatch(css,/rt-industry|rt-experience|banner-tecnico|experiencia-industrial/);
   assert.match(css,/\.rt-about-copy\{\s*max-width:min\(46rem,calc\(45vw/);
   assert.match(css,/mask-image:linear-gradient\(180deg,transparent 0%,#0005 3%,#000b 7%,#000 15%,#000 42%,#000e 55%,#0009 70%,#0004 85%,transparent 100%\)/);
 });
 
 test('retícula eléctrica más contenida en escritorio, con separación y altura responsiva',()=>{
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  const css=compactCss(fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8'));
   assert.match(css,/#soluciones-electricas>div\{max-width:80rem;padding-inline:clamp/);
   assert.match(css,/margin-top:clamp\(1.4rem,3.5vh,2rem\);gap:clamp\(1.2rem,2.6vh,1.7rem\)/);
   assert.match(css,/@media\(min-width:1024px\)\{[\s\S]*?#soluciones-electricas>div\{max-width:80rem/);

@@ -12,8 +12,6 @@
   }
 })();
 
-
-
 function iniciarSelectorTemaRTPOWER() {
   const barra = document.getElementById('barra-navegacion-principal');
   const menuMovil = document.getElementById('menu-movil');
@@ -97,7 +95,6 @@ function iniciarSelectorTemaRTPOWER() {
   actualizarBotones();
 }
 
-
 function iniciarMenuMovil() {
   const botonAbrirMenu = document.getElementById('boton-menu-movil');
   const menuMovil = document.getElementById('menu-movil');
@@ -169,7 +166,6 @@ function iniciarBarraAlDesplazar() {
   });
 }
 
-
 // Marca únicamente la sección visible; conserva los colores del menú.
 function iniciarIndicadorSeccion() {
   const links = [...document.querySelectorAll('#barra-navegacion-principal a[href^="#"], #menu-movil a[href^="#"]')]
@@ -236,7 +232,6 @@ function iniciarSelectorWhatsApp() {
   });
 }
 
-
 /* RT Ingeniería: interacciones públicas. El contenido se carga antes de inicializar iconos y tarjetas. */
 document.addEventListener('DOMContentLoaded', async () => {
   await window.rtContenidoReady;
@@ -249,7 +244,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.RTSupply?.init();
   iniciarCotizadorProyecto();
   iniciarSelectorWhatsApp();
-  iniciarFormularioContacto();
   iniciarApariciones();
   try { window.lucide?.createIcons(); } catch (e) { console.warn('Iconos no disponibles',e); }
 });
@@ -307,8 +301,6 @@ function iniciarApariciones() {
     ...document.querySelectorAll('#soluciones-electricas .rt-flip-card'),
     ...document.querySelectorAll('#soluciones-industriales .tarjeta-industrial'),
     ...document.querySelectorAll('#suministros .rt-supply-tile'),
-    ...document.querySelectorAll('#ventajas [data-cms-item]'),
-    ...document.querySelectorAll('#contacto [data-cms-item]'),
     ...document.querySelectorAll('#cotizador > div > div:first-child')
   ];
   const observer=new IntersectionObserver(entries=>{
@@ -363,18 +355,4 @@ function iniciarCotizadorProyecto() {
   enviar('enviar-cotizacion-whatsapp',(m,c)=>'https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(m.texto));
   enviar('enviar-cotizacion-gmail',(m,c)=>'https://mail.google.com/mail/?view=cm&fs=1&'+new URLSearchParams({to:c.email,su:'Cotización RT POWER: '+m.servicio+' - '+m.nombre,body:m.texto}));
   enviar('enviar-cotizacion-outlook',(m,c)=>'https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:c.email,subject:'Cotización RT POWER: '+m.servicio+' - '+m.nombre,body:m.texto}));
-}
-
-function iniciarFormularioContacto() {
-  const form=document.getElementById('formulario-contacto-principal'),alerta=document.getElementById('alerta-contacto');
-  if(!form||!alerta)return;
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    const d=new FormData(form);
-    const msg=['CONSULTA - RT POWER INGENIERÍA','Nombre: '+d.get('nombre'),'Correo: '+d.get('correo'),'Teléfono: '+d.get('telefono'),'','Mensaje: '+d.get('mensaje')].join('\n');
-    // No se declara enviado: el visitante confirma el envío en WhatsApp.
-    window.open('https://wa.me/'+contactoOperativo().whatsapp+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
-    alerta.classList.remove('hidden');
-  });
 }

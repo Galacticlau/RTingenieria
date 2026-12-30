@@ -62,9 +62,11 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Importar css -->
-  <link rel="stylesheet" href="css/style-soluciones.css">
-<link rel="stylesheet" href="css/ingenieria.css?v=20261230-5"><link rel="stylesheet" href="css/suministros.css?v=20261230-1">
-<link rel="stylesheet" href="css/temas.css?v=20261230-1"></head>
+  <link rel="stylesheet" href="css/style-soluciones.css?v=20261230-6">
+  <link rel="stylesheet" href="css/ingenieria.css?v=20261230-6">
+  <link rel="stylesheet" href="css/suministros.css?v=20261230-6">
+  <link rel="stylesheet" href="css/temas.css?v=20261230-6">
+</head>
 
 <body class="bg-slate-950 text-slate-100 selection:bg-marca-dorado-500 selection:text-slate-950" id="inicio">
   <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
@@ -89,7 +91,6 @@
       <!-- NAVEGACIÓN PARA COMPUTADOR -->
       <nav class="hidden xl:flex items-center space-x-1 font-medium text-sm text-slate-300" aria-label="Navegación principal">
 
-
         <!-- Soluciones Eléctricas Destacado -->
         <a href="#soluciones-electricas" class="px-4 py-2 rounded-xl text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition-all flex items-center gap-2 font-bold shadow-sm" data-cms-field-href="navegacion-1.5">
           <i data-lucide="zap" class="w-4 h-4 fill-amber-400/30"></i>
@@ -101,8 +102,7 @@
         <a href="#suministros" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors rt-nav-highlight rt-nav-highlight--supply" data-cms-field-href="navegacion-1.10" data-cms-field="navegacion-1.11">Suministros</a>
         <a href="https://rtpower.cl/productos" class="rt-nav-highlight rt-nav-highlight--store" data-cms-field-href="nav.storeHref"><i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i> <span data-cms-field="nav.storeLabel">Tienda</span></a>
         <a href="calculadora.html" data-calc-link data-cms-visibility="calc.navVisible" data-cms-field="calc.nav" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors rt-cms-hidden">Calculadoras</a>
-        <a href="#ventajas" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors rt-cms-hidden" data-cms-field-href="navegacion-1.12" data-cms-field="navegacion-1.13">Ventajas</a>
-        <a href="#contacto" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors rt-cms-hidden" data-cms-field-href="navegacion-1.14" data-cms-field="navegacion-1.15">Contacto</a>
+
       </nav>
 
       <!-- BOTÓN PRINCIPAL DE COTIZACIÓN -->
@@ -139,7 +139,6 @@
 
     <nav class="flex flex-col space-y-3 py-6 text-base font-medium" aria-label="Navegación móvil">
 
-
       <a href="#soluciones-electricas" class="enlace-menu-movil p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold flex items-center justify-between" data-cms-field-href="navegacion-2.4">
         <span class="flex items-center gap-2">
           <i data-lucide="zap" class="w-4 h-4"></i> <span data-cms-field="navegacion-2.5">Soluciones Eléctricas &amp; CEN</span>
@@ -150,9 +149,9 @@
       <a href="#suministros" class="enlace-menu-movil p-3 rounded-xl hover:bg-slate-800 text-slate-200 rt-nav-highlight rt-nav-highlight--supply" data-cms-field-href="navegacion-2.9" data-cms-field="navegacion-2.10">Suministros y Ferretería Técnica</a>
       <a href="https://rtpower.cl/productos" class="enlace-menu-movil rt-nav-highlight rt-nav-highlight--store" data-cms-field-href="nav.storeHref"><i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i> <span data-cms-field="nav.storeLabel">Tienda</span></a>
       <a href="calculadora.html" data-calc-link data-cms-visibility="calc.navVisible" data-cms-field="calc.nav" class="enlace-menu-movil p-3 rounded-xl hover:bg-slate-800 text-slate-200 rt-cms-hidden">Calculadoras</a>
-      <a href="#ventajas" class="enlace-menu-movil p-3 rounded-xl hover:bg-slate-800 text-slate-200 rt-cms-hidden" data-cms-field-href="navegacion-2.11" data-cms-field="navegacion-2.12">Nuestras Ventajas (SEC A)</a>
+
       <a href="#cotizador" class="enlace-menu-movil p-3 rounded-xl hover:bg-slate-800 text-slate-200" data-cms-field-href="navegacion-2.13" data-cms-field="navegacion-2.14">Cotizador de Proyectos</a>
-      <a href="#contacto" class="enlace-menu-movil p-3 rounded-xl hover:bg-slate-800 text-slate-200 rt-cms-hidden" data-cms-field-href="navegacion-2.15" data-cms-field="navegacion-2.16">Contacto Directo</a>
+
     </nav>
 
     <div class="mt-auto pt-6 border-t border-slate-800 space-y-3">
@@ -166,10 +165,7 @@
       </a>
     </div>
   </div>
-
-  <!-- ========================================================================= -->
   <!-- SOLUCIONES ELÉCTRICAS & SECTOR ENERGÉTICO           -->
-  <!-- ========================================================================= -->
   <section id="nosotros" class="rt-about" data-cms-visibility="nosotros.visible" aria-labelledby="rt-about-title">
     <div class="rt-about-layout">
       <div class="rt-about-copy">
@@ -219,122 +215,221 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10" data-cms-collection="electricas">
           <!-- 01 Informes y Reportes / PMGD -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-1"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/pmgd.webp" alt="Proyecto PMGD y Netbilling" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">01</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">PMGD y Netbilling</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Ingeniería, conexión, telemedida y cumplimiento normativo para proyectos de generación distribuida.
-              </p>
-            </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de PMGD y Netbilling" aria-expanded="false"></button></div>
-
-          <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/pmgd.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">01</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-1">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/pmgd.webp" alt="Proyecto PMGD y Netbilling" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">01</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">PMGD y Netbilling</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Ingeniería, conexión, telemedida y cumplimiento normativo para proyectos de generación distribuida.
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de PMGD y Netbilling" aria-expanded="false"></button>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">Soluciones Integrales para PMGD y Netbilling</h3><p class="rt-flip-description" data-cms-prop="backDescription">Desarrollamos soluciones técnicas llave en mano para Pequeños Medios de Generación Distribuida (PMGD) y sistemas Netbilling, asegurando el estricto cumplimiento de los estándares exigidos por el Coordinador Eléctrico Nacional.</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Diseño e ingeniería de conexión conforme a la Norma Técnica de Conexión y Operación (NTCO).</li><li>Integración de protecciones eléctricas, reconectadores y celdas de media tensión.</li><li>Sistemas de telemedida y comunicación hacia centros de control y distribuidoras.</li><li>Tramitación y declaración SEC con Ingenieros Certificados Clase A.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article><!-- 02 SITR -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-2"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/sitr.webp" alt="SITR tiempo real CEN" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">02</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">SITR (Tiempo Real CEN)</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Integración y transmisión continua de datos al CEN mediante protocolos homologados (DNP3, ICCP, 104).
-              </p>
-            </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de SITR (Tiempo Real CEN)" aria-expanded="false"></button></div>
-
-          <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/sitr.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">02</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/pmgd.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">01</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">Soluciones Integrales para PMGD y Netbilling</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Desarrollamos soluciones técnicas llave en mano para Pequeños Medios de Generación Distribuida (PMGD) y sistemas Netbilling, asegurando el estricto cumplimiento de los estándares exigidos por el Coordinador Eléctrico Nacional.</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Diseño e ingeniería de conexión conforme a la Norma Técnica de Conexión y Operación (NTCO).</li>
+                    <li>Integración de protecciones eléctricas, reconectadores y celdas de media tensión.</li>
+                    <li>Sistemas de telemedida y comunicación hacia centros de control y distribuidoras.</li>
+                    <li>Tramitación y declaración SEC con Ingenieros Certificados Clase A.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">SITR - Sistema de Información en Tiempo Real para el CEN</h3><p class="rt-flip-description" data-cms-prop="backDescription">Implementación integral de la plataforma de transmisión y monitoreo de datos operativos en tiempo real entre la central de generación o subestación y el Coordinador Eléctrico Nacional (CEN).</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Configuración y enlace mediante protocolos DNP3 TCP/IP, ICCP/TASE.2 o IEC 60870-5-104.</li><li>Integración de RTUs, gateways industriales y switches rugerizados.</li><li>Pruebas de enlace de datos punto a punto en coordinación directa con ingenieros del CEN.</li><li>Redundancia en canales de comunicación mediante fibra óptica, enlaces dedicados o 4G/LTE industrial.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article><!-- 03 PMU -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-3"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/pmu.webp" alt="Medición fasorial PMU" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">03</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">PMU (Phasor Measurement Unit)</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Monitoreo sincronizado de variables fasoriales en tiempo real para análisis de estabilidad del SEN.
-              </p>
             </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de PMU (Phasor Measurement Unit)" aria-expanded="false"></button></div>
-
-          <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/pmu.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">03</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+          </article>
+          <!-- 02 SITR -->
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-2">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/sitr.webp" alt="SITR tiempo real CEN" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">02</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">SITR (Tiempo Real CEN)</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Integración y transmisión continua de datos al CEN mediante protocolos homologados (DNP3, ICCP, 104).
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de SITR (Tiempo Real CEN)" aria-expanded="false"></button>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">PMU - Unidades de Medición Fasorial</h3><p class="rt-flip-description" data-cms-prop="backDescription">Monitoreo sincronizado de fasores de tensión y corriente en tiempo real con alta resolución temporal para análisis dinámico del Sistema Eléctrico Nacional.</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Medición de fasores sincrónicos conforme a la norma IEEE C37.118.</li><li>Integración de concentradores de datos fasoriales locales y transmisión remota.</li><li>Detección temprana de oscilaciones de potencia y perturbaciones en la red.</li><li>Sincronización horaria absoluta vía GPS con precisión de microsegundos.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article><!-- 04 SLRP -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-4"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/slrp.webp" alt="SLRP oscilografías" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">04</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">SLRP (Oscilografías y Registros)</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Acceso remoto y descarga automatizada de eventos y registros COMTRADE para auditorías del CEN.
-              </p>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/sitr.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">02</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">SITR - Sistema de Información en Tiempo Real para el CEN</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Implementación integral de la plataforma de transmisión y monitoreo de datos operativos en tiempo real entre la central de generación o subestación y el Coordinador Eléctrico Nacional (CEN).</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Configuración y enlace mediante protocolos DNP3 TCP/IP, ICCP/TASE.2 o IEC 60870-5-104.</li>
+                    <li>Integración de RTUs, gateways industriales y switches rugerizados.</li>
+                    <li>Pruebas de enlace de datos punto a punto en coordinación directa con ingenieros del CEN.</li>
+                    <li>Redundancia en canales de comunicación mediante fibra óptica, enlaces dedicados o 4G/LTE industrial.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
+              </div>
             </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de SLRP (Oscilografías y Registros)" aria-expanded="false"></button></div>
-
-          <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/slrp.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">04</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+          </article>
+          <!-- 03 PMU -->
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-3">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/pmu.webp" alt="Medición fasorial PMU" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">03</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">PMU (Phasor Measurement Unit)</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Monitoreo sincronizado de variables fasoriales en tiempo real para análisis de estabilidad del SEN.
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de PMU (Phasor Measurement Unit)" aria-expanded="false"></button>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">SLRP - Sistema de Lectura Remota de Parámetros y Oscilografías</h3><p class="rt-flip-description" data-cms-prop="backDescription">Plataforma automatizada que permite al Coordinador Eléctrico Nacional acceder de forma remota y segura a los registros oscilográficos y secuencias de eventos de los relés de protección.</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Descarga y conversión automatizada a formato COMTRADE (IEEE C37.111).</li><li>Conexión segura y encriptada mediante VPN o SSH para auditoría de eventos posteriores a una falla.</li><li>Compatible con relés de marcas líderes como SEL, Siemens, ABB, GE y Schneider.</li><li>Almacenamiento local redundante con respaldo histórico para auditorías regulatorias.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article><!-- 05 Sincronización Horaria -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-5"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/sincronizacion.webp" alt="Sincronización horaria GPS" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">05</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">Sincronización Horaria</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Sincronización horaria de alta precisión mediante GPS y protocolos PTP, IRIG-B y NTP para subestaciones.
-              </p>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/pmu.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">03</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">PMU - Unidades de Medición Fasorial</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Monitoreo sincronizado de fasores de tensión y corriente en tiempo real con alta resolución temporal para análisis dinámico del Sistema Eléctrico Nacional.</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Medición de fasores sincrónicos conforme a la norma IEEE C37.118.</li>
+                    <li>Integración de concentradores de datos fasoriales locales y transmisión remota.</li>
+                    <li>Detección temprana de oscilaciones de potencia y perturbaciones en la red.</li>
+                    <li>Sincronización horaria absoluta vía GPS con precisión de microsegundos.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
+              </div>
             </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de Sincronización Horaria" aria-expanded="false"></button></div>
-
-          <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/sincronizacion.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">05</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+          </article>
+          <!-- 04 SLRP -->
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-4">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/slrp.webp" alt="SLRP oscilografías" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">04</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">SLRP (Oscilografías y Registros)</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Acceso remoto y descarga automatizada de eventos y registros COMTRADE para auditorías del CEN.
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de SLRP (Oscilografías y Registros)" aria-expanded="false"></button>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">Sincronización Horaria de Alta Precisión (GPS / PTP / IRIG-B)</h3><p class="rt-flip-description" data-cms-prop="backDescription">Sistemas maestros de sincronización de tiempo mediante receptores satelitales GPS/GNSS para garantizar la concordancia cronológica exacta de todos los relés, PMU y sistemas SCADA.</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Relojes maestros GPS con salidas PTP, IRIG-B y NTP.</li><li>Antenas exteriores de alta ganancia con supresores de transitorios y rayos.</li><li>Garantía de sincronismo temporal para análisis forense de fallas.</li><li>Cumplimiento de las exigencias de tiempo del Coordinador Eléctrico Nacional.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article><!-- 06 Monitoreo y Control -->
-          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-6"><div class="rt-flip-inner"><div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
-            <img src="assets/servicios/scada.webp" alt="Monitoreo y control remoto" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
-            <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
-              <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">06</span>
-              <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">Monitoreo y Control Remoto</h4>
-              <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
-                Supervisión y operación remota de interruptores y procesos eléctricos con plataformas SCADA.
-              </p>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/slrp.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">04</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">SLRP - Sistema de Lectura Remota de Parámetros y Oscilografías</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Plataforma automatizada que permite al Coordinador Eléctrico Nacional acceder de forma remota y segura a los registros oscilográficos y secuencias de eventos de los relés de protección.</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Descarga y conversión automatizada a formato COMTRADE (IEEE C37.111).</li>
+                    <li>Conexión segura y encriptada mediante VPN o SSH para auditoría de eventos posteriores a una falla.</li>
+                    <li>Compatible con relés de marcas líderes como SEL, Siemens, ABB, GE y Schneider.</li>
+                    <li>Almacenamiento local redundante con respaldo histórico para auditorías regulatorias.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
+              </div>
             </div>
-          <button class="rt-flip-open" type="button" aria-label="Ver información de Monitoreo y Control Remoto" aria-expanded="false"></button></div>
-
-        <div class="rt-flip-back" aria-hidden="true" inert="">
-              <img class="rt-flip-back-photo" src="assets/servicios/scada.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
-              <div class="rt-flip-top">
-                <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">06</span><span>Alcance técnico</span></span>
-                <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+          </article>
+          <!-- 05 Sincronización Horaria -->
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-5">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/sincronizacion.webp" alt="Sincronización horaria GPS" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">05</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">Sincronización Horaria</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Sincronización horaria de alta precisión mediante GPS y protocolos PTP, IRIG-B y NTP para subestaciones.
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de Sincronización Horaria" aria-expanded="false"></button>
               </div>
-              <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica"><h3 class="rt-flip-title" data-cms-prop="backTitle">Monitoreo, Control y SCADA Remoto</h3><p class="rt-flip-description" data-cms-prop="backDescription">Sistemas avanzados de supervisión y control para centrales de generación, plantas solares, subestaciones e industrias con paneles de información en tiempo real.</p><ul class="rt-flip-bullets" data-cms-prop-list="bullets"><li>Desarrollo de pantallas HMI intuitivas con diagramas unilineales interactivos.</li><li>Control de interruptores, reconectadores, inversores fotovoltaicos y generadores.</li><li>Alarmas tempranas en tiempo real y notificaciones ante eventos críticos.</li><li>Acceso web seguro desde distintos dispositivos para operadores y gerencia técnica.</li></ul></div><div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a></div></div></div></article></div>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/sincronizacion.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">05</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">Sincronización Horaria de Alta Precisión (GPS / PTP / IRIG-B)</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Sistemas maestros de sincronización de tiempo mediante receptores satelitales GPS/GNSS para garantizar la concordancia cronológica exacta de todos los relés, PMU y sistemas SCADA.</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Relojes maestros GPS con salidas PTP, IRIG-B y NTP.</li>
+                    <li>Antenas exteriores de alta ganancia con supresores de transitorios y rayos.</li>
+                    <li>Garantía de sincronismo temporal para análisis forense de fallas.</li>
+                    <li>Cumplimiento de las exigencias de tiempo del Coordinador Eléctrico Nacional.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- 06 Monitoreo y Control -->
+          <article class="rt-flip-card" data-flipped="false" data-cms-item="electricas-6">
+            <div class="rt-flip-inner">
+              <div class="contenedor-tarjeta-imagen border border-slate-800 shadow-xl group  rt-flip-front" aria-hidden="false">
+                <img src="assets/servicios/scada.webp" alt="Monitoreo y control remoto" class="w-full h-64 object-cover" data-cms-prop-src="image" data-cms-prop-alt="alt">
+                <div class="capa-tarjeta-imagen absolute inset-0 flex flex-col justify-end p-6">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-mono font-bold flex items-center justify-center text-xs mb-2" data-cms-number="">06</span>
+                  <h4 class="titulo-tarjeta-industrial text-xl font-bold text-white mb-1" data-cms-prop="title">Monitoreo y Control Remoto</h4>
+                  <p class="text-slate-300 text-xs leading-relaxed" data-cms-prop="description">
+                    Supervisión y operación remota de interruptores y procesos eléctricos con plataformas SCADA.
+                  </p>
+                </div>
+                <button class="rt-flip-open" type="button" aria-label="Ver información de Monitoreo y Control Remoto" aria-expanded="false"></button>
+              </div>
+              <div class="rt-flip-back" aria-hidden="true" inert="">
+                <img class="rt-flip-back-photo" src="assets/servicios/scada.webp" alt="" aria-hidden="true" data-cms-prop-src="image">
+                <div class="rt-flip-top">
+                  <span class="rt-flip-identity"><span class="rt-flip-index" data-cms-number="">06</span><span>Alcance técnico</span></span>
+                  <button class="rt-flip-close" type="button"><i data-lucide="undo-2" aria-hidden="true"></i> Volver</button>
+                </div>
+                <div class="rt-flip-scroll" tabindex="0" role="region" aria-label="Información técnica">
+                  <h3 class="rt-flip-title" data-cms-prop="backTitle">Monitoreo, Control y SCADA Remoto</h3>
+                  <p class="rt-flip-description" data-cms-prop="backDescription">Sistemas avanzados de supervisión y control para centrales de generación, plantas solares, subestaciones e industrias con paneles de información en tiempo real.</p>
+                  <ul class="rt-flip-bullets" data-cms-prop-list="bullets">
+                    <li>Desarrollo de pantallas HMI intuitivas con diagramas unilineales interactivos.</li>
+                    <li>Control de interruptores, reconectadores, inversores fotovoltaicos y generadores.</li>
+                    <li>Alarmas tempranas en tiempo real y notificaciones ante eventos críticos.</li>
+                    <li>Acceso web seguro desde distintos dispositivos para operadores y gerencia técnica.</li>
+                  </ul>
+                </div>
+                <div class="rt-flip-actions"><a class="rt-flip-cta" href="#cotizador" data-cms-prop="cta" data-quote-area="Energía">Solicitar cotización</a>
+                </div>
+              </div>
+            </div>
+          </article>
+              </div>
       </div>
 
     </div>
   </section>
-
-  <!-- ========================================================================= -->
   <!-- SECCIÓN 2: CONTROL, AUTOMATIZACIÓN Y SOLUCIONES INDUSTRIALES              -->
-  <!-- ========================================================================= -->
   <section id="soluciones-industriales" class="py-16 bg-slate-900 relative" data-cms-visibility="industriales.visible">
     <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -470,10 +565,7 @@
 
     </div>
   </section>
-
-  <!-- ========================================================================= -->
   <!-- SECCIÓN 3: FERRETERÍA Y SUMINISTRO ESPECIALIZADO                          -->
-  <!-- ========================================================================= -->
   <section id="suministros" class="rt-supply-section" data-cms-visibility="suministros.visible" aria-labelledby="suministros-titulo">
     <div class="rt-supply-container">
       <div class="rt-supply-network">
@@ -556,123 +648,7 @@
       </div>
     </div>
   </section>
-
-  <!-- ========================================================================= -->
-  <!-- SECCIÓN 4: NUESTRAS VENTAJAS (POR QUÉ ELEGIR RT POWER)                    -->
-  <!-- ========================================================================= -->
-  <section id="ventajas" class="py-24 bg-slate-900 relative rt-cms-hidden" data-cms-visibility="ventajas.visible">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-5 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
-            <i data-lucide="award" class="w-3.5 h-3.5"></i>
-            <span data-cms-field="ventajas-1.1">Diferenciadores Clave</span>
-          </div>
-
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            <span data-cms-field="ventajas-1.2">Un solo equipo para</span> <br>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200" data-cms-field="ventajas-1.3">diferentes necesidades</span>
-          </h2>
-
-          <p class="text-slate-300 text-base leading-relaxed">
-            <strong class="text-white" data-cms-field="ventajas-1.4">Ingeniería que conecta. Soluciones que impulsan.</strong> <span data-cms-field="ventajas-1.5">En RT POWER combinamos la rigurosidad técnica de los estándares eléctricos chilenos con la agilidad y cercanía que tu empresa necesita.</span>
-          </p>
-
-          <div class="p-5 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
-                <i data-lucide="shield" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="text-sm font-bold text-white" data-cms-field="ventajas-1.6">Certificación SEC Clase A</div>
-                <div class="text-xs text-slate-400" data-cms-field="ventajas-1.7">Máxima categoría regulatoria para proyectos de alta complejidad</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-2">
-            <a href="#cotizador" class="px-7 py-3.5 rounded-xl bg-marca-dorado-500 hover:bg-marca-dorado-400 text-slate-950 font-black text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-amber-500/25 rt-cms-hidden" data-cms-field-href="ventajas-1.8">
-              <span data-cms-field="ventajas-1.9">Conversemos sobre tu próximo proyecto</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Cuadrícula de ventajas -->
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4" data-cms-collection="ventajas">
-          
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-1">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Evaluación técnica en terreno</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Inspección física y diagnóstico in situ de tus activos.</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-2">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Diseño e integración a medida</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Soluciones adaptadas a tu infraestructura real.</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-3">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Puesta en servicio y soporte</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Acompañamiento técnico hasta la operación definitiva.</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-4">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Ingenieros Multidisciplinarios</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Eléctricos SEC A, Automatización y Software.</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-5">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Documentación e Ingeniería Final</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Planos as-built, memorias y protocolos completos.</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-start gap-3" data-cms-item="ventajas-6">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white" data-cms-prop="title">Atención Técnica y Comercial Directa</div>
-              <div class="text-xs text-slate-400 mt-0.5" data-cms-prop="description">Contacto directo con los líderes de proyecto sin demoras.</div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
   <!-- SECCIÓN 5: COTIZADOR INTERACTIVO DE PROYECTOS                             -->
-  <!-- ========================================================================= -->
   <section id="cotizador" class="rt-quote-section bg-marca-azul-oscuro-950 border-t border-slate-800 relative" data-cms-visibility="cotizador.visible">
     <div class="rt-quote-container">
       
@@ -735,167 +711,7 @@
       </div>
     </div>
   </section>
-
-  <!-- ========================================================================= -->
-  <!-- SECCIÓN 6: CONTACTO DIRECTO & EQUIPO                                      -->
-  <!-- ========================================================================= -->
-  <section id="contacto" class="py-24 bg-slate-900 relative rt-cms-hidden" data-cms-visibility="contacto.visible">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
-          <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
-          <span data-cms-field="contacto-1.1">Canales Oficiales</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          <span data-cms-field="contacto-1.2">Conversemos Sobre tu</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200" data-cms-field="contacto-1.3">Próximo Proyecto</span>
-        </h2>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed" data-cms-field="contacto-1.4">
-          Atención técnica y comercial directa. Solicita una evaluación técnica, agenda una visita en terreno o envíanos tu requerimiento.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" data-cms-collection="contactos">
-        
-        <!-- TARJETA DEL ÁREA TÉCNICA (Elizabeth Tobar) -->
-        <div class="p-8 rounded-3xl bg-slate-950 border border-amber-500/30 shadow-2xl relative group hover:border-amber-500 transition-all flex flex-col justify-between" data-cms-item="contactos-1">
-          <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 font-bold">
-              <i data-lucide="wrench" class="w-7 h-7" data-cms-prop-data-lucide="icon"></i>
-            </div>
-            
-            <div>
-              <span class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider" data-cms-prop="badge">Liderazgo Técnico</span>
-              <h3 class="text-xl font-extrabold text-white mt-1" data-cms-prop="title">Área Comercial</h3>
-              <p class="text-sm font-semibold text-slate-300" data-cms-prop="name">Elizabeth Tobar</p>
-              <p class="text-xs text-slate-400 mt-1" data-cms-prop="description">Soluciones eléctricas, cumplimiento CEN, especificaciones de ingeniería y visitas a terreno.</p>
-            </div>
-
-            <div class="pt-2 space-y-2 text-sm">
-              <a href="mailto:elisabet.tobar@rtpower.cl" class="flex items-center gap-2.5 text-slate-300 hover:text-amber-400 transition-colors" data-cms-prop-href="emailHref">
-                <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
-                <span data-cms-prop="email">elisabet.tobar@rtpower.cl</span>
-              </a>
-              <a href="tel:+56942584408" class="flex items-center gap-2.5 text-slate-300 hover:text-amber-400 transition-colors" data-cms-prop-href="phoneHref">
-                <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
-                <span data-cms-prop="phone">+56 9 6814 15257</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20te%20contacto%20desde%20la%20web%20rtpower.cl%20para%20una%20consulta%20t%C3%A9cnica." target="_blank" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-all" data-cms-prop-href="ctaHref">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span data-cms-prop="cta">Contactar a Elizabeth por WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- TARJETA DEL ÁREA COMERCIAL (Elizabeth Tobar) -->
-        <div class="p-8 rounded-3xl bg-slate-950 border border-sky-500/30 shadow-2xl relative group hover:border-sky-500 transition-all flex flex-col justify-between" data-cms-item="contactos-2">
-          <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4 font-bold">
-              <i data-lucide="briefcase" class="w-7 h-7" data-cms-prop-data-lucide="icon"></i>
-            </div>
-            
-            <div>
-              <span class="text-xs font-mono font-bold text-sky-400 uppercase tracking-wider" data-cms-prop="badge">Gestión Comercial</span>
-              <h3 class="text-xl font-extrabold text-white mt-1" data-cms-prop="title">Área Comercial</h3>
-              <p class="text-sm font-semibold text-slate-300" data-cms-prop="name">Elizabeth Tobar</p>
-              <p class="text-xs text-slate-400 mt-1" data-cms-prop="description">Cotizaciones formales, contratos de abastecimiento, órdenes de compra y facturación.</p>
-            </div>
-
-            <div class="pt-2 space-y-2 text-sm">
-              <a href="mailto:elisabet.tobar@rtpower.cl" class="flex items-center gap-2.5 text-slate-300 hover:text-sky-400 transition-colors" data-cms-prop-href="emailHref">
-                <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
-                <span data-cms-prop="email">elisabet.tobar@rtpower.cl</span>
-              </a>
-              <a href="tel:+56942584408" class="flex items-center gap-2.5 text-slate-300 hover:text-sky-400 transition-colors" data-cms-prop-href="phoneHref">
-                <i data-lucide="phone" class="w-4 h-4 text-sky-400"></i>
-                <span data-cms-prop="phone">+56 9 4258 4408</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20te%20contacto%20desde%20la%20web%20rtpower.cl%20para%20una%20cotizaci%C3%B3n%20comercial." target="_blank" class="w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-all" data-cms-prop-href="ctaHref">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span data-cms-prop="cta">Contactar a Elizabeth por WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- FORMULARIO DIRECTO O INFO INSTITUCIONAL -->
-        <div class="p-8 rounded-3xl bg-slate-950 border border-slate-800 shadow-2xl flex flex-col justify-between" data-cms-item="contactos-3">
-          <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-slate-800 text-slate-200 flex items-center justify-center mb-4 font-bold">
-              <i data-lucide="globe" class="w-7 h-7 text-amber-400" data-cms-prop-data-lucide="icon"></i>
-            </div>
-
-            <div>
-              <span class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider" data-cms-prop="badge">Cobertura Nacional</span>
-              <h3 class="text-xl font-extrabold text-white mt-1" data-cms-prop="title">RT POWER Chile</h3>
-              <p class="text-xs text-slate-400 mt-1" data-cms-prop="description">Servicios en terreno en todo Chile y soporte remoto continuo.</p>
-            </div>
-
-            <div class="pt-2 space-y-3 text-sm text-slate-300">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
-                <span data-cms-prop="coverage">Operaciones en todo el territorio nacional</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="link" class="w-4 h-4 text-sky-400"></i>
-                <a href="https://www.rtpower.cl" class="text-sky-400 hover:underline" data-cms-prop="site" data-cms-prop-href="siteHref">www.rtpower.cl</a>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
-                <span data-cms-prop="schedule">Lunes a Viernes: 08:30 a 18:30 hrs</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <a href="#cotizador" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all border border-slate-700" data-cms-prop-href="ctaHref">
-              <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
-              <span data-cms-prop="cta">Abrir Cotizador Online</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Formulario de mensaje rápido -->
-      <div class="mt-14 max-w-4xl mx-auto bg-slate-950/90 rounded-3xl p-8 border border-slate-800 shadow-xl">
-        <h3 class="text-xl font-bold text-white mb-2 text-center" data-cms-field="contacto-1.5">Envíanos un mensaje rápido</h3>
-        <p class="text-xs text-slate-400 text-center mb-6" data-cms-field="contacto-1.6">Te responderemos a la brevedad con la asesoría requerida.</p>
-
-        <form id="formulario-contacto-principal" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <input type="text" placeholder="Nombre completo" required class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" name="nombre" aria-label="Nombre completo" data-cms-field-placeholder="contacto-1.7">
-            <input type="email" placeholder="Correo electrónico" required class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" name="correo" aria-label="Correo electrónico" data-cms-field-placeholder="contacto-1.8">
-            <input type="tel" placeholder="Teléfono" required class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none" name="telefono" aria-label="Teléfono" data-cms-field-placeholder="contacto-1.9">
-          </div>
-          <textarea rows="3" placeholder="¿En qué te podemos ayudar? (Ej: Evaluación técnica para central PMGD o mantenimiento de tableros)" required class="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm focus:border-amber-500 focus:outline-none resize-none" name="mensaje" aria-label="¿En qué te podemos ayudar? (Ej: Evaluación técnica para central PMGD o mantenimiento de tableros)" data-cms-field-placeholder="contacto-1.10"></textarea>
-          
-          <div class="flex items-center justify-between flex-wrap gap-4 pt-2">
-            <div id="alerta-contacto" class="hidden text-xs text-emerald-400 font-medium flex items-center gap-1.5" role="status">
-              <i data-lucide="check-circle" class="w-4 h-4"></i>
-              <span data-cms-field="contacto-1.11">Se abrió WhatsApp para que puedas revisar y enviar tu mensaje.</span>
-            </div>
-            <button type="submit" class="ml-auto px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all flex items-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span data-cms-field="contacto-1.12">Abrir mensaje en WhatsApp</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
   <!-- PIE DE PÁGINA                                                                    -->
-  <!-- ========================================================================= -->
   <footer class="rt-footer" aria-label="Información y créditos de RT Power">
     <div class="rt-footer-circuit" aria-hidden="true"><span></span><span></span></div>
     <div class="rt-footer-container">
@@ -958,7 +774,7 @@
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP CON DOS DESTINATARIOS -->
+  <!-- WhatsApp flotante -->
   <div class="fixed bottom-6 right-6 z-50">
     
     <!-- Ventana flotante de selección -->
@@ -977,13 +793,6 @@
         <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20asesor%C3%ADa%20t%C3%A9cnica%20sobre%20soluciones%20el%C3%A9ctricas." target="_blank" class="p-3 rounded-2xl bg-slate-900 hover:bg-slate-850 hover:border-amber-500/50 border border-slate-800 block transition-all" data-cms-field-href="contacto-2.2">
           <div class="rt-wsp-title" data-cms-field="contacto-2.3">¡Contáctate con nosotros!</div><div class="rt-wsp-description" data-cms-field="contacto-2.4">Cuéntanos qué necesitas y nuestro equipo te responderá a la brevedad.</div></a>
 
-        <a href="https://wa.me/56942584408?text=Hola%20Elizabeth,%20necesito%20una%20cotizaci%C3%B3n%20comercial%20de%20RT%20POWER." target="_blank" class="p-3 rounded-2xl bg-slate-900 hover:bg-slate-850 hover:border-sky-500/50 border border-slate-800 block transition-all rt-cms-hidden" data-cms-field-href="contacto-2.5" data-cms-visibility="contacto.whatsappSegundo">
-          <div class="text-xs font-bold text-sky-400 flex items-center gap-1.5">
-            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-            <span data-cms-field="contacto-2.6">Área Comercial (Elizabeth Tobar)</span>
-          </div>
-          <div class="text-[11px] text-slate-400 mt-0.5" data-cms-field="contacto-2.7">Cotizaciones, listas de suministros y compras</div>
-        </a>
       </div>
     </div>
 
@@ -996,8 +805,9 @@
 
   </div>
 
-  <!-- Activa los íconos de Lucide -->
-  <!-- Archivo principal de JavaScript -->
-  <script src="js/contenido.js?v=20261230-1"></script><script src="js/suministros.js?v=20261229-4"></script><script src="js/main.js?v=20261230-2"></script>
+  <!-- Interacciones públicas -->
+  <script src="js/contenido.js?v=20261230-6"></script>
+  <script src="js/suministros.js?v=20261229-4"></script>
+  <script src="js/main.js?v=20261230-6"></script>
 </body>
 </html>

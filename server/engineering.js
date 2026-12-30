@@ -29,7 +29,45 @@ const editorSchema={...schema,groups:schema.groups
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
-const assets = new Set(['index.html','calculadora.html','css/calculadora.css','css/calculadora-circuito.css','js/calculadora-circuito.js','js/calculo-sincrono.js','js/calculadora.js','css/style-soluciones.css','css/temas.css','css/ingenieria.css','css/suministros.css','js/suministros.js','assets/suministros/volumen.webp','assets/suministros/herramientas.webp','assets/suministros/componentes.webp','assets/suministros/equipos.webp','assets/suministros/repuestos.webp','assets/suministros/fondo.webp','assets/servicios/pmgd.webp','assets/servicios/sitr.webp','assets/servicios/pmu.webp','assets/servicios/slrp.webp','assets/servicios/sincronizacion.webp','assets/servicios/scada.webp','assets/marca/austra.webp','assets/paneles/nosotros.webp','assets/paneles/industrial.webp','js/main.js','js/contenido.js','content/defaults.json','admin/admin.css','admin/admin.js']);
+const assets = new Set([
+  // Documentos públicos
+  'index.html',
+  'calculadora.html',
+  // Estilos
+  'css/calculadora.css',
+  'css/calculadora-circuito.css',
+  'css/style-soluciones.css',
+  'css/temas.css',
+  'css/ingenieria.css',
+  'css/suministros.css',
+  // Scripts
+  'js/calculadora-circuito.js',
+  'js/calculo-sincrono.js',
+  'js/calculadora.js',
+  'js/suministros.js',
+  'js/main.js',
+  'js/contenido.js',
+  // Contenido y editor
+  'content/defaults.json',
+  'admin/admin.css',
+  'admin/admin.js',
+  // Fotos, texturas y marca
+  'assets/suministros/volumen.webp',
+  'assets/suministros/herramientas.webp',
+  'assets/suministros/componentes.webp',
+  'assets/suministros/equipos.webp',
+  'assets/suministros/repuestos.webp',
+  'assets/suministros/fondo.webp',
+  'assets/servicios/pmgd.webp',
+  'assets/servicios/sitr.webp',
+  'assets/servicios/pmu.webp',
+  'assets/servicios/slrp.webp',
+  'assets/servicios/sincronizacion.webp',
+  'assets/servicios/scada.webp',
+  'assets/marca/austra.webp',
+  'assets/paneles/nosotros.webp',
+  'assets/paneles/industrial.webp',
+]);
 const safeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function reply(res,code,body,type='text/plain; charset=utf-8'){
   res.statusCode=code;res.setHeader('Content-Type',type);res.end(body);

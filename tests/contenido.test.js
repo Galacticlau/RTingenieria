@@ -70,3 +70,43 @@ test('CMS: solo oculta enlaces explícitamente desactivados o cuyo destino está
   const visible=await render({'electricas.visible':false,'cotizador.visible':true,'ventajas.visible':true,'contacto.visible':false,'calc.navVisible':true,'calc.visible':false,'cta.visible':false});
   assert.deepEqual(visible,[false,true,false,true,false,true,true]);
 });
+
+test('CMS: consulta únicamente nodos enlazados y conserva texto, URL y atributos seguros',async()=>{
+  const queries=[];
+  function bound(attributes){
+    return {
+      ...element(),
+      attributes:{...attributes},
+      getAttributeNames(){return Object.keys(this.attributes);},
+      getAttribute(name){return this.attributes[name]??null;},
+      hasAttribute(name){return Object.hasOwn(this.attributes,name);},
+      setAttribute(name,value){this.attributes[name]=value;},
+      removeAttribute(name){delete this.attributes[name];}
+    };
+  }
+  const title=bound({'data-cms-field':'title'});
+  const link=bound({'data-cms-field-href':'link','href':'#inicio'});
+  const image=bound({'data-cms-field-src':'image','data-cms-field-alt':'alt'});
+  const invalid=bound({'data-cms-field-href':'bad','href':'#inicio'});
+  const root=bound({});
+  root.querySelectorAll=selector=>{
+    queries.push(selector);
+    assert.notEqual(selector,'*');
+    assert.match(selector,/\[data-cms-field\]/);
+    assert.match(selector,/\[data-cms-field-src\]/);
+    return [title,link,image,invalid];
+  };
+  const document={baseURI:'https://example.test/ingenieria/',documentElement:root,querySelectorAll:()=>[]};
+  const window={};
+  const fields={title:'Texto editado',link:'#cotizador',image:'assets/servicios/pmgd.webp',alt:'Central eléctrica',bad:'javascript:alert(1)'};
+  vm.runInNewContext(code,{document,window,location:{search:''},URL,URLSearchParams,
+    fetch:async()=>({ok:true,json:async()=>({version:1,fields,collections:{}})})
+  });
+  await window.rtContenidoReady;
+  assert.equal(queries.length,1);
+  assert.equal(title.textContent,'Texto editado');
+  assert.equal(link.attributes.href,'#cotizador');
+  assert.equal(image.attributes.src,'assets/servicios/pmgd.webp');
+  assert.equal(image.attributes.alt,'Central eléctrica');
+  assert.equal(invalid.attributes.href,undefined);
+});

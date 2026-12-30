@@ -24,9 +24,6 @@
     } else if (attr === 'href' || attr === 'src') {
       const url = safeUrl(value, attr === 'src');
       if (url) el.setAttribute(attr, url); else el.removeAttribute(attr);
-    } else if (attr === 'background') {
-      const url = safeUrl(value, true);
-      if (url) el.style.setProperty('--rt-banner-image', 'url(' + JSON.stringify(url) + ')');
     } else if (attr === 'data-lucide') {
       if (/^[a-z0-9-]{1,60}$/.test(value)) el.setAttribute(attr, value);
     } else if (attr === '') {
@@ -41,7 +38,9 @@
   }
 
   function applyBindings(root, prefix, values) {
-    const els = [root, ...root.querySelectorAll('*')];
+    const attributes = ['', 'href', 'src', 'list', 'data-lucide', 'alt', 'placeholder', 'content', 'value'];
+    const selector = attributes.map(attr => '[' + prefix + (attr ? '-' + attr : '') + ']').join(',');
+    const els = [root, ...root.querySelectorAll(selector)];
     for (const el of els) {
       for (const name of el.getAttributeNames?.() || []) {
         if (name !== prefix && !name.startsWith(prefix + '-')) continue;
