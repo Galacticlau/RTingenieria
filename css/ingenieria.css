@@ -455,7 +455,7 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
 .rt-industry-copy{width:43%;max-width:41rem;margin-left:auto}
 .rt-industry-kicker{margin-bottom:1.55rem;color:#f0b85b}
 .rt-industry-kicker::after{display:none}
-.rt-industry-copy h2{font-size:clamp(2rem,3.4vw,3.65rem);line-height:1.1;text-wrap:initial;margin-bottom:1.35rem}
+.rt-industry-copy h2{font-size:clamp(2rem,4vw,4.35rem);line-height:1.08;text-wrap:initial;margin-bottom:1.35rem}
 @media(max-width:900px){
   #experiencia-industrial.rt-industry-intro{display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0}
   .rt-industry-frame{position:relative;inset:auto;width:100%;aspect-ratio:16/9;filter:none}
@@ -465,4 +465,14 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   .rt-industry-copy{width:100%;max-width:46rem;margin:auto}
   .rt-industry-kicker{margin-bottom:.85rem}
   .rt-industry-copy h2{font-size:clamp(1.85rem,5vw,2.75rem)}
+}
+
+@media(min-width:901px){
+  .rt-industry-photo{transform:scale(1.32);transform-origin:0 0}
+  .rt-industry-frame::after{
+    content:"";position:absolute;left:83.1%;top:65%;width:4rem;height:4rem;
+    transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse,#ffe6ae75 0%,#ffc35c35 15%,transparent 63%);
+  }
+  .rt-industry-copy p{font-size:clamp(1.05rem,1.65vw,1.8rem)}
 }
