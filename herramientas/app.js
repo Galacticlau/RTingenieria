@@ -27,19 +27,32 @@ let state={};
 function topNav(route,t,a){
  const active=t?navAreaOf(t.area)?.id:a?.id||route;
  const tabs=[...NAV_AREAS,{id:"referencias",name:"Referencias técnicas",icon:"▤"}];
- nav.innerHTML=tabs.map(item=>'<a class="area-tab '+(active===item.id?"active":"")+'" href="'+href(item.id)+'" '+(active===item.id?'aria-current="page"':"")+'><span class="tab-icon" aria-hidden="true">'+item.icon+'</span><span>'+html(item.name)+'</span></a>').join("");
+ nav.innerHTML=tabs.map(item=>{
+  const count=item.groups?areaTools(item).length:0;
+  const icon=item.id==="mt"?'<span class="motor-mark"><i></i></span>':item.id==="cc"?'<span class="catalog-wave">∿</span>':item.id==="fv"?'<span class="solar-mark"><i></i></span>':'<span class="pdf-icon"></span>';
+  return '<a class="catalog-tab '+(active===item.id?"active":"")+'" href="'+href(item.id)+'" '+(active===item.id?'aria-current="page"':"")+'><span class="catalog-chip-pins" aria-hidden="true"></span><span class="catalog-tab-face"><span class="module-icon" aria-hidden="true">'+icon+'</span><span class="category-copy"><strong>'+html(item.name)+'</strong><small>'+(count?count+' cálculos':'Normativa y diagramas')+'</small></span><span class="category-status" aria-hidden="true"></span></span><span class="catalog-terminal" aria-hidden="true"></span></a>';
+ }).join("");
  const context=document.querySelector("#contextBar"),toolSwitch=document.querySelector("#toolSwitch");
- document.body.classList.toggle("tool-route",Boolean(t)); context.hidden=!t;
+ document.body.classList.toggle("tool-route",Boolean(t));document.body.classList.toggle("catalog-route",!t); context.hidden=!t;
  toolSwitch.innerHTML=t?'<label for="switchCalc">Cambiar cálculo</label><select id="switchCalc" aria-label="Cambiar cálculo">'+sectionsFor(navAreaOf(t.area)).map(g=>'<optgroup label="'+html(g.title)+'">'+g.tools.map(x=>'<option value="'+x.id+'" '+(x.id===t.id?"selected":"")+'>'+html(x.name)+'</option>').join("")+'</optgroup>').join("")+'</select>':"";
  if(t)document.querySelector("#switchCalc").addEventListener("change",e=>{location.hash=href(e.target.value)});
 }
 const note=message=>'<div class="note">'+html(message)+'</div>';
+function catalogSymbol(t){
+ const symbols={"CC-01":"mm²","CC-02":"≋","CC-03":"◎","CC-04":"⌀","CC-05":"ΔV","CC-06":"P","CC-07":"3∼","CC-08":"A","CC-09":"k","CC-10":"Ω","CC-11":"⇄","CC-12":"ΔP","ME-07":"rpm","ME-08":"s","ME-09":"T","TE-03":"a","FV-12":"Wh","BA-11":"☀","FV-02":"kWh","FV-06":"CC/CA","FV-08":"A","BA-01":"kWh","BA-04":"V","BA-06":"A","BA-07":"h"};
+ if(symbols[t.id])return symbols[t.id];
+ const name=t.name.toLowerCase();
+ if(name.includes("corriente"))return "A";if(name.includes("reactiva"))return "Q";if(name.includes("aparente"))return "S";if(name.includes("potencia"))return "P";
+ if(name.includes("tensión"))return "V";if(name.includes("rendimiento"))return "η";if(name.includes("factor"))return "cos φ";
+ if(name.includes("devanado"))return "N";if(name.includes("impedancia"))return "Z";if(name.includes("carga"))return "%";if(name.includes("energ"))return "kWh";
+ return areaById(t.area).icon;
+}
 function showArea(a){
  crumb.textContent="Calculadora eléctrica / "+a.name;
  const areaResources=a.id==="fv"?'<div class="area-resources"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener noreferrer">Consultar HSP · Explorador Solar</a><a href="'+RGR02+'" target="_blank" rel="noopener noreferrer">RGR 02 · Fotovoltaica</a><a href="'+RGR06+'" target="_blank" rel="noopener noreferrer">RGR 06 · Baterías</a></div>':"";
- const toolsGrid=(tools)=>'<div class="area-tool-grid">'+tools.map(t=>'<a class="area-tool" data-tool="'+t.id+'" href="'+href(t.id)+'"><span class="area-ico">'+areaById(t.area).icon+'</span><div><h3>'+html(t.name)+'</h3><p>'+html(DIDACTIC[t.id]?.question||t.desc)+'</p></div></a>').join("")+'</div>';
+ const toolsGrid=(tools)=>'<div class="area-tool-grid">'+tools.map(t=>'<a class="area-tool board-module" data-tool="'+t.id+'" href="'+href(t.id)+'"><span class="module-icon tool-symbol" aria-hidden="true">'+html(catalogSymbol(t))+'</span><span class="card-port" aria-hidden="true"></span><div class="module-copy"><h3>'+html(t.name)+'</h3><p>'+html(DIDACTIC[t.id]?.question||t.desc)+'</p></div><span class="open-module" aria-hidden="true">↗</span></a>').join("")+'</div>';
  const sections=sectionsFor(a),showTitles=sections.length>1;
- view.innerHTML='<div class="page-title"><h1>'+html(a.name)+'</h1><p>Selecciona el cálculo que quieres realizar.</p></div>'+areaResources+'<div class="'+(a.groups.length>1?"combined-area":"single-area")+'">'+sections.map(g=>'<section class="calc-area-group">'+(showTitles?'<div class="section-head"><h2>'+html(g.title)+'</h2></div>':"")+toolsGrid(g.tools)+'</section>').join("")+'</div>';
+ view.innerHTML='<div class="catalog-section-heading"><h2>'+html(a.name)+'</h2><span>'+areaTools(a).length+' herramientas</span></div>'+areaResources+'<div class="'+(a.groups.length>1?"combined-area":"single-area")+'">'+sections.map(g=>'<section class="calc-area-group">'+(showTitles?'<div class="section-head"><h3>'+html(g.title)+'</h3></div>':"")+toolsGrid(g.tools)+'</section>').join("")+'</div>';
 
 }
 function fieldMarkup(f,value,toolId){
@@ -141,7 +154,8 @@ function formulaMarkup(t,calc,d){
  const symbols=guide.symbols?.length?'<details class="symbol-legend"><summary>Significado de las variables</summary><dl>'+guide.symbols.map(([a,b])=>'<div><dt>'+html(a)+'</dt><dd>'+html(b)+'</dd></div>').join("")+'</dl></details>':"";
  const direct=t.id==="ME-07"&&calc&&d;
  const equations=direct?'<div class="formula-row"><div class="equation">'+rtMath(RT_TEX`n_s=\frac{120f}{p}`)+'</div><div class="equation substitution-equation">'+rtMath(RT_TEX`\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div></div><div class="suite-equations">'+rtMath(RT_TEX`n=n_s·(1−\frac{s}{100})=${resultNumber(calc.results[1].value)}·(1−\frac{${d.motorType==="synchronous"?0:number(d.slip)}}{100})=${resultNumber(calc.results[0].value)}\text{ rpm}`)+'</div>':'<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
- return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+symbols;
+ const substitution=!direct&&calc?.steps&&calc.steps.length<=145&&!qualitative?'<div class="catalog-substitution"><span>Sustitución de valores</span>'+rtSteps(calc.steps)+'</div>':'';
+ return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+substitution+symbols;
 }
 function sourceMarkup(entries){
  return '<ul class="citation-list">'+entries.map(c=>'<li><span class="citation-kind">'+html(c.kind)+'</span><div><strong>'+html(c.author)+'</strong><p>'+(c.url?'<a class="citation-link" href="'+html(c.url)+'" target="_blank" rel="noopener noreferrer">'+html(c.title)+'</a>':html(c.title))+'</p><p class="citation-detail">'+html(c.detail)+'</p></div></li>').join("")+'</ul>';

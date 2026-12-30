@@ -52,7 +52,7 @@ test('navegación omite Nosotros y Experiencia y deja la calculadora en pausa',(
   const navs=[...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].slice(0,2);
   for(const [,nav] of navs){
     assert.doesNotMatch(nav,/href="#(?:nosotros|banner-tecnico)"/);
-    assert.match(nav,/<a href="calculadora\.html"[^>]*data-cms-visibility="calc.navVisible"[^>]*rt-cms-hidden/);
+    assert.match(nav,/<a href="herramientas\/"[^>]*data-cms-visibility="calc.navVisible"[^>]*rt-cms-hidden/);
     assert.ok(nav.indexOf('href="#soluciones-electricas"')<nav.indexOf('href="#soluciones-industriales"'));
     assert.ok(nav.indexOf('href="#soluciones-industriales"')<nav.indexOf('href="#suministros"'));
   }
