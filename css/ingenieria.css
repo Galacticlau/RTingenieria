@@ -87,57 +87,6 @@
 /* Same dark technical face in both themes, just like the photographic front. */
 body.tema-claro .rt-flip-back{box-shadow:inset 0 0 0 1px #f4c77c17,0 10px 26px #30405822}
 @media(max-width:640px){#soluciones-electricas .rt-flip-card{--rt-card-height:20rem}.rt-flip-title{font-size:1.15rem}}
-/* Experiencia: misma fotografía editable, ahora con su propio espacio visual. */
-#banner-tecnico.rt-experience{
-  position:relative;isolation:isolate;display:grid;align-items:center;
-  background:radial-gradient(ellipse at 78% 40%,#183047 0%,transparent 62%),#0a1422;
-  border-block:1px solid #293646;min-height:calc(100svh - var(--rt-nav-height));
-  padding:clamp(2.5rem,6vh,5rem) 0;color:#f3f6fb;
-}
-.rt-experience-layout{
-  width:100%;max-width:92rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:center;gap:clamp(2rem,5.2vw,5.5rem);
-}
-.rt-experience-copy{min-width:0}
-.rt-experience-kicker{
-  display:inline-flex;align-items:center;gap:.45rem;max-width:100%;
-  color:#efc37a;font:700 .73rem/1.45 var(--fuente-mono,monospace);
-  text-transform:uppercase;letter-spacing:.07em;background:#e8b25b13;
-  border:1px solid #d5a45855;border-radius:999px;padding:.42rem .8rem;
-}
-.rt-experience-copy h2{
-  color:#f5f7fb;font-size:clamp(1.9rem,2.65vw,3.1rem);font-weight:800;
-  letter-spacing:-.035em;line-height:1.15;max-width:20ch;margin:1.4rem 0 1.25rem;
-  text-wrap:balance;overflow-wrap:anywhere;
-}
-.rt-experience-copy p{
-  color:#bccbdc;font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.65;
-  max-width:53ch;margin:0;border-left:2px solid #e1ac5d;padding-left:1.15rem;
-  overflow-wrap:anywhere;
-}
-.rt-experience-photo{
-  position:relative;min-height:clamp(20rem,56vh,32rem);border-radius:1.4rem;overflow:hidden;
-  background:linear-gradient(160deg,#06101a10 15%,#06101a50 62%,#06101ab0),
-    var(--rt-banner-image,url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=80')) center/cover no-repeat;
-  border:1px solid #ab99735c;box-shadow:0 20px 75px #0004,0 0 35px #d4a35e0c;
-}
-.rt-experience-photo::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 1px #f2cc7f16;
-  background:linear-gradient(95deg,#eec47c90,#eec47c05) top left / 42% 1px no-repeat;
-}
-@media(max-width:900px){
-  #banner-tecnico.rt-experience{min-height:0;padding:3rem 0}
-  .rt-experience-layout{grid-template-columns:1fr;max-width:44rem;gap:1.8rem}
-  .rt-experience-copy h2{max-width:26ch;font-size:clamp(1.8rem,5.5vw,2.65rem)}
-  .rt-experience-photo{min-height:0;aspect-ratio:16/10}
-}
-@media(max-height:650px) and (min-width:901px){
-  #banner-tecnico.rt-experience{padding-block:2rem}
-  .rt-experience-photo{min-height:17rem}
-  .rt-experience-copy h2{font-size:clamp(1.8rem,2.4vw,2.5rem)}
-}
 .rt-reveal{opacity:0;translate:0 22px;transition:opacity .55s ease,translate .65s cubic-bezier(.2,.65,.2,1);transition-delay:var(--rt-reveal-delay,0ms)}
 .rt-reveal.rt-visible{opacity:1;translate:0 0}
 .rt-preview-indicator{position:fixed;bottom:.7rem;left:.7rem;padding:.5rem .8rem;color:#172033;background:#f3bd55;z-index:99;font-size:.8rem;font-weight:bold;border-radius:.5rem;max-width:calc(100% - 5rem)}
@@ -213,7 +162,7 @@ body.tema-claro .rt-flip-back{box-shadow:inset 0 0 0 1px #f4c77c17,0 10px 26px #
    El padding estable evita el salto de altura al activar la sombra del menú. */
 :root{--rt-nav-height:75px}
 #barra-navegacion-principal{padding-block:.75rem!important}
-section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#contacto{scroll-margin-top:var(--rt-nav-height)!important}
+section[id],#experiencia,#soluciones-industriales,#cotizador,#contacto{scroll-margin-top:var(--rt-nav-height)!important}
 #soluciones-electricas{scroll-margin-top:0!important}
 #soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:calc(var(--rt-nav-height) + 1.2rem)}
 @media(min-width:1024px){
@@ -346,24 +295,6 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
 }
 #nosotros:not(.rt-cms-hidden)+#soluciones-electricas{scroll-margin-top:var(--rt-nav-height)!important}
 #nosotros:not(.rt-cms-hidden)+#soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:clamp(1.2rem,3.5vh,2.5rem);min-height:calc(100svh - var(--rt-nav-height))!important}
-/* Panel industrial · propuesta A: transición panorámica, no intenta sustituir Experiencia. */
-#experiencia-industrial.rt-industry-intro{
-  isolation:isolate;position:relative;display:grid;align-items:center;overflow:hidden;
-  min-height:clamp(26rem,65svh,40rem);padding:clamp(3rem,7vh,6rem) 0;
-  background:#0a1725;color:#f6f8fb;border-block:1px solid #29394a;
-}
-.rt-industry-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
-.rt-industry-intro::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,#071421f5 0%,#071421eb 18%,#071421b3 40%,#07142130 69%,#07142110),
-    linear-gradient(0deg,#07142180,transparent 24%);
-}
-.rt-industry-layout{width:100%;max-width:92rem;margin:auto;padding-inline:clamp(1.4rem,4vw,3rem)}
-.rt-industry-copy{max-width:48rem;width:55%;min-width:0}
-.rt-industry-kicker{color:#efb95d;font-size:clamp(.82rem,1.2vw,1.1rem);font-weight:750;letter-spacing:.085em;text-transform:uppercase}
-.rt-industry-kicker::after{display:block;content:"";height:2px;width:min(100%,15rem);background:linear-gradient(90deg,#eab35c,#eab35c10);margin:.8rem 0 1.35rem}
-.rt-industry-copy h2{font-size:clamp(2rem,3.35vw,3.65rem);font-weight:850;letter-spacing:-.035em;line-height:1.12;margin:0 0 1.2rem;color:#f8fafc;text-wrap:balance;overflow-wrap:anywhere}
-.rt-industry-copy p{font-size:clamp(1rem,1.3vw,1.25rem);line-height:1.6;color:#dce4ec;max-width:51ch;margin:0;overflow-wrap:anywhere}
 @media(max-width:1000px){
   .rt-about-layout{display:grid;min-height:0;gap:2rem;padding:2.75rem 1.4rem 2rem}
   .rt-about-copy{width:100%;max-width:46rem;margin-inline:auto}
@@ -371,15 +302,10 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   .rt-about-frame{position:relative;inset:auto;width:100%;max-width:46rem;aspect-ratio:16/10;margin:auto;filter:none;border:1px solid #d9aa5c77;border-radius:1rem;overflow:hidden}
   .rt-about-frame::before{display:none}
   .rt-about-photo{inset:0;clip-path:none}
-  .rt-industry-copy{width:80%}
-  .rt-industry-intro::before{background:linear-gradient(90deg,#071421f5,#071421cc 55%,#07142140)}
 }
 @media(max-width:520px){
   .rt-about-principles{grid-template-columns:1fr;gap:1.2rem;margin-top:1.6rem}
   .rt-about-photo img{object-position:57% center}
-  #experiencia-industrial.rt-industry-intro{min-height:26rem}
-  .rt-industry-copy{width:100%}
-  .rt-industry-intro::before{background:linear-gradient(90deg,#071421f0,#071421ba),linear-gradient(0deg,#07142188,transparent)}
 }
 
 /* Acabado de la portada B: curva continua, iluminación ambiental y disolución
@@ -425,49 +351,6 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   .rt-about-photo::after{background:linear-gradient(0deg,#071321c0,transparent 38%)}
 }
 
-/* Panel industrial: opción de referencia con foto a la izquierda, diagonal
-   de azul a dorado y texto en el área oscura a la derecha. */
-#experiencia-industrial.rt-industry-intro{
-  min-height:clamp(27rem,66svh,42rem);
-  background:radial-gradient(ellipse at 58% 45%,#102a3d 0%,transparent 56%),#071520;
-  border-block-color:#101f2c;overflow:hidden;
-}
-.rt-industry-intro::before{display:none}
-.rt-industry-frame{position:absolute;inset:0 auto 0 0;width:57%;filter:drop-shadow(0 0 7px #459fe269) drop-shadow(0 0 17px #ebb8562b);pointer-events:none}
-.rt-industry-frame::before{
-  position:absolute;inset:0;content:"";clip-path:polygon(0 0,100% 0,74% 100%,0 100%);
-  background:radial-gradient(ellipse at 83% 65%,#fff5cf 0%,#f9c45d 5%,transparent 17%),
-    linear-gradient(180deg,#158be8 0%,#5bbcf2 40%,#f3d894 60%,#efb343 100%);
-}
-.rt-industry-image{position:absolute;inset:0 2px 0 0;clip-path:polygon(0 0,100% 0,74% 100%,0 100%);overflow:hidden;background:#102030}
-.rt-industry-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% center;z-index:auto}
-.rt-industry-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#081a2b3b),linear-gradient(0deg,#07142140,transparent 24%)}
-.rt-industry-layout{position:relative;z-index:1;max-width:92rem}
-.rt-industry-copy{width:43%;max-width:41rem;margin-left:auto}
-.rt-industry-kicker{margin-bottom:1.55rem;color:#f0b85b}
-.rt-industry-kicker::after{display:none}
-.rt-industry-copy h2{font-size:clamp(2rem,4vw,4.35rem);line-height:1.08;text-wrap:initial;margin-bottom:1.35rem}
-@media(max-width:900px){
-  #experiencia-industrial.rt-industry-intro{display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0}
-  .rt-industry-frame{position:relative;inset:auto;width:100%;aspect-ratio:16/9;filter:none}
-  .rt-industry-frame::before{clip-path:none}
-  .rt-industry-image{inset:0 0 2px;clip-path:none}
-  .rt-industry-layout{padding:2rem 1.4rem 3rem}
-  .rt-industry-copy{width:100%;max-width:46rem;margin:auto}
-  .rt-industry-kicker{margin-bottom:.85rem}
-  .rt-industry-copy h2{font-size:clamp(1.85rem,5vw,2.75rem)}
-}
-
-@media(min-width:901px){
-  .rt-industry-photo{transform:scale(1.32);transform-origin:0 0}
-  .rt-industry-frame::after{
-    content:"";position:absolute;left:83.1%;top:65%;width:4rem;height:4rem;
-    transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-    background:radial-gradient(ellipse,#ffe6ae75 0%,#ffc35c35 15%,transparent 63%);
-  }
-  .rt-industry-copy p{font-size:clamp(1.05rem,1.65vw,1.8rem)}
-}
-
 /* El texto se mantiene fuera del encuadre incluso en pantallas ultrapanorámicas.
    La parte inferior del marco y de la foto se disuelven por separado. */
 @media(min-width:1001px){
@@ -484,15 +367,4 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   .rt-about-frame::before{
     mask-image:linear-gradient(180deg,#0003 0%,#000a 5%,#000 12%,#000 45%,#000a 61%,#0003 76%,transparent 91%);
   }
-}
-@media(min-width:901px){
-  .rt-industry-frame{width:55%}
-  .rt-industry-layout{
-    max-width:none;
-    padding-left:calc(55% + clamp(1.25rem,2vw,2.5rem));
-    padding-right:clamp(1.4rem,4vw,5rem);
-  }
-  .rt-industry-copy{width:100%;max-width:44rem;margin:0;container-type:inline-size}
-  .rt-industry-copy h2{font-size:clamp(2rem,min(4vw,10cqi),4.35rem)}
-  .rt-industry-copy p{font-size:clamp(1rem,min(1.65vw,4.1cqi),1.8rem)}
 }

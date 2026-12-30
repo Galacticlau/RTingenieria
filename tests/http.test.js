@@ -23,11 +23,11 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     const headers={cookie,origin:base,'Content-Type':'application/json'};
     const init=await(await response('/admin/ingenieria/api',{headers})).json();
     assert.ok(init.csrf);assert.equal(init.revision,0);
-    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','nosotros','electricas','banner','industriales','experiencia-industrial','suministros','cotizador','contacto','pie','seo']);
+    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','nosotros','electricas','industriales','suministros','cotizador','contacto','pie','seo']);
     const group=key=>init.schema.groups.find(g=>g.key===key);
-    assert.equal(group('banner').label,'Experiencia');
+    assert.equal(group('banner'),undefined);
     assert.ok(group('nosotros').fields.some(f=>f.key==='nosotros.mission'&&f.kind==='textarea'));
-    assert.ok(group('experiencia-industrial').fields.some(f=>f.key==='industrialIntro.image'&&f.kind==='image'));
+    assert.equal(group('experiencia-industrial'),undefined);
     assert.equal(group('contacto').label,'WhatsApp flotante');
     assert.deepEqual(group('contacto').fields.map(f=>f.key),['contacto-2.1','contacto-2.2','contacto-2.3','contacto-2.4']);
     assert.deepEqual(group('contacto').collections,[]);
@@ -42,7 +42,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.equal(group('suministros').collections[0].key,'suministros');
     assert.equal(init.draft.fields['calc.visible'],true);
     assert.equal(init.draft.fields['ventajas.visible'],false);
-    const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';draft.fields['nosotros.mission']='Misión modificada';draft.fields['industrialIntro.title']='Experiencia modificada';
+    const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';draft.fields['nosotros.mission']='Misión modificada';
     const body=JSON.stringify({revision:0,content:draft});
     assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body})).status,403);
     headers['X-CSRF-Token']=init.csrf;
@@ -56,7 +56,8 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:1})})).status,200);
     const public2=await(await response('/ingenieria/api/contenido')).json();
     assert.equal(public2.content.collections.electricas[0].title,'Servicio editado');
-    assert.equal(public2.content.fields['industrialIntro.title'],'Experiencia modificada');
+    assert.equal(public2.content.fields['industrialIntro.title'],init.published.fields['industrialIntro.title']);
+    assert.equal(public2.content.fields['banner-1.2'],init.published.fields['banner-1.2']);
     assert.equal(public2.content.fields['nosotros.mission'],'Misión modificada');
     assert.deepEqual(public2.content.collections.ventajas,init.published.collections.ventajas);
     assert.equal(public2.content.fields['ventajas.visible'],false);

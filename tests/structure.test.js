@@ -12,7 +12,7 @@ test('secciones retiradas siguen ocultas, sin anclas huérfanas ni campos de cot
   assert.ok(ids.has('cotizacion-nombre'));assert.ok(ids.has('cotizacion-telefono'));assert.ok(ids.has('cotizacion-correo'));
   for(const id of ['cotizacion-empresa','cotizacion-region','cotizacion-urgencia','cotizacion-detalles'])assert.ok(!ids.has(id));
   for(const g of schema.groups)for(const f of g.fields){
-    if(f.key==='contact.email'||f.key==='contact.whatsapp')continue;
+    if(f.key==='contact.email'||f.key==='contact.whatsapp'||['banner','experiencia-industrial'].includes(g.key))continue;
     assert.ok((html+calculator).includes('"'+f.key+'"'),f.key);
   }
   assert.equal((html.match(/class="rt-flip-card"/g)||[]).length,6);
@@ -93,7 +93,7 @@ test('requerimientos convergen en cotizador, sin promesas de rapidez ni CTA come
   assert.equal((html.match(/class="rt-flip-cta" href="#cotizador"/g)||[]).length,6);
   assert.equal(defaults.fields['suministros-1.5'],'#cotizador');
   assert.equal(defaults.fields['navegacion-2.19'],'#cotizador');
-  assert.doesNotMatch(html.match(/<section[^>]*id="banner-tecnico"[\s\S]*?<\/section>/)[0],/Hablar con el Área Comercial|<a\b/);
+  assert.doesNotMatch(html,/<section[^>]*id="banner-tecnico"/);
   assert.equal(defaults.fields['cotizador-1.2']+' '+defaults.fields['cotizador-1.3'],'Cotiza con nosotros');
 });
 test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
@@ -125,37 +125,19 @@ test('Tienda enlaza al catálogo real en escritorio y móvil con contenido edita
 });
 
 
-test('experiencia ocupa una pantalla de escritorio, con fotografía y textos editables sin invadir la sección siguiente',()=>{
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css/ingenieria.css'),'utf8');
-  const section=html.match(/<section[^>]*id="banner-tecnico"[\s\S]*?<\/section>/)[0];
-  assert.match(section,/class="rt-experience"/);
-  assert.match(section,/data-cms-field-background="banner.image"/);
-  for(const key of ['banner-1.1','banner-1.2','banner-1.3'])assert.ok(section.includes('data-cms-field="'+key+'"'));
-  assert.match(section,/class="rt-experience-photo"/);
-  assert.match(css,/#banner-tecnico\.rt-experience\{[\s\S]*?min-height:calc\(100svh - var\(--rt-nav-height\)\)/);
-  assert.match(css,/var\(--rt-banner-image,/);
-  assert.match(css,/@media\(max-width:900px\)\{[\s\S]*?\.rt-experience-layout\{grid-template-columns:1fr/);
-});
-
-test('Nosotros abre la landing y el panel industrial sigue a Soluciones Industriales',()=>{
+test('los paneles de experiencia salen del flujo sin dejar huecos y Nosotros conserva su diseño',()=>{
   const ids=[...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids[0],'nosotros');
-  assert.equal(ids.indexOf('experiencia-industrial'),ids.indexOf('soluciones-industriales')+1);
-  assert.equal(ids.indexOf('banner-tecnico'),ids.indexOf('soluciones-industriales')-1);
-  assert.equal(ids.indexOf('suministros'),ids.indexOf('experiencia-industrial')+1);
-  assert.equal((html.match(/data-rt-accent-period/g)||[]).length,2);
-  assert.ok(ids.indexOf('soluciones-electricas')<ids.indexOf('experiencia-industrial'));
+  assert.equal(ids.indexOf('soluciones-industriales'),ids.indexOf('soluciones-electricas')+1);
+  assert.equal(ids.indexOf('suministros'),ids.indexOf('soluciones-industriales')+1);
+  for(const id of ['banner-tecnico','experiencia-industrial'])assert.ok(!ids.includes(id));
+  assert.equal((html.match(/data-rt-accent-period/g)||[]).length,1);
   assert.equal((html.match(/data-cms-field-href="nav.aboutHref"/g)||[]).length,0);
-  for(const key of ['nosotros.title','nosotros.description','nosotros.mission','nosotros.vision','industrialIntro.title','industrialIntro.description'])assert.ok(html.includes('data-cms-field="'+key+'"'));
-  for(const key of ['nosotros.image','industrialIntro.image'])assert.ok(html.includes('data-cms-field-src="'+key+'"'));
+  for(const key of ['nosotros.title','nosotros.description','nosotros.mission','nosotros.vision'])assert.ok(html.includes('data-cms-field="'+key+'"'));
+  assert.ok(html.includes('data-cms-field-src="nosotros.image"'));
   assert.equal(defaults.fields['nosotros.visible'],true);
-  assert.equal(defaults.fields['industrialIntro.visible'],true);
-});
-
-test('los paneles mantienen un margen seguro entre fotografía y texto en pantallas anchas',()=>{
-  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
-  assert.match(css,/\.rt-industry-frame\{width:55%\}/);
-  assert.match(css,/padding-left:calc\(55% \+ clamp\(1\.25rem,2vw,2\.5rem\)\)/);
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css/ingenieria.css'),'utf8');
+  assert.doesNotMatch(css,/rt-industry|rt-experience|banner-tecnico|experiencia-industrial/);
   assert.match(css,/\.rt-about-copy\{\s*max-width:min\(46rem,calc\(45vw/);
   assert.match(css,/mask-image:linear-gradient\(180deg,transparent 0%,#0005 3%,#000b 7%,#000 15%,#000 42%,#000e 55%,#0009 70%,#0004 85%,transparent 100%\)/);
 });

@@ -18,12 +18,12 @@ const whatsappLabels={
   'contacto-2.4':'Descripción del mensaje de contacto'
 };
 const editorSchema={...schema,groups:schema.groups
-  .filter(group=>!['ventajas','calculadora'].includes(group.key))
+  .filter(group=>!['ventajas','calculadora','banner','experiencia-industrial'].includes(group.key))
   .map(group=>{
     if(group.key==='contacto')return {...group,label:'WhatsApp flotante',
       fields:group.fields.filter(f=>Object.hasOwn(whatsappLabels,f.key))
         .map(f=>({...f,label:whatsappLabels[f.key]})),collections:[]};
-    return {...group,label:group.key==='banner'?'Experiencia':group.label,
+    return {...group,
       fields:group.fields.filter(f=>!archivedFields.has(f.key))};
   })};
 const ROOT=path.resolve(__dirname,'..');
