@@ -30,7 +30,11 @@
     } else if (attr === 'data-lucide') {
       if (/^[a-z0-9-]{1,60}$/.test(value)) el.setAttribute(attr, value);
     } else if (attr === '') {
-      el.textContent = String(value ?? '');
+      const text = String(value ?? '');
+      if (el.hasAttribute('data-rt-accent-period') && text.endsWith('.')) {
+        const dot=document.createElement('span');dot.className='rt-title-dot';dot.textContent='.';
+        el.replaceChildren(document.createTextNode(text.slice(0,-1)),dot);
+      } else el.textContent = text;
     } else if (['alt', 'placeholder', 'content', 'value'].includes(attr)) {
       el.setAttribute(attr, String(value ?? ''));
     }

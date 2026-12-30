@@ -433,38 +433,6 @@
       "collections": []
     },
     {
-      "key": "experiencia-industrial",
-      "label": "Experiencia industrial",
-      "fields": [
-        {
-          "key": "industrialIntro.visible",
-          "label": "Mostrar sección",
-          "kind": "boolean"
-        },
-        {
-          "key": "industrialIntro.kicker",
-          "label": "Etiqueta superior",
-          "kind": "text"
-        },
-        {
-          "key": "industrialIntro.title",
-          "label": "Título principal",
-          "kind": "text"
-        },
-        {
-          "key": "industrialIntro.description",
-          "label": "Descripción breve",
-          "kind": "textarea"
-        },
-        {
-          "key": "industrialIntro.image",
-          "label": "Fotografía industrial",
-          "kind": "image"
-        }
-      ],
-      "collections": []
-    },
-    {
       "key": "industriales",
       "label": "Soluciones industriales",
       "fields": [
@@ -584,6 +552,38 @@
           ]
         }
       ]
+    },
+    {
+      "key": "experiencia-industrial",
+      "label": "Experiencia industrial",
+      "fields": [
+        {
+          "key": "industrialIntro.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "industrialIntro.kicker",
+          "label": "Etiqueta superior",
+          "kind": "text"
+        },
+        {
+          "key": "industrialIntro.title",
+          "label": "Título principal",
+          "kind": "text"
+        },
+        {
+          "key": "industrialIntro.description",
+          "label": "Descripción breve",
+          "kind": "textarea"
+        },
+        {
+          "key": "industrialIntro.image",
+          "label": "Fotografía industrial",
+          "kind": "image"
+        }
+      ],
+      "collections": []
     },
     {
       "key": "suministros",

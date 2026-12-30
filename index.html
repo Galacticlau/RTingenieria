@@ -63,7 +63,7 @@
 
   <!-- Importar css -->
   <link rel="stylesheet" href="css/style-soluciones.css">
-<link rel="stylesheet" href="css/ingenieria.css?v=20261229-10"><link rel="stylesheet" href="css/suministros.css?v=20261229-4"></head>
+<link rel="stylesheet" href="css/ingenieria.css?v=20261229-11"><link rel="stylesheet" href="css/suministros.css?v=20261229-4"></head>
 
 <body class="bg-slate-950 text-slate-100 selection:bg-marca-dorado-500 selection:text-slate-950" id="inicio">
   <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
@@ -172,7 +172,7 @@
   <section id="nosotros" class="rt-about" data-cms-visibility="nosotros.visible" aria-labelledby="rt-about-title">
     <div class="rt-about-layout">
       <div class="rt-about-copy">
-        <h1 id="rt-about-title" data-cms-field="nosotros.title">Ingeniería cercana, soluciones que hacen la diferencia.</h1>
+        <h1 id="rt-about-title" data-cms-field="nosotros.title" data-rt-accent-period>Ingeniería cercana, soluciones que hacen la diferencia<span class="rt-title-dot">.</span></h1>
         <p class="rt-about-lead" data-cms-field="nosotros.description">Trabajamos junto a nuestros clientes para transformar sus necesidades en soluciones técnicas confiables.</p>
         <div class="rt-about-principles">
           <div class="rt-about-principle">
@@ -185,6 +185,9 @@
           </div>
         </div>
       </div>
+      <svg class="rt-about-clip-def" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+        <clipPath id="rt-about-rounded-clip" clipPathUnits="objectBoundingBox"><path d="M .26 0 C .222 0 .208 .022 .193 .067 L .023 .705 C -.006 .81 .001 .9 .06 .96 Q .09 1 .15 1 H 1 V 0 Z"/></clipPath>
+      </defs></svg>
       <div class="rt-about-frame" aria-hidden="true">
         <div class="rt-about-photo"><img src="assets/paneles/nosotros.webp" data-cms-field-src="nosotros.image" alt="" fetchpriority="high"></div>
       </div>
@@ -349,17 +352,6 @@
   <!-- ========================================================================= -->
   <!-- SECCIÓN 2: CONTROL, AUTOMATIZACIÓN Y SOLUCIONES INDUSTRIALES              -->
   <!-- ========================================================================= -->
-  <section id="experiencia-industrial" class="rt-industry-intro" data-cms-visibility="industrialIntro.visible" aria-labelledby="rt-industry-title">
-    <img class="rt-industry-photo" src="assets/paneles/industrial.webp" data-cms-field-src="industrialIntro.image" alt="" loading="lazy" aria-hidden="true">
-    <div class="rt-industry-layout">
-      <div class="rt-industry-copy">
-        <div class="rt-industry-kicker" data-cms-field="industrialIntro.kicker">Experiencia industrial</div>
-        <h2 id="rt-industry-title" data-cms-field="industrialIntro.title">Ingeniería aplicada a los desafíos de la industria.</h2>
-        <p data-cms-field="industrialIntro.description">Integramos conocimiento técnico y experiencia para desarrollar soluciones que se adapten a cada operación.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="soluciones-industriales" class="py-16 bg-slate-900 relative" data-cms-visibility="industriales.visible">
     <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -493,6 +485,17 @@
 
       </div>
 
+    </div>
+  </section>
+
+  <section id="experiencia-industrial" class="rt-industry-intro" data-cms-visibility="industrialIntro.visible" aria-labelledby="rt-industry-title">
+    <div class="rt-industry-frame" aria-hidden="true"><div class="rt-industry-image"><img class="rt-industry-photo" src="assets/paneles/industrial.webp" data-cms-field-src="industrialIntro.image" alt="" loading="lazy"></div></div>
+    <div class="rt-industry-layout">
+      <div class="rt-industry-copy">
+        <div class="rt-industry-kicker" data-cms-field="industrialIntro.kicker">Experiencia industrial</div>
+        <h2 id="rt-industry-title" data-cms-field="industrialIntro.title" data-rt-accent-period>Ingeniería aplicada a los desafíos de la industria<span class="rt-title-dot">.</span></h2>
+        <p data-cms-field="industrialIntro.description">Integramos conocimiento técnico y experiencia para desarrollar soluciones que se adapten a cada operación.</p>
+      </div>
     </div>
   </section>
 
@@ -1049,6 +1052,6 @@
 
   <!-- Activa los íconos de Lucide -->
   <!-- Archivo principal de JavaScript -->
-  <script src="js/contenido.js?v=20261229-4"></script><script src="js/suministros.js?v=20261229-4"></script><script src="js/main.js?v=20261229-5"></script>
+  <script src="js/contenido.js?v=20261229-5"></script><script src="js/suministros.js?v=20261229-4"></script><script src="js/main.js?v=20261229-5"></script>
 </body>
 </html>

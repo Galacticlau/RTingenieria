@@ -23,7 +23,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaciÃ³n e imÃ
     const headers={cookie,origin:base,'Content-Type':'application/json'};
     const init=await(await response('/admin/ingenieria/api',{headers})).json();
     assert.ok(init.csrf);assert.equal(init.revision,0);
-    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','nosotros','electricas','banner','experiencia-industrial','industriales','suministros','cotizador','contacto','pie','seo']);
+    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','nosotros','electricas','banner','industriales','experiencia-industrial','suministros','cotizador','contacto','pie','seo']);
     const group=key=>init.schema.groups.find(g=>g.key===key);
     assert.equal(group('banner').label,'Experiencia');
     assert.ok(group('nosotros').fields.some(f=>f.key==='nosotros.mission'&&f.kind==='textarea'));
