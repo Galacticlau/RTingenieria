@@ -150,3 +150,11 @@ test('Nosotros abre la landing y el panel industrial sigue a Soluciones Industri
   assert.equal(defaults.fields['nosotros.visible'],true);
   assert.equal(defaults.fields['industrialIntro.visible'],true);
 });
+
+test('los paneles mantienen un margen seguro entre fotografía y texto en pantallas anchas',()=>{
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  assert.match(css,/\.rt-industry-frame\{width:55%\}/);
+  assert.match(css,/padding-left:calc\(55% \+ clamp\(1\.25rem,2vw,2\.5rem\)\)/);
+  assert.match(css,/\.rt-about-copy\{\s*max-width:min\(46rem,calc\(45vw/);
+  assert.match(css,/mask-image:linear-gradient\(180deg,#000 0%,#000 42%,#000e 55%,#0009 70%,#0004 85%,transparent 100%\)/);
+});

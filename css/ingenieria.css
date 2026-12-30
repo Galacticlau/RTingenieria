@@ -476,3 +476,31 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   }
   .rt-industry-copy p{font-size:clamp(1.05rem,1.65vw,1.8rem)}
 }
+
+/* El texto se mantiene fuera del encuadre incluso en pantallas ultrapanorámicas.
+   La parte inferior del marco y de la foto se disuelven por separado. */
+@media(min-width:1001px){
+  .rt-about-copy{
+    max-width:min(46rem,calc(45vw - max(2rem,calc((100vw - 92rem)/2 + 2rem)) - 1.25rem));
+  }
+  .rt-about-frame{
+    mask-image:linear-gradient(180deg,#000 0%,#000 42%,#000e 55%,#0009 70%,#0004 85%,transparent 100%);
+  }
+  .rt-about-photo{
+    mask-image:radial-gradient(ellipse at 0% 83%,transparent 0%,#0005 14%,#000c 30%,#000 55%);
+  }
+  .rt-about-frame::before{
+    mask-image:linear-gradient(180deg,#000 0%,#000 45%,#000a 61%,#0003 76%,transparent 91%);
+  }
+}
+@media(min-width:901px){
+  .rt-industry-frame{width:55%}
+  .rt-industry-layout{
+    max-width:none;
+    padding-left:calc(55% + clamp(1.25rem,2vw,2.5rem));
+    padding-right:clamp(1.4rem,4vw,5rem);
+  }
+  .rt-industry-copy{width:100%;max-width:44rem;margin:0;container-type:inline-size}
+  .rt-industry-copy h2{font-size:clamp(2rem,min(4vw,10cqi),4.35rem)}
+  .rt-industry-copy p{font-size:clamp(1rem,min(1.65vw,4.1cqi),1.8rem)}
+}
