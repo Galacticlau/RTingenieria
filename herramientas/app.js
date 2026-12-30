@@ -34,6 +34,8 @@ function topNav(route,t,a){
  }).join("");
  const context=document.querySelector("#contextBar"),toolSwitch=document.querySelector("#toolSwitch");
  document.body.classList.toggle("tool-route",Boolean(t));document.body.classList.toggle("catalog-route",!t);if(!t)document.body.classList.remove("dense-tool"); context.hidden=!t;
+ document.querySelector(".catalog-heading h1").textContent=route==="referencias"?"Referencias técnicas":"Calculadoras eléctricas";
+ document.querySelector(".catalog-heading p").textContent=route==="referencias"?"Consulta la normativa y los diagramas eléctricos.":"Selecciona un área y encuentra el cálculo que necesitas.";
  toolSwitch.innerHTML=t?'<label for="switchCalc">Cambiar cálculo</label><select id="switchCalc" aria-label="Cambiar cálculo">'+sectionsFor(navAreaOf(t.area)).map(g=>'<optgroup label="'+html(g.title)+'">'+g.tools.map(x=>'<option value="'+x.id+'" '+(x.id===t.id?"selected":"")+'>'+html(x.name)+'</option>').join("")+'</optgroup>').join("")+'</select>':"";
  if(t)document.querySelector("#switchCalc").addEventListener("change",e=>{location.hash=href(e.target.value)});
 }
@@ -49,10 +51,10 @@ function catalogSymbol(t){
 }
 function showArea(a){
  crumb.textContent="Calculadora eléctrica / "+a.name;
- const areaResources=a.id==="fv"?'<div class="area-resources"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener noreferrer">Consultar HSP · Explorador Solar</a><a href="'+RGR02+'" target="_blank" rel="noopener noreferrer">RGR 02 · Fotovoltaica</a><a href="'+RGR06+'" target="_blank" rel="noopener noreferrer">RGR 06 · Baterías</a></div>':"";
+ const areaResources=a.id==="fv"?'<aside class="area-resources" aria-label="Recursos fotovoltaicos"><strong>Recursos de consulta</strong><div class="resource-links"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener noreferrer">Explorador Solar · HSP <span aria-hidden="true">↗</span></a><a href="'+RGR02+'" target="_blank" rel="noopener noreferrer">RGR 02 · Fotovoltaica <span aria-hidden="true">↗</span></a><a href="'+RGR06+'" target="_blank" rel="noopener noreferrer">RGR 06 · Baterías <span aria-hidden="true">↗</span></a></div></aside>':"";
  const toolsGrid=(tools)=>'<div class="area-tool-grid">'+tools.map(t=>'<a class="area-tool board-module" data-tool="'+t.id+'" href="'+href(t.id)+'"><span class="module-icon tool-symbol" aria-hidden="true">'+html(catalogSymbol(t))+'</span><span class="card-port" aria-hidden="true"></span><div class="module-copy"><h3>'+html(t.name)+'</h3><p>'+html(DIDACTIC[t.id]?.question||t.desc)+'</p></div><span class="open-module" aria-hidden="true">↗</span></a>').join("")+'</div>';
  const sections=sectionsFor(a),showTitles=sections.length>1;
- view.innerHTML='<div class="catalog-section-heading"><h2>'+html(a.name)+'</h2><span>'+areaTools(a).length+' herramientas</span></div>'+areaResources+'<div class="'+(a.groups.length>1?"combined-area":"single-area")+'">'+sections.map(g=>'<section class="calc-area-group">'+(showTitles?'<div class="section-head"><h3>'+html(g.title)+'</h3></div>':"")+toolsGrid(g.tools)+'</section>').join("")+'</div>';
+ view.innerHTML='<div class="catalog-section-heading"><h2>'+html(a.name)+'</h2><span>'+areaTools(a).length+' herramientas</span></div>'+areaResources+'<div class="'+(a.groups.length>1?"combined-area":"single-area")+(a.id==="fv"?" solar-catalog":"")+'">'+sections.map(g=>'<section class="calc-area-group">'+(showTitles?'<div class="section-head"><h3>'+html(g.title)+'</h3></div>':"")+toolsGrid(g.tools)+'</section>').join("")+'</div>';
 
 }
 function fieldMarkup(f,value,toolId){
@@ -149,14 +151,19 @@ function formulaText(t,calc){
  if(t.id==="CC-01"&&calc?.results?.some(r=>r.label==="Sección térmica por falla"))return t.formula+"\nScc = Icc × 1000 · √t / k (Icc en kA)";
  return t.id==="CC-04"&&calc?.results[0]?.label==="Diámetro nominal mínimo según tabla"?"Dnom = consulta de tabla por calibre y cantidad\nAocup = N × área tabulada del cable\nDinterior = √(4 × Aocup / (π × f/100))":t.formula;
 }
-function formulaMarkup(t,calc,d){
+function formulaMarkup(t,calc){
  const guide=DIDACTIC[t.id]||{},qualitative=["CC-02","CC-03"].includes(t.id);
  const symbols=guide.symbols?.length?'<details class="symbol-legend"><summary>Significado de las variables</summary><dl>'+guide.symbols.map(([a,b])=>'<div><dt>'+html(a)+'</dt><dd>'+html(b)+'</dd></div>').join("")+'</dl></details>':"";
- const direct=t.id==="ME-07"&&calc&&d;
- const equations=direct?'<div class="formula-row"><div class="equation">'+rtMath(RT_TEX`n_s=\frac{120f}{p}`)+'</div><div class="equation substitution-equation">'+rtMath(RT_TEX`\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div></div><div class="suite-equations">'+rtMath(RT_TEX`n=n_s·(1−\frac{s}{100})=${resultNumber(calc.results[1].value)}·(1−\frac{${d.motorType==="synchronous"?0:number(d.slip)}}{100})=${resultNumber(calc.results[0].value)}\text{ rpm}`)+'</div>':'<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
- const substitution=!direct&&calc?.steps&&calc.steps.length<=145&&!qualitative?'<div class="catalog-substitution"><span>Sustitución de valores</span>'+rtSteps(calc.steps)+'</div>':'';
- return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+substitution+symbols;
+ const equations='<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
+ return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+symbols;
 }
+function learningMarkup(t,d,calc){
+ const guide=DIDACTIC[t.id]||{};
+ const qualitative=["CC-02","CC-03"].includes(t.id),motor=t.id==="ME-07";
+ const replacement=motor?'<div class="math-step">'+rtMath(RT_TEX`n_s=\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div><div class="math-step">'+rtMath(RT_TEX`n=${resultNumber(calc.results[1].value)}·(1−\frac{${d.motorType==="synchronous"?0:number(d.slip)}}{100})=${resultNumber(calc.results[0].value)}\text{ rpm}`)+'</div>':calc.steps?rtSteps(calc.steps):"";
+ return '<div class="learning-method"><div id="formulaView" class="formula-card formula-view">'+formulaMarkup(t,calc)+'</div>'+(replacement?'<div class="development"><h3>'+(qualitative?"Cómo se aplica el criterio":"Sustitución de valores y desarrollo")+'</h3>'+replacement+'</div>':"")+'</div>'+(guide.meaning?'<div class="interpretation"><h3>¿Cómo interpreto el resultado?</h3><p>'+html(guide.meaning)+'</p></div>':"")+visualization(t,d,calc);
+}
+
 function sourceMarkup(entries){
  return '<ul class="citation-list">'+entries.map(c=>'<li><span class="citation-kind">'+html(c.kind)+'</span><div><strong>'+html(c.author)+'</strong><p>'+(c.url?'<a class="citation-link" href="'+html(c.url)+'" target="_blank" rel="noopener noreferrer">'+html(c.title)+'</a>':html(c.title))+'</p><p class="citation-detail">'+html(c.detail)+'</p></div></li>').join("")+'</ul>';
 }
@@ -164,8 +171,7 @@ function citationMarkup(t){
  const entries=officialReferences(t);return entries.length?'<h3>Fuentes de este cálculo</h3>'+sourceMarkup(entries):"";
 }
 function renderResults(t,form){
- const dest=document.querySelector("#results"),technical=document.querySelector("#technical"),formula=document.querySelector("#formulaView");
- const setFormula=calc=>{formula.innerHTML=formulaMarkup(t,calc,state[t.id]);const link=formula.querySelector("[data-scroll-citations]");if(link)link.onclick=e=>{e.preventDefault();document.querySelector("#technical").scrollIntoView({behavior:"smooth",block:"start"})}};
+ const dest=document.querySelector("#results"),technical=document.querySelector("#technical"),learning=document.querySelector("#learning-content");
  try{
   const d=readFields(t,form);state[t.id]=d;
   const assumptions=document.querySelector("#assumptionValues");if(assumptions)assumptions.innerHTML=assumptionsText(t,d);
@@ -173,20 +179,20 @@ function renderResults(t,form){
   if(advancedStatus&&t.id==="CC-01")advancedStatus.textContent="Protección: "+(d.in>0?"calibre ingresado":"pendiente")+" · Cortocircuito: "+(d.fault==="yes"?"datos ingresados":"pendiente");
 
   const calc=t.calculate(d);if(!calc||!calc.results||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Resultado fuera del rango numérico. Revisa los datos.");
-  const [main,...secondary]=calc.results,guide=DIDACTIC[t.id]||{};
-  setFormula(calc);
-  if(t.note)formula.insertAdjacentHTML('beforeend',document.body.classList.contains("dense-tool")&&t.note.length>150?'<details class="scope-disclosure"><summary>Alcance y limitaciones del cálculo</summary><p class="scope-note">'+html(t.note)+'</p></details>':'<p class="scope-note"><strong>Alcance:</strong> '+html(t.note)+'</p>');
+  const [main,...secondary]=calc.results;
   let values='<div class="chip-shell is-valid" id="result-chip"><div class="chip-pins chip-pins-top" aria-hidden="true"></div><div class="chip-pins chip-pins-bottom" aria-hidden="true"></div><div class="chip-contacts" aria-hidden="true"><span></span><span></span></div><div class="chip-face"><div class="result-hero"><span class="chip-screw tl"></span><span class="chip-screw tr"></span><span class="chip-screw bl"></span><span class="chip-screw br"></span><div class="r-label">'+html(main.label)+'</div><div class="result-number '+(typeof main.value==="string"?"result-text":"")+'"><span>'+html(resultNumber(main.value))+'</span>'+(main.unit?' <span class="unit">'+html(main.unit)+'</span>':"")+'</div></div></div></div>';
   const safety=["CC-01","TE-10"].includes(t.id)?'<div class="inline-warning">'+(t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"Orientación inicial; comprobar los requisitos aplicables.")+'</div>':"";
   if(secondary.length)values+='<div class="secondary-grid">'+secondary.map(r=>'<div class="secondary-card"><span>'+html(r.label)+'</span><strong>'+val(r.value,r.unit)+'</strong></div>').join("")+'</div>';
   // Highlight the interpretation and comparison, not just the number.
   dest.innerHTML=values+safety+(calc.note&&t.id!=="CC-01"?'<div class="inline-warning">'+html(calc.note)+'</div>':"");
-  document.querySelector("#learning-content").innerHTML=(guide.meaning?'<div class="interpretation"><h3>¿Cómo interpreto el resultado?</h3><p>'+html(guide.meaning)+'</p></div>':"")+(calc.steps?'<div class="development"><h3>Desarrollo del cálculo</h3>'+rtSteps(calc.steps)+'</div>':'')+visualization(t,d,calc);
+  if(t.note)dest.insertAdjacentHTML("beforeend",'<div class="result-scope"><p><strong>Alcance:</strong> '+html(t.note)+'</p>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>');
+  learning.innerHTML=learningMarkup(t,d,calc);
+  for(const link of view.querySelectorAll("[data-scroll-citations]"))link.onclick=e=>{e.preventDefault();technical.scrollIntoView({behavior:"smooth",block:"start"})};
   const inputs=(t.fixedMaterial?"Material: "+html(t.fixedMaterial)+" · ":"")+t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>html(f.label)+": "+html(t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key]))).join(" · ");
   technical.innerHTML=(calc.note?note(calc.note):"")+(t.note?note(t.note):"")+citationMarkup(t)+'<div class="print-only"><p>Datos: '+inputs+'</p></div>';
   document.querySelector("#pdf").disabled=false;
   requestAnimationFrame(drawToolCircuit);
- }catch(e){dest.innerHTML='<div class="error">'+html(e.message)+'</div>';setFormula(null);document.querySelector("#learning-content").innerHTML="";technical.innerHTML=(t.note?note(t.note):"")+citationMarkup(t);document.querySelector("#pdf").disabled=true;requestAnimationFrame(drawToolCircuit);}
+ }catch(e){dest.innerHTML='<div class="error">'+html(e.message)+'</div>';learning.innerHTML='<p class="learning-empty">Completa los datos válidos para consultar el desarrollo del cálculo.</p>';technical.innerHTML=(t.note?note(t.note):"")+citationMarkup(t);document.querySelector("#pdf").disabled=true;requestAnimationFrame(drawToolCircuit);}
 }
 function calculationReport(t,d,calc){
  const guide=DIDACTIC[t.id]||{};
@@ -291,7 +297,7 @@ function showTool(t){
  const guide=DIDACTIC[t.id]||{};
  const fixed=t.fixedMaterial?'<div class="fixed-material"><span>Material fijo</span><strong>'+html(t.fixedMaterial)+'</strong></div>':"";
  const extra=advanced.length?'<div class="assumption-box"><button id="openAdvanced" type="button" class="advanced-trigger" aria-haspopup="dialog"><span>Parámetros adicionales</span><span>Editar ↗</span></button><p id="advancedStatus" class="advanced-status">'+(t.id==="CC-01"?"Protección y cortocircuito: pendientes si no ingresas datos reales.":"Valores de referencia editables.")+'</p><dialog id="advanced" class="parameter-dialog" aria-labelledby="advancedTitle"><div class="parameter-dialog-header"><div><h2 id="advancedTitle">Parámetros adicionales</h2><p>Revisa los valores de referencia y ajusta los datos de tu proyecto.</p></div><button class="close-parameters" id="closeAdvanced" type="button" aria-label="Cerrar parámetros">×</button></div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div><div class="parameter-dialog-actions"><button type="button" id="doneAdvanced" class="gold-button">Listo</button></div></dialog></div>':"";
- view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><svg class="tool-circuit circuit-connections" aria-hidden="true" focusable="false"></svg><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="calculation-actions"><button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="result-actions action-pdf"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></div><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
+ view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><svg class="tool-circuit circuit-connections" aria-hidden="true" focusable="false"></svg><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="calculation-actions"><button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="result-actions action-pdf"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></div><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
  const form=document.querySelector("#calcForm");const apply=()=>renderResults(t,form);
  const advDialog=form.querySelector("#advanced");
  const openAdvanced=()=>{if(advDialog&&!advDialog.open)advDialog.showModal()};
@@ -311,13 +317,35 @@ function showTool(t){
 }
 function showReferences(){
  crumb.textContent="Calculadora eléctrica / Referencias técnicas";
- const solarRows=SOLAR_DOCS.map(doc=>'<a class="ric-doc" href="'+html(doc.url)+'" target="_blank" rel="noopener noreferrer"><span class="ric-number">'+html(doc.number)+'</span><span class="ric-title">'+html(doc.title)+'</span><span class="ric-download">Descargar PDF</span></a>').join("");
- const rows=RIC_DOCUMENTS.map(doc=>'<a class="ric-doc" href="'+html(doc.url)+'" target="_blank" rel="noopener noreferrer"><span class="ric-number">RIC '+String(doc.number).padStart(2,"0")+'</span><span class="ric-title">'+html(doc.title)+'</span><span class="ric-download">Descargar PDF</span></a>').join("");
- view.innerHTML='<div class="page-title ric-page-title"><div><h1>Pliegos técnicos RIC</h1><p>Reglamento de seguridad de las instalaciones de consumo de energía eléctrica · Chile</p></div><a class="btn" href="'+SEC_RIC_INDEX+'" target="_blank" rel="noopener">Catálogo oficial SEC</a></div><section class="panel ric-panel"><div class="ric-panel-head"><h2>Descarga de documentos</h2><span>RIC 01–19 · PDF oficiales</span></div><div class="ric-grid">'+rows+'</div><p class="ric-footnote">Autor institucional: Superintendencia de Electricidad y Combustibles (SEC), Chile. Enlaces a los documentos publicados por la SEC. Cada PDF se abre en una pestaña nueva y se puede descargar desde el visor. Consultar el catálogo oficial para verificar posibles modificaciones posteriores.</p></section><section class="panel ric-panel"><div class="ric-panel-head"><h2>Fotovoltaica y baterías · instructivos RGR</h2><a class="btn" href="'+RGR_INDEX+'" target="_blank" rel="noopener">Catálogo SEC TE4</a></div><div class="ric-grid">'+solarRows+'</div><div class="solar-links"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener">Explorador Solar · Ministerio de Energía (radiación y datos meteorológicos)</a><a href="'+RGR_BESS+'" target="_blank" rel="noopener">Portal SEC de sistemas de almacenamiento (BESS)</a></div><p class="ric-footnote">Autor institucional: SEC. RGR 01/2024 v.8, RGR 02/2024 v.11 y RGR 06/2024 v.4; documentos enlazados por la SEC. Revisar el alcance de cada documento según el tipo de sistema y las modificaciones posteriores.</p></section>'+diagramLibraryMarkup()+'';
+ const docLink=(label,doc)=>'<a class="ric-doc" href="'+html(doc.url)+'" target="_blank" rel="noopener noreferrer"><span class="ric-number">'+html(label)+'</span><span class="ric-title">'+html(doc.title)+'</span><span class="ric-download">PDF <span aria-hidden="true">↗</span></span></a>';
+ const rows=RIC_DOCUMENTS.map(doc=>docLink("RIC "+String(doc.number).padStart(2,"0"),doc)).join("");
+ const solarRows=SOLAR_DOCS.map(doc=>docLink(doc.number,doc)).join("");
+ view.innerHTML='<div class="reference-heading"><div><h2>Biblioteca técnica</h2><p>Documentos oficiales y esquemas de consulta de RT POWER.</p></div><a class="reference-link" href="'+SEC_RIC_INDEX+'" target="_blank" rel="noopener noreferrer">Catálogo oficial SEC <span aria-hidden="true">↗</span></a></div>'
+ +'<div class="reference-toolbar"><div class="reference-tabs" role="group" aria-label="Tipo de referencia"><button type="button" data-ref="ric" aria-pressed="true">Pliegos RIC <span>19</span></button><button type="button" data-ref="rgr" aria-pressed="false">Instructivos RGR <span>'+SOLAR_DOCS.length+'</span></button><button type="button" data-ref="diagrams" aria-pressed="false">Diagramas eléctricos</button></div><label class="reference-search"><span aria-hidden="true">⌕</span><input id="referenceSearch" type="search" placeholder="Buscar documento…" aria-label="Buscar documento técnico"></label></div>'
+ +'<section class="panel ric-panel reference-pane" data-pane="ric"><div class="ric-panel-head"><div><h3>Pliegos técnicos RIC</h3><p>Reglamento de seguridad de las instalaciones de consumo de energía eléctrica · Chile</p></div><span class="document-count" aria-live="polite">19 documentos</span></div><div class="ric-grid">'+rows+'</div><p class="reference-empty" hidden>No encontramos documentos con esa búsqueda.</p><p class="ric-footnote">Fuente: Superintendencia de Electricidad y Combustibles (SEC). Cada PDF se abre en una pestaña nueva. Consulta el catálogo oficial para verificar modificaciones posteriores.</p></section>'
+ +'<section class="panel ric-panel reference-pane" data-pane="rgr" hidden><div class="ric-panel-head"><div><h3>Fotovoltaica y baterías · instructivos RGR</h3><p>Documentación técnica de la SEC.</p></div><a class="reference-link" href="'+RGR_INDEX+'" target="_blank" rel="noopener noreferrer">Catálogo SEC TE4 ↗</a></div><div class="ric-grid">'+solarRows+'</div><p class="reference-empty" hidden>No encontramos documentos con esa búsqueda.</p><div class="solar-links resource-links"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener noreferrer">Explorador Solar · Ministerio de Energía ↗</a><a href="'+RGR_BESS+'" target="_blank" rel="noopener noreferrer">Portal SEC de almacenamiento (BESS) ↗</a></div><p class="ric-footnote">Fuente: SEC. RGR 01/2024 v.8, RGR 02/2024 v.11 y RGR 06/2024 v.4. Revisa el alcance de cada documento y sus modificaciones posteriores.</p></section>'
+ +'<div class="reference-pane" data-pane="diagrams" hidden>'+diagramLibraryMarkup()+'</div>';
  bindDiagramLibrary();
- view.insertAdjacentHTML("beforeend",'<section class="panel reference ric-scope"><h2>Propiedad intelectual y uso de referencias</h2><p>Las herramientas de cálculo y su presentación son desarrolladas por RT POWER SpA. Los documentos normativos de la SEC y el Explorador Solar del Ministerio de Energía se proporcionan mediante enlaces a sus fuentes originales. Las referencias normativas se identifican por pliego, numeral o tabla cuando corresponde; las fórmulas generales son modelos de cálculo y no constituyen certificaciones.</p><p>Los resultados constituyen herramientas de apoyo a la ingeniería y no sustituyen la verificación normativa vigente ni el criterio del profesional responsable. Esta plataforma no está certificada ni patrocinada por la SEC.</p></section>');
-
+ const searchBox=view.querySelector("#referenceSearch"),searchLabel=searchBox.closest("label"),buttons=[...view.querySelectorAll("[data-ref]")],panes=[...view.querySelectorAll("[data-pane]")];
+ let active="ric";
+ const filter=()=>{
+  const pane=panes.find(p=>p.dataset.pane===active),q=normalized(searchBox.value.trim());
+  if(active==="diagrams")return;
+  const docs=[...pane.querySelectorAll(".ric-doc")];let count=0;
+  for(const doc of docs){doc.hidden=!normalized(doc.textContent).includes(q);if(!doc.hidden)count++}
+  pane.querySelector(".reference-empty").hidden=count>0;
+  const label=pane.querySelector(".document-count");if(label)label.textContent=count+" de "+docs.length+" documentos";
+ };
+ for(const button of buttons)button.onclick=()=>{
+  active=button.dataset.ref;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  panes.forEach(p=>p.hidden=p.dataset.pane!==active);
+  searchBox.value="";searchLabel.hidden=active==="diagrams";filter();
+ };
+ searchBox.addEventListener("input",filter);
+ view.insertAdjacentHTML("beforeend",'<details class="panel reference ric-scope"><summary>Propiedad intelectual y uso de referencias</summary><p>Las herramientas de cálculo y su presentación son desarrolladas por RT POWER SpA. Los documentos normativos de la SEC y el Explorador Solar del Ministerio de Energía se proporcionan mediante enlaces a sus fuentes originales. Las referencias normativas se identifican por pliego, numeral o tabla cuando corresponde; las fórmulas generales son modelos de cálculo y no constituyen certificaciones.</p><p>Los resultados constituyen herramientas de apoyo a la ingeniería y no sustituyen la verificación normativa vigente ni el criterio del profesional responsable. Esta plataforma no está certificada ni patrocinada por la SEC.</p></details>');
 }
+
 function route(){circuitObserver?.disconnect();let r=getRoute();if(!byId(r)&&!navAreaOf(r)&&r!=="referencias"){r="cc";history.replaceState(null,"","#cc");}const t=byId(r),a=navAreaOf(r);topNav(r,t,a);if(t)showTool(t);else if(a)showArea(a);else if(r==="referencias")showReferences();searchResults.hidden=true;search.value="";document.title=(t?t.name:a?a.name:"Herramientas")+" | RT Calculadora";window.scrollTo({top:0,behavior:"instant"});requestAnimationFrame(drawToolCircuit);}
 window.addEventListener("hashchange",route);
 const normalized=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();

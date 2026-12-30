@@ -40,3 +40,8 @@ test('E9: las fórmulas conservan LaTeX y fracciones verticales',()=>{
  assert.match(f,/<mfrac>/);assert.match(f,/application\/x-tex/);assert.match(f,/\\frac\{120·f\}\{p\}/);
  assert.match(rtSteps('ns = 120 × 5 / 8 = 75 rpm.'),/<mfrac>/);
 });
+test('E9: sustituciones conservan productos, potencias y fracciones anidadas en LaTeX',()=>{
+ assert.match(rtSteps('T = 15.000 / (2π × 1.450 / 60).'),/\\frac\{15\.000\}\{\\frac\{2π×1\.450\}\{60\}\}/);
+ assert.match(rtSteps('Z = 400² / 500.000 × 0,05 Ω.'),/\\frac\{400\^2\}\{500\.000\}×0,05/);
+ assert.match(rtSteps('ΔE = 10 × (90 − 20)/100 = 7 kWh.'),/\\frac\{10×\(90−20\)\}\{100\}/);
+});

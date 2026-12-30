@@ -81,13 +81,56 @@ function rtFormula(id,source){
  if(id==="ME-07")notes.push("Motor síncrono en régimen: s = 0.");
  return formulas.map(x=>rtMath(x)).join("")+notes.map(x=>'<p class="formula-note">'+rtEscape(x)+'</p>').join("");
 }
-// Los pasos provenientes del motor conservan el texto exacto y convierten
-// cocientes numéricos (también entre paréntesis) a fracciones en pantalla.
+// Convierte los tramos aritméticos de los pasos del motor a LaTeX.
+// Respeta la precedencia y los paréntesis; no evalúa ni cambia los datos.
+function rtArithmetic(source){
+ const compact=source.replace(/\s+/g,"");
+ const tokens=compact.match(/\d+(?:[.,]\d+)*|[π²³()+−×·/]/g)||[];
+ if(tokens.join("")!==compact)return null;
+ let i=0;
+ const node=(tex,inner=null)=>({tex,inner});
+ const ungroup=a=>a.inner??a.tex;
+ function atom(){
+  const token=tokens[i++];
+  let a;
+  if(token==="("){const value=expression();if(tokens[i++]!==")")throw Error("Grupo");a=node("("+value.tex+")",value.tex)}
+  else if(token==="+"||token==="−"){a=node(token+atom().tex)}
+  else if(token==="π"||/^\d/.test(token||""))a=node(token);
+  else throw Error("Operando");
+  while(tokens[i]==="²"||tokens[i]==="³")a=node(a.tex+"^"+(tokens[i++]==="²"?"2":"3"));
+  return a;
+ }
+ function product(){
+  let a=atom();
+  while(["×","·","/","π","("].includes(tokens[i])){
+   const op=tokens[i],implicit=op==="π"||op==="(";
+   if(!implicit)i++;
+   const b=atom();
+   a=node(op==="/"?RT_TEX`\frac{${ungroup(a)}}{${ungroup(b)}}`:a.tex+(implicit?"":op)+b.tex);
+  }
+  return a;
+ }
+ function expression(){
+  let a=product();
+  while(tokens[i]==="+"||tokens[i]==="−"){const op=tokens[i++];a=node(a.tex+op+product().tex)}
+  return a;
+ }
+ try{const result=expression();return i===tokens.length?result.tex:null}catch{return null}
+}
 function rtSteps(source){
  return source.split("\n").map(line=>{
   const parts=[];let last=0;
-  const pattern=/(\([^()]+\)|[\d.,]+(?:\s*[×·]\s*[\d.,]+)*)\s*\/\s*(\([^()]+\)|[\d.,]+)/g;
-  for(const m of line.matchAll(pattern)){parts.push(rtEscape(line.slice(last,m.index)));const strip=s=>s.replace(/^\((.*)\)$/,"$1");parts.push(rtMath(RT_TEX`\frac{${strip(m[1])}}{${strip(m[2])}}`,"inline"));last=m.index+m[0].length}
+  // Solo tramos aritméticos: las unidades y las explicaciones quedan en texto.
+  for(const m of line.matchAll(/[\d.,π²³()+−×·/ \t]+/g)){
+   const raw=m[0],start=raw.search(/[\dπ(+−]/);
+   if(start<0)continue;
+   const clean=raw.slice(start).replace(/[., \t]+$/,"");
+   if(!/[×·/−+²³]/.test(clean))continue;
+   const tex=rtArithmetic(clean);if(!tex)continue;
+   const index=m.index+start;
+   parts.push(rtEscape(line.slice(last,index)),rtMath(tex,"inline"));
+   last=index+clean.length;
+  }
   parts.push(rtEscape(line.slice(last)));return '<p class="math-step">'+parts.join("")+'</p>';
  }).join("");
 }
