@@ -79,7 +79,8 @@ Durante la pausa de la calculadora, el piloto sigue disponible en `calculadora.h
 
 El núcleo independiente `js/calculo-sincrono.js` conserva el modelo ME-07 de la revisión E8 (nₛ = 120 f/p; frecuencia mínima 0,000001 Hz, polos enteros pares de 2 a 100). No se modifican el motor ni el sitio original. El contenido editorial, las ayudas, la interpretación y la visibilidad se conservan en el esquema del CMS; por decisión del cliente, el grupo de calculadora no aparece en el editor actual. Los documentos anteriores reciben únicamente las claves nuevas faltantes, sin perder cambios ni revisar automáticamente otras secciones. La fórmula y validaciones están en código, no en el CMS.
 
-Este piloto no es la migración de las demás calculadoras. La interfaz del piloto fue aprobada. Antes de trasladarlas, revisar los textos con el especialista y obtener el código autorizado original. La integración en RTPower sigue pendiente.
+### Calculadora completa E9
+La versión completa está en `herramientas/` (ruta `/ingenieria/herramientas/`); mantiene las 50 herramientas del ZIP E9 facilitado por el cliente. Los archivos de cálculo, didáctica, referencias, PDF y diagramas se conservan del original. `app.js` adapta la interfaz; `rt-circuit.css` aporta el diseño RT y `rt-math.js` presenta fórmulas LaTeX mediante MathML. Las notas técnicas permanecen visibles y «Quiero aprender más sobre esto» abre el desarrollo original. Las revisiones históricas se enlazan en el sitio original en vez de duplicar sus archivos. El piloto se conserva como referencia y enlaza a la suite completa. Pendiente revisión técnica y visual del cliente antes de integrar RTPower.
 
 ## Abastecimiento: red de continuidad operacional
 

@@ -1,0 +1,244 @@
+"use strict";
+const view=document.querySelector("#view"),nav=document.querySelector("#nav"),crumb=document.querySelector("#crumb"),search=document.querySelector("#search"),searchResults=document.querySelector("#searchResults");
+const byId=id=>TOOLS.find(t=>t.id===id);
+const areaById=id=>AREAS.find(a=>a.id===id);
+const html=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const number=v=>typeof v==="number"?(Math.abs(v)>0&&Math.abs(v)<.000001?v.toExponential(4):v.toLocaleString("es-CL",{maximumFractionDigits:6})):v;
+const resultNumber=v=>typeof v!=="number"?v:Math.abs(v)>0&&Math.abs(v)<.00001?v.toExponential(3):v.toLocaleString("es-CL",{maximumFractionDigits:Math.abs(v)>=1?2:Math.abs(v)>=.01?4:6});
+const val=(v,u="")=>html(resultNumber(v))+(u?" "+html(u):"");
+const href=id=>"#"+encodeURIComponent(id);
+const LEGACY_SOLAR_ROUTES={ba:"fv","FV-04":"fv","FV-13":"fv","FV-14":"fv","FV-15":"fv","FV-16":"fv","FV-17":"fv","FV-18":"fv","BA-12":"fv","FV-01":"BA-11","FV-03":"fv","FV-05":"fv","FV-07":"FV-08","FV-09":"FV-06","FV-10":"fv","FV-11":"fv","BA-02":"BA-01","BA-03":"BA-04","BA-05":"BA-04","BA-08":"fv","BA-09":"FV-08","BA-10":"FV-08"};
+const getRoute=()=>{try{const raw=decodeURIComponent(location.hash.slice(1))||"cc";return raw==="inicio"?"cc":LEGACY_SOLAR_ROUTES[raw]||raw}catch{return "cc"}};
+const NAV_AREAS=[
+ {id:"cc",name:"Conductores y canalizaciones",icon:"≋",groups:["cc"],priority:["CC-01","CC-02","CC-04","CC-05"]},
+ {id:"mt",name:"Motores y transformadores",icon:"Ⓜ",groups:["me","te"],priority:["ME-01","ME-02","TE-01","TE-03"]},
+ {id:"fv",name:"Fotovoltaica y baterías",icon:"☀",groups:["fv"],priority:["BA-11","FV-02","BA-01","FV-08"]}
+];
+const navAreaOf=id=>NAV_AREAS.find(a=>a.id===id||a.groups.includes(id));
+const areaTools=a=>TOOLS.filter(t=>a.groups.includes(t.area));
+// One ungrouped list in the solar and battery area.
+const SOLAR_ORDER=["FV-12","BA-11","FV-02","FV-06","FV-08","BA-01","BA-04","BA-06","BA-07"];
+const sectionsFor=a=>a.id==="fv"
+ ? [{title:a.name,tools:SOLAR_ORDER.map(byId)}]
+ : a.groups.map(g=>({title:areaById(g).name,tools:TOOLS.filter(t=>t.area===g)}));
+
+const toolName=t=>t.area==="me"&&["ME-01","ME-02"].includes(t.id)?t.name+" · motor":t.name;
+let state={};
+function topNav(route,t,a){
+ const active=t?navAreaOf(t.area)?.id:a?.id||route;
+ const tabs=[...NAV_AREAS,{id:"referencias",name:"Referencias técnicas",icon:"▤"}];
+ nav.innerHTML=tabs.map(item=>'<a class="area-tab '+(active===item.id?"active":"")+'" href="'+href(item.id)+'" '+(active===item.id?'aria-current="page"':"")+'><span class="tab-icon" aria-hidden="true">'+item.icon+'</span><span>'+html(item.name)+'</span></a>').join("");
+ const context=document.querySelector("#contextBar"),toolSwitch=document.querySelector("#toolSwitch");
+ context.hidden=!t&&!a&&route!=="referencias";
+ toolSwitch.innerHTML=t?'<label for="switchCalc">Cambiar cálculo</label><select id="switchCalc" aria-label="Cambiar cálculo">'+sectionsFor(navAreaOf(t.area)).map(g=>'<optgroup label="'+html(g.title)+'">'+g.tools.map(x=>'<option value="'+x.id+'" '+(x.id===t.id?"selected":"")+'>'+html(x.name)+'</option>').join("")+'</optgroup>').join("")+'</select>':"";
+ if(t)document.querySelector("#switchCalc").addEventListener("change",e=>{location.hash=href(e.target.value)});
+}
+const note=message=>'<div class="note">'+html(message)+'</div>';
+function showArea(a){
+ crumb.textContent="Calculadora eléctrica / "+a.name;
+ const areaResources=a.id==="fv"?'<div class="area-resources"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener noreferrer">Consultar HSP · Explorador Solar</a><a href="'+RGR02+'" target="_blank" rel="noopener noreferrer">RGR 02 · Fotovoltaica</a><a href="'+RGR06+'" target="_blank" rel="noopener noreferrer">RGR 06 · Baterías</a></div>':"";
+ const toolsGrid=(tools)=>'<div class="area-tool-grid">'+tools.map(t=>'<a class="area-tool" data-tool="'+t.id+'" href="'+href(t.id)+'"><span class="area-ico">'+areaById(t.area).icon+'</span><div><h3>'+html(t.name)+'</h3><p>'+html(DIDACTIC[t.id]?.question||t.desc)+'</p></div></a>').join("")+'</div>';
+ const sections=sectionsFor(a),showTitles=sections.length>1;
+ view.innerHTML='<div class="page-title"><h1>'+html(a.name)+'</h1><p>Selecciona el cálculo que quieres realizar.</p></div>'+areaResources+'<div class="'+(a.groups.length>1?"combined-area":"single-area")+'">'+sections.map(g=>'<section class="calc-area-group">'+(showTitles?'<div class="section-head"><h2>'+html(g.title)+'</h2></div>':"")+toolsGrid(g.tools)+'</section>').join("")+'</div>';
+
+}
+function fieldMarkup(f,value,toolId){
+ const id="field-"+f.key; const hint=f.hint||({fp:"Usa un valor entre 0 y 1.",eta:"Rendimiento de placa, en porcentaje.",l:"Distancia entre origen y carga; no dobles esta longitud.",in:"Valor nominal o ajuste del interruptor.",i:f.label.includes("diseño")?"Corriente máxima prevista de la carga.":""}[f.key]||"");
+ let tag;
+ if(f.type==="select")tag='<select id="'+id+'" name="'+f.key+'">'+f.options.map(([v,t])=>'<option value="'+html(v)+'" '+(v===value?"selected":"")+'>'+html(t)+'</option>').join("")+'</select>';
+ else if(f.type==="textarea")tag='<textarea id="'+id+'" name="'+f.key+'" spellcheck="false" rows="4">'+html(value)+'</textarea>';
+ else tag='<input id="'+id+'" name="'+f.key+'" type="number" inputmode="decimal" step="any" '+(Number.isFinite(f.min)?'min="'+f.min+'" ':"")+(Number.isFinite(f.max)?'max="'+f.max+'" ':"")+'value="'+html(value)+'" required>'+(f.unit?'<span class="unit">'+html(f.unit)+'</span>':"");
+ tag=tag.replace(' id="'+id+'"',' id="'+id+'" aria-describedby="'+id+'-error'+(hint?' '+id+'-hint':'')+'"');
+ return '<div class="field '+(f.type==="textarea"||f.full?"full":"")+'"><label for="'+id+'">'+html(f.label)+'</label><div class="field-box">'+tag+'</div>'+(hint?'<details class="hint" id="'+id+'-hint" '+(f.advanced||['CC-01','CC-02','CC-03','CC-04','FV-08','TE-10'].includes(toolId)?'open':'')+'><summary>¿Qué significa este dato?</summary><p>'+html(hint)+'</p></details>':"")+'<div class="field-error" id="'+id+'-error" hidden></div></div>';
+}
+function activeField(f,d){return !f.when||f.when(d)}
+function readFields(t,form){
+ const rawData=Object.fromEntries(t.fields.map(f=>[f.key,form.elements[f.key].value]));
+ const data={};
+ for(const f of t.fields){
+  const input=form.elements[f.key],active=activeField(f,rawData);
+  input.disabled=!active;input.closest(".field").hidden=!active;input.removeAttribute("aria-invalid");const error=input.closest(".field").querySelector(".field-error");error.hidden=true;error.textContent="";
+ }
+ const assumptions=form.querySelector(".assumption-box");
+ if(assumptions)assumptions.hidden=!t.fields.some(f=>f.advanced&&activeField(f,rawData));
+ let firstError="";
+ for(const f of t.fields){
+  const input=form.elements[f.key],raw=input.value;
+  if(input.disabled){data[f.key]=f.value;continue;}
+  if(f.type==="number"){
+   const v=Number(raw),message=raw.trim()===""?"Ingresa un valor.":!Number.isFinite(v)||v<f.min||v>f.max?"Ingresa un valor dentro del rango permitido.":"";
+   if(message){input.setAttribute("aria-invalid","true");const el=input.closest(".field").querySelector(".field-error");el.textContent=message;el.hidden=false;if(!firstError)firstError="Revisa "+f.label.toLowerCase()+".";}
+   data[f.key]=v;
+  } else data[f.key]=raw;
+ }
+ if(firstError)throw Error(firstError);
+ return data;
+}
+function displayField(f,value){
+ if(f.type==="select")return f.options.find(([v])=>String(v)===String(value))?.[1]??value;
+ return number(value)+(f.unit?" "+f.unit:"");
+}
+function assumptionsText(t,d){
+ const shorthand={pr:"PR",dod:"DoD",eta:"Rendimiento",days:"Días del mes",x:"X",lim:"ΔV máx.",min:"Sección mín.",isc:"Icc real",t:"Despeje real",k:"k",ft:"Factor ambiente",fg:"Factor agrup."};
+ return t.fields.filter(f=>f.advanced&&f.type!=="textarea"&&activeField(f,d)).map(f=>'<span><b>'+html(shorthand[f.key]||f.label)+'</b> '+html(t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key]))+'</span>').join("");
+}
+function bars(title,items,unit){
+ const max=Math.max(0,...items.map(i=>i.value));
+ if(max<=0||items.some(i=>i.value<0||!Number.isFinite(i.value)))return "";
+ return '<div class="comparison"><h3>'+html(title)+'</h3>'+items.map((i,index)=>'<div class="compare-row"><span>'+html(i.label)+'</span><strong>'+val(i.value,unit)+'</strong><div class="compare-track"><div class="compare-fill '+(i.kind||"")+'" style="width:'+Math.min(100,i.value/max*100).toFixed(2)+'%"></div></div></div>').join("")+'</div>';
+}
+function percentComparison(label,value,limit){
+ const max=Math.max(100,value,limit,1);
+ const within=value<=limit;
+ return '<div class="comparison gauge"><div class="gauge-heading"><span>'+html(label)+'</span><span class="criterion '+(within?"within":"exceeds")+'">'+(within?"Dentro del límite aplicable":"Supera el límite aplicable")+'</span></div><div class="gauge-track"><div class="gauge-fill '+(within?"":"over")+'" style="width:'+Math.min(100,Math.max(0,value/max*100))+'%"></div><div class="gauge-limit" style="left:'+Math.min(100,limit/max*100)+'%"></div></div><div class="gauge-labels"><span>0 %</span><span>Límite: '+val(limit,"%")+'</span><span>'+val(max,"%")+'</span></div></div>';
+}
+function powerTriangle(p,s,q){
+ if(![p,s,q].every(Number.isFinite)||p<0||q<0||s<=0)return "";
+ const width=p/s*150,height=q/s*150,angle=Math.atan2(q,p)*180/Math.PI;
+ return '<div class="power-visual"><h3>Triángulo de potencias</h3><div class="triangle-wrap" role="img" aria-label="Potencia activa '+val(p,"kW")+', aparente '+val(s,"kVA")+', reactiva '+val(q,"kvar")+'"><div class="triangle-box"><div class="triangle" style="width:'+width+'px;height:'+height+'px"><div class="triangle-hyp" style="width:150px;transform:rotate(-'+angle+'deg)"></div></div></div><div class="triangle-key"><div><i class="key-line p"></i><span>P · Activa</span><strong>'+val(p,"kW")+'</strong></div><div><i class="key-line q"></i><span>Q · Reactiva</span><strong>'+val(q,"kvar")+'</strong></div><div><i class="key-line s"></i><span>S · Aparente</span><strong>'+val(s,"kVA")+'</strong></div></div></div></div>';
+}
+function visualization(t,d,calc){
+ const rs=calc.results, first=rs[0].value, get=label=>rs.find(x=>x.label===label)?.value;
+ switch(t.id){
+ case "CC-04":{
+ if(rs[0].label==="Ocupación geométrica")return percentComparison("Ocupación de canalización",first,get("Límite RIC 04"));
+ return "";
+ }
+ case "CC-05":case "ME-13":{
+  const dv=rs[1].value,load=rs[2].value;
+  return '<div class="comparison"><h3>Recorrido de la tensión</h3><div class="circuit-line"><div><span>Origen</span><strong>'+val(d.v,"V")+'</strong></div><div class="cable-segment"><span>'+val(d.l,"m")+'</span><div></div><small>Pérdida: '+val(dv,"V")+'</small></div><div><span>Carga</span><strong>'+val(load,"V")+'</strong></div></div></div>'+(t.id==="CC-05"?bars("Caída estimada frente al límite",[{label:"Caída calculada",value:first,kind:first>d.lim?"over":"accent"},{label:"Límite ingresado",value:d.lim,kind:"reference"}],"%"):"");
+ }
+ case "CC-06":case "CC-07":return powerTriangle(rs[0].value,rs[1].value,rs[2].value);
+ case "CC-09":return bars("Efecto de los factores de corrección",[{label:"Corriente de referencia",value:d.iz,kind:"reference"},{label:"Corriente corregida",value:first,kind:"accent"}],"A");
+ case "ME-01":{
+  const pin=rs[1].value;return bars("Potencias del motor",[{label:"Entrada eléctrica",value:pin,kind:"reference"},{label:"Salida mecánica",value:d.p,kind:"accent"}],"kW");
+ }
+ case "ME-02":return bars("Corriente nominal y de arranque",[{label:"Nominal",value:d.i,kind:"reference"},{label:"Durante el arranque",value:first,kind:"accent"}],"A");
+ case "ME-07":return d.motorType==="induction"?bars("Velocidad del campo y del rotor",[{label:"Campo magnético",value:rs[1].value,kind:"reference"},{label:"Rotor estimado",value:first,kind:"accent"}],"rpm"):"";
+ case "ME-08":return bars("Velocidades",[{label:"Campo magnético",value:rs[1].value,kind:"reference"},{label:"Rotor",value:d.rpm,kind:"accent"}],"rpm");
+ case "ME-10":return bars("Potencia de entrada y salida",[{label:"Entrada eléctrica",value:d.pin,kind:"reference"},{label:"Salida de eje",value:d.pout,kind:"accent"},{label:"Pérdidas",value:rs[1].value,kind:"loss"}],"kW");
+ case "ME-12":return bars("Potencia aparente antes y después",[{label:"Antes",value:rs[1].value,kind:"reference"},{label:"Después",value:rs[2].value,kind:"accent"}],"kVA");
+ case "TE-03":case "TE-04":case "TE-05":return '<div class="comparison"><h3>Tensiones por devanado</h3><div class="transformer-visual"><div><span>Primario</span><strong>'+val(d.v1,"V")+'</strong></div><div class="transformer-core" aria-hidden="true"><i></i><i></i></div><div><span>Secundario</span><strong>'+val(d.v2,"V")+'</strong></div></div><div class="small muted">Relación ideal por devanado: '+val(d.v1/d.v2)+' : 1</div></div>';
+ case "TE-06":case "TE-07":return powerTriangle(d.s*d.fp,d.s,d.s*Math.sqrt(Math.max(0,1-d.fp*d.fp)));
+ case "TE-12":return bars("Tensiones del secundario",[{label:"Sin carga",value:d.v0,kind:"reference"},{label:"Con carga",value:d.vload,kind:"accent"}],"V");
+ case "TE-13":return bars("Balance de potencia",[{label:"Entrada",value:rs[1].value,kind:"reference"},{label:"Salida",value:d.p,kind:"accent"},{label:"Pérdidas",value:rs[2].value,kind:"loss"}],"kW");
+ case "TE-14":return bars("Componentes de las pérdidas",[{label:"Vacío",value:rs[2].value,kind:"reference"},{label:"Carga",value:rs[1].value,kind:"accent"}],"W");
+ case "FV-02":return bars("Producción mensual",[{label:"Sin pérdidas",value:rs[3].value,kind:"reference"},{label:"Estimada",value:first,kind:"accent"}],"kWh");
+ case "FV-08":return bars("Caída frente al límite",[{label:"Calculada",value:first,kind:first>=1.5?"over":"accent"},{label:"Límite (estricto)",value:1.5,kind:"reference"}],"%");
+ case "BA-01":return d.mode==="autonomy"?bars("Balance de energía",[{label:"Nominal del banco",value:d.e,kind:"reference"},{label:"Disponible en CA",value:rs[1].value,kind:"accent"}],"kWh"):"";
+ case "BA-11":return bars("Balance de energía mensual",[{label:"Meta de consumo",value:d.e,kind:"reference"},{label:"Producción estimada",value:rs[3].value,kind:"accent"}],"kWh");
+ case "TE-15":return percentComparison("Carga respecto de la potencia nominal",first,100);
+ default:return "";
+ }
+}
+function formulaText(t,calc){
+ if(t.id==="CC-01"&&calc?.results?.some(r=>r.label==="Sección térmica por falla"))return t.formula+"\nScc = Icc × 1000 · √t / k (Icc en kA)";
+ return t.id==="CC-04"&&calc?.results[0]?.label==="Diámetro nominal mínimo según tabla"?"Dnom = consulta de tabla por calibre y cantidad\nAocup = N × área tabulada del cable\nDinterior = √(4 × Aocup / (π × f/100))":t.formula;
+}
+function formulaMarkup(t,calc){
+ const guide=DIDACTIC[t.id]||{},qualitative=["CC-02","CC-03"].includes(t.id);
+ const symbols=guide.symbols?.length?'<details class="symbol-legend"><summary>Significado de las variables</summary><dl>'+guide.symbols.map(([a,b])=>'<div><dt>'+html(a)+'</dt><dd>'+html(b)+'</dd></div>').join("")+'</dl></details>':"";
+ return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div><div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>'+symbols;
+}
+function sourceMarkup(entries){
+ return '<ul class="citation-list">'+entries.map(c=>'<li><span class="citation-kind">'+html(c.kind)+'</span><div><strong>'+html(c.author)+'</strong><p>'+(c.url?'<a class="citation-link" href="'+html(c.url)+'" target="_blank" rel="noopener noreferrer">'+html(c.title)+'</a>':html(c.title))+'</p><p class="citation-detail">'+html(c.detail)+'</p></div></li>').join("")+'</ul>';
+}
+function citationMarkup(t){
+ const entries=officialReferences(t);return entries.length?'<h3>Fuentes de este cálculo</h3>'+sourceMarkup(entries):"";
+}
+function renderResults(t,form){
+ const dest=document.querySelector("#results"),technical=document.querySelector("#technical"),formula=document.querySelector("#formulaView");
+ const setFormula=calc=>{formula.innerHTML=formulaMarkup(t,calc);const link=formula.querySelector("[data-scroll-citations]");if(link)link.onclick=e=>{e.preventDefault();document.querySelector("#technical").scrollIntoView({behavior:"smooth",block:"start"})}};
+ try{
+  const d=readFields(t,form);state[t.id]=d;
+  const assumptions=document.querySelector("#assumptionValues");if(assumptions)assumptions.innerHTML=assumptionsText(t,d);
+
+  const calc=t.calculate(d);if(!calc||!calc.results||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Resultado fuera del rango numérico. Revisa los datos.");
+  const [main,...secondary]=calc.results,guide=DIDACTIC[t.id]||{};
+  setFormula(calc);
+  if(t.note)formula.insertAdjacentHTML('beforeend','<p class="direct-scope"><strong>Alcance:</strong> '+html(t.note)+'</p>');
+  let values='<div class="result-main"><div class="r-label">'+html(main.label)+'</div><div class="result-value '+(typeof main.value==="string"?"r-value-text":"")+'">'+html(resultNumber(main.value))+(main.unit?' <span class="r-unit">'+html(main.unit)+'</span>':"")+'</div></div>';
+  const safety=["CC-01","TE-10"].includes(t.id)?'<div class="inline-warning">'+(t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"Orientación inicial; comprobar los requisitos aplicables.")+'</div>':"";
+  if(secondary.length)values+='<div class="secondary-grid">'+secondary.map(r=>'<div class="secondary-card"><span>'+html(r.label)+'</span><strong>'+val(r.value,r.unit)+'</strong></div>').join("")+'</div>';
+  // Highlight the interpretation and comparison, not just the number.
+  dest.innerHTML=safety+values;
+  document.querySelector("#learning-content").innerHTML=(guide.meaning?'<div class="interpretation"><h3>¿Cómo interpreto el resultado?</h3><p>'+html(guide.meaning)+'</p></div>':"")+(calc.steps?'<div class="development"><h3>Desarrollo del cálculo</h3>'+rtSteps(calc.steps)+'</div>':'')+visualization(t,d,calc);
+  const inputs=(t.fixedMaterial?"Material: "+html(t.fixedMaterial)+" · ":"")+t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>html(f.label)+": "+html(t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key]))).join(" · ");
+  technical.innerHTML=(calc.note?note(calc.note):"")+(t.note?note(t.note):"")+citationMarkup(t)+'<div class="print-only"><p>Datos: '+inputs+'</p></div>';
+  document.querySelector("#pdf").disabled=false;
+  requestAnimationFrame(drawToolCircuit);
+ }catch(e){dest.innerHTML='<div class="error">'+html(e.message)+'</div>';setFormula(null);document.querySelector("#learning-content").innerHTML="";technical.innerHTML=(t.note?note(t.note):"")+citationMarkup(t);document.querySelector("#pdf").disabled=true;requestAnimationFrame(drawToolCircuit);}
+}
+function calculationReport(t,d,calc){
+ const guide=DIDACTIC[t.id]||{};
+ const inputs=t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>[f.label,t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key])]);
+ if(t.fixedMaterial)inputs.unshift(["Material",t.fixedMaterial]);
+ const safety=t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"";
+ return {id:t.id,name:t.name,area:navAreaOf(t.area).name+" · Rev. E9",date:new Date().toLocaleDateString("es-CL",{timeZone:"America/Santiago"}),inputs,results:calc.results.map(r=>[r.label,String(resultNumber(r.value))+(r.unit?" "+r.unit:"")]),formula:formulaText(t,calc),formulaHeading:["CC-02","CC-03"].includes(t.id)?"Criterio técnico":"Fórmula utilizada",notes:[safety,guide.meaning,calc.note,t.note].filter(Boolean),references:officialReferences(t)};
+}
+function downloadReport(report){
+ const data=buildCalculationPdf(report),url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));
+ const a=document.createElement("a");a.href=url;a.download="RT-POWER-E9-"+report.id+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+let circuitObserver;
+function drawToolCircuit(){
+ const workspace=document.querySelector(".didactic-workspace"),canvas=workspace?.querySelector(".tool-circuit");
+ if(!canvas)return;
+ const rect=workspace.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
+ const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);
+ if(innerWidth<=1000)return;
+ const chip=workspace.querySelector(".result-main");if(!chip)return;
+ const target=chip.getBoundingClientRect();
+ const fields=[...workspace.querySelectorAll(".input-panel form>.fields>.field:not([hidden])")].slice(0,2);
+ fields.forEach((field,i)=>{
+  const a=field.getBoundingClientRect(),x1=a.right-rect.left,y1=a.top+a.height/2-rect.top,x2=target.left-rect.left,y2=target.top+target.height*(.4+i*.2)-rect.top;
+  if(x2-x1<15)return;
+  const mid=x1+(x2-x1)*(.38+i*.24),r=Math.min(15,Math.abs(y2-y1)/2,(x2-x1)/9),sign=Math.sign(y2-y1);
+  const color=i?"#72d8f1":"#efbd62";ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.lineWidth=2;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(mid-r,y1);ctx.quadraticCurveTo(mid,y1,mid,y1+sign*r);ctx.lineTo(mid,y2-sign*r);ctx.quadraticCurveTo(mid,y2,mid+r,y2);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.arc(x1,y1,4,0,Math.PI*2);ctx.fillStyle="#0e2839";ctx.fill();ctx.stroke();
+  ctx.shadowBlur=12;ctx.fillStyle="#fff2bc";ctx.beginPath();ctx.arc(mid+(x2-mid)*.6,y2,2.4,0,Math.PI*2);ctx.fill();
+ });
+}
+
+function showTool(t){
+ circuitObserver?.disconnect();
+ const a=areaById(t.area);crumb.textContent=navAreaOf(t.area).name+" / "+(["me","te"].includes(t.area)?a.short+" / ":"")+t.name;
+ const values=state[t.id]||Object.fromEntries(t.fields.map(f=>[f.key,f.value]));
+ const advanced=t.fields.filter(f=>f.advanced);
+ const guide=DIDACTIC[t.id]||{};
+ const fixed=t.fixedMaterial?'<div class="fixed-material"><span>Material fijo</span><strong>'+html(t.fixedMaterial)+'</strong></div>':"";
+ const extra=advanced.length?'<div class="assumption-box"><div class="assumptions-heading">Parámetros de referencia</div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div>'+(t.id==="CC-01"?'<p>Protección y cortocircuito quedan pendientes si no ingresas datos reales. Puedes verificarlos aquí.</p>':"")+'<details id="advanced" '+(values.method==="manual"?"open":"")+'><summary>Editar parámetros adicionales</summary><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div></details></div>':"";
+ view.innerHTML='<div class="page-title calc-title"><div><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace"><canvas class="tool-circuit" aria-hidden="true"></canvas><section class="panel input-panel"><h2 class="sr-only">Datos de entrada</h2><p class="example-label">Valores iniciales de ejemplo · puedes modificarlos.</p><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="button-row"><button class="btn btn-primary" type="submit">Calcular</button><button type="button" class="btn" id="reset">Restablecer</button></div></form></section><section class="panel result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-view"></div><div class="result-actions"><button type="button" class="btn export-btn" id="pdf" title="Descargar informe de cálculo en formato PDF">Guardar PDF</button></div></section></div><details class="learn-bar"><summary>Quiero aprender más sobre esto</summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
+ const form=document.querySelector("#calcForm");const apply=()=>renderResults(t,form);
+ if(form.elements.poles){const poles=form.elements.poles,group=document.createElement("div");group.className="quick-poles";group.setAttribute("aria-label","Número de polos habitual");for(const n of [2,4,6,8]){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{poles.value=n;poles.dispatchEvent(new Event("input",{bubbles:true}))});group.append(b)}poles.closest(".field-box").after(group);const sync=()=>{for(const b of group.children)b.setAttribute("aria-pressed",String(Number(poles.value)===Number(b.textContent)))};form.addEventListener("input",sync);form.addEventListener("reset",sync);sync();}
+
+ form.addEventListener("input",e=>{if(e.target.name==="method"&&e.target.value==="manual")document.querySelector("#advanced").open=true;apply()});form.addEventListener("submit",e=>{e.preventDefault();apply();const invalid=form.querySelector("[aria-invalid=true]");if(invalid){const details=invalid.closest("details");if(details)details.open=true;invalid.focus();return;}if(window.matchMedia("(max-width: 900px)").matches)document.querySelector(".result-panel").scrollIntoView({behavior:"smooth",block:"start"});});
+ document.querySelector("#reset").onclick=()=>{for(const f of t.fields)form.elements[f.key].value=f.value;const adv=document.querySelector("#advanced");if(adv)adv.open=false;form.dispatchEvent(new Event("input"));};
+ document.querySelector("#pdf").onclick=()=>{try{const d=readFields(t,form),calc=t.calculate(d);if(!calc?.results?.length||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Revisa los datos.");downloadReport(calculationReport(t,d,calc))}catch(e){alert("No se pudo generar el PDF. "+e.message)}};apply();
+ circuitObserver=new ResizeObserver(()=>requestAnimationFrame(drawToolCircuit));circuitObserver.observe(document.querySelector(".didactic-workspace"));
+}
+function showReferences(){
+ crumb.textContent="Calculadora eléctrica / Referencias técnicas";
+ const solarRows=SOLAR_DOCS.map(doc=>'<a class="ric-doc" href="'+html(doc.url)+'" target="_blank" rel="noopener noreferrer"><span class="ric-number">'+html(doc.number)+'</span><span class="ric-title">'+html(doc.title)+'</span><span class="ric-download">Descargar PDF</span></a>').join("");
+ const rows=RIC_DOCUMENTS.map(doc=>'<a class="ric-doc" href="'+html(doc.url)+'" target="_blank" rel="noopener noreferrer"><span class="ric-number">RIC '+String(doc.number).padStart(2,"0")+'</span><span class="ric-title">'+html(doc.title)+'</span><span class="ric-download">Descargar PDF</span></a>').join("");
+ view.innerHTML='<div class="page-title ric-page-title"><div><h1>Pliegos técnicos RIC</h1><p>Reglamento de seguridad de las instalaciones de consumo de energía eléctrica · Chile</p></div><a class="btn" href="'+SEC_RIC_INDEX+'" target="_blank" rel="noopener">Catálogo oficial SEC</a></div><section class="panel ric-panel"><div class="ric-panel-head"><h2>Descarga de documentos</h2><span>RIC 01–19 · PDF oficiales</span></div><div class="ric-grid">'+rows+'</div><p class="ric-footnote">Autor institucional: Superintendencia de Electricidad y Combustibles (SEC), Chile. Enlaces a los documentos publicados por la SEC. Cada PDF se abre en una pestaña nueva y se puede descargar desde el visor. Consultar el catálogo oficial para verificar posibles modificaciones posteriores.</p></section><section class="panel ric-panel"><div class="ric-panel-head"><h2>Fotovoltaica y baterías · instructivos RGR</h2><a class="btn" href="'+RGR_INDEX+'" target="_blank" rel="noopener">Catálogo SEC TE4</a></div><div class="ric-grid">'+solarRows+'</div><div class="solar-links"><a href="'+SOLAR_EXPLORER+'" target="_blank" rel="noopener">Explorador Solar · Ministerio de Energía (radiación y datos meteorológicos)</a><a href="'+RGR_BESS+'" target="_blank" rel="noopener">Portal SEC de sistemas de almacenamiento (BESS)</a></div><p class="ric-footnote">Autor institucional: SEC. RGR 01/2024 v.8, RGR 02/2024 v.11 y RGR 06/2024 v.4; documentos enlazados por la SEC. Revisar el alcance de cada documento según el tipo de sistema y las modificaciones posteriores.</p></section>'+diagramLibraryMarkup()+'';
+ bindDiagramLibrary();
+ view.insertAdjacentHTML("beforeend",'<section class="panel reference ric-scope"><h2>Propiedad intelectual y uso de referencias</h2><p>Las herramientas de cálculo y su presentación son desarrolladas por RT POWER SpA. Los documentos normativos de la SEC y el Explorador Solar del Ministerio de Energía se proporcionan mediante enlaces a sus fuentes originales. Las referencias normativas se identifican por pliego, numeral o tabla cuando corresponde; las fórmulas generales son modelos de cálculo y no constituyen certificaciones.</p><p>Los resultados constituyen herramientas de apoyo a la ingeniería y no sustituyen la verificación normativa vigente ni el criterio del profesional responsable. Esta plataforma no está certificada ni patrocinada por la SEC.</p></section>');
+
+}
+function route(){circuitObserver?.disconnect();let r=getRoute();if(!byId(r)&&!navAreaOf(r)&&r!=="referencias"){r="cc";history.replaceState(null,"","#cc");}const t=byId(r),a=navAreaOf(r);topNav(r,t,a);if(t)showTool(t);else if(a)showArea(a);else if(r==="referencias")showReferences();searchResults.hidden=true;search.value="";document.title=(t?t.name:a?a.name:"Calculadora eléctrica")+" | RT POWER · E9";window.scrollTo({top:0,behavior:"instant"});}
+window.addEventListener("hashchange",route);
+const normalized=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+search.addEventListener("input",()=>{const q=normalized(search.value.trim());if(!q){searchResults.hidden=true;return;}const matches=TOOLS.filter(t=>normalized(t.name+" "+t.id+" "+areaById(t.area).name+" "+t.desc+" "+(DIDACTIC[t.id]?.question||"")).includes(q));searchResults.innerHTML=matches.length?matches.map(t=>'<a class="search-result" href="'+href(t.id)+'">'+html(t.name)+'<small>'+html(areaById(t.area).name)+' · '+t.id+'</small></a>').join(""):'<div class="search-result">Sin coincidencias.</div>';searchResults.hidden=false;});
+search.addEventListener("keydown",e=>{if(e.key==="Escape")searchResults.hidden=true;if(e.key==="Enter"){const first=searchResults.querySelector("a");if(first){e.preventDefault();location.hash=first.getAttribute("href");searchResults.hidden=true;search.blur();}}});
+document.addEventListener("click",e=>{if(!e.target.closest(".search-shell"))searchResults.hidden=true;});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();}if(e.key==="Escape")searchResults.hidden=true});
+const themeToggle=document.querySelector("#theme-toggle");
+const setTheme=light=>{document.documentElement.classList.toggle("light",light);themeToggle.textContent=light?"☾":"☀";themeToggle.setAttribute("aria-label",light?"Cambiar a tema oscuro":"Cambiar a tema claro");try{localStorage.setItem("rt-tools-theme",light?"light":"dark")}catch{}};
+let light=false;try{light=localStorage.getItem("rt-tools-theme")==="light"}catch{}setTheme(light);
+themeToggle.addEventListener("click",()=>{setTheme(!document.documentElement.classList.contains("light"));drawToolCircuit()});
+window.addEventListener("resize",drawToolCircuit);
+route();

@@ -28,7 +28,7 @@ const editorSchema={...schema,groups:schema.groups
   })};
 const ROOT=path.resolve(__dirname,'..');
 const MAX_JSON=750000, MAX_IMAGE=5*1024*1024;
-const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+const MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8'};
 const assets = new Set([
   // Documentos públicos
   'index.html',
@@ -67,6 +67,35 @@ const assets = new Set([
   'assets/marca/austra.webp',
   'assets/paneles/nosotros.webp',
   'assets/paneles/industrial.webp',
+]);
+const toolAssets=new Set([
+  'herramientas/app.js',
+  'herramientas/calculations.js',
+  'herramientas/diagram-library.js',
+  'herramientas/diagrams/9-12.svg',
+  'herramientas/diagrams/9-15.svg',
+  'herramientas/diagrams/9-24.svg',
+  'herramientas/diagrams/9-32.svg',
+  'herramientas/diagrams/motor-arranque.svg',
+  'herramientas/diagrams/motor-estrella.svg',
+  'herramientas/diagrams/motor-permanente.svg',
+  'herramientas/diagrams/motor-triangulo.svg',
+  'herramientas/diagrams/trafo-dd.svg',
+  'herramientas/diagrams/trafo-dy.svg',
+  'herramientas/diagrams/trafo-yd.svg',
+  'herramientas/diagrams/trafo-yy.svg',
+  'herramientas/didactic.js',
+  'herramientas/field-tools.js',
+  'herramientas/font-license.txt',
+  'herramientas/index.html',
+  'herramientas/pdf-fonts.js',
+  'herramientas/pdf-report.js',
+  'herramientas/ric-references.js',
+  'herramientas/rt-circuit.css',
+  'herramientas/rt-math.js',
+  'herramientas/solar-storage.js',
+  'herramientas/style.css',
+  'herramientas/technical-references.js',
 ]);
 const safeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function reply(res,code,body,type='text/plain; charset=utf-8'){
@@ -116,7 +145,8 @@ function createEngineeringModule({store,mediaRoot,isAdmin,getCsrf,checkCsrf}){
         return json(res,200,{content:preview?state.draft:state.published, revision:preview?state.revision:state.publishedRevision});
       }
       if(/^\/media\/[a-f0-9-]{36}\.(jpg|png|webp)$/.test(p))return await file(res,path.join(mediaRoot,path.basename(p)),'public, max-age=31536000, immutable');
-      const asset=p==='/'?'index.html':p.slice(1);
+      const asset=p==='/'?'index.html':p==='/herramientas/'?'herramientas/index.html':p.slice(1);
+      if(p==='/herramientas')return redirect(res,'/ingenieria/herramientas/');
       if(asset==='index.html'){
         const state=await store.get();
         const content=u.searchParams.get('preview')==='1'&&isAdmin(req)?state.draft:state.published;
@@ -126,12 +156,12 @@ function createEngineeringModule({store,mediaRoot,isAdmin,getCsrf,checkCsrf}){
         html=html.replace(/<meta\b[^>]*data-cms-field-content="(seo\.\d+)"[^>]*>/g,(tag,key)=>tag.replace(/content="[^"]*"/,()=> 'content="'+safeHtml(content.fields[key])+'"'));
         res.setHeader('Cache-Control','no-store');return reply(res,200,html,MIME['.html']);
       }
-      if(asset==='calculadora.html'){
+      if(asset==='calculadora.html'||toolAssets.has(asset)){
         const state=await store.get();
         const content=u.searchParams.get('preview')==='1'&&isAdmin(req)?state.draft:state.published;
         if(content.fields['calc.visible']===false)return reply(res,404,'Herramienta no disponible.');
       }
-      if(assets.has(asset))return await file(res,path.join(ROOT,asset));
+      if(assets.has(asset)||toolAssets.has(asset))return await file(res,path.join(ROOT,asset));
       if(next)return next();
       return reply(res,404,'No encontrado');
     }catch(e){errorResponse(res,e);}

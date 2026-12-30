@@ -82,6 +82,11 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
     assert.equal((await response('/ingenieria/calculadora.html')).status,200);
     assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
+    const e9=await response('/ingenieria/herramientas/');assert.equal(e9.status,200);assert.match(await e9.text(),/REV. E9/);
+    assert.equal((await response('/ingenieria/herramientas/rt-math.js')).status,200);
+    assert.equal((await response('/ingenieria/herramientas/pdf-fonts.js')).status,200);
+    const svg=await response('/ingenieria/herramientas/diagrams/9-12.svg');assert.equal(svg.status,200);assert.equal(svg.headers.get('content-type'),'image/svg+xml');
+    assert.equal((await response('/ingenieria/herramientas/private.js')).status,404);
     assert.equal((await response('/ingenieria/css/calculadora-circuito.css')).status,200);
     assert.equal((await response('/ingenieria/js/calculadora-circuito.js')).status,200);
     assert.equal((await response('/ingenieria/js/calculo-sincrono.js')).status,200);
@@ -93,5 +98,6 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     assert.equal((await response('/ingenieria/calculadora.html?preview=1',{headers})).status,404);
     assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:calcInit.revision+1})})).status,200);
     assert.equal((await response('/ingenieria/calculadora.html')).status,404);
+    assert.equal((await response('/ingenieria/herramientas/')).status,404);
   }finally{child.kill();await fs.rm(dir,{recursive:true,force:true});}
 });
