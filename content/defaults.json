@@ -1,5 +1,7 @@
 {
   "fields": {
+    "nav.aboutHref": "#nosotros",
+    "nav.aboutLabel": "Nosotros",
     "nav.experienceHref": "#banner-tecnico",
     "nav.experienceLabel": "Experiencia",
     "nav.experienceMobileLabel": "Experiencia & Empresa",
@@ -167,7 +169,20 @@
     "calc.interpretation": "La velocidad calculada corresponde al campo magnético giratorio. En un motor de inducción que entrega par, la velocidad del rotor normalmente es menor.",
     "calc.scope": "Modelo de velocidad síncrona en máquinas convencionales de corriente alterna. No calcula el deslizamiento ni la velocidad real del rotor.",
     "calc.explore": "A igual frecuencia, una mayor cantidad de polos implica una menor velocidad síncrona.",
-    "calc.fundamentals": "En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p."
+    "calc.fundamentals": "En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p.",
+    "nosotros.visible": true,
+    "nosotros.title": "Ingeniería cercana, soluciones que hacen la diferencia.",
+    "nosotros.description": "Trabajamos junto a nuestros clientes para transformar sus necesidades en soluciones técnicas confiables.",
+    "nosotros.missionTitle": "Nuestra misión",
+    "nosotros.mission": "Entregar soluciones de ingeniería que respondan a las necesidades de cada proyecto.",
+    "nosotros.visionTitle": "Nuestra visión",
+    "nosotros.vision": "Ser un aliado confiable para el desarrollo energético e industrial.",
+    "nosotros.image": "assets/paneles/nosotros.webp",
+    "industrialIntro.visible": true,
+    "industrialIntro.kicker": "Experiencia industrial",
+    "industrialIntro.title": "Ingeniería aplicada a los desafíos de la industria.",
+    "industrialIntro.description": "Integramos conocimiento técnico y experiencia para desarrollar soluciones que se adapten a cada operación.",
+    "industrialIntro.image": "assets/paneles/industrial.webp"
   },
   "collections": {
     "electricas": [

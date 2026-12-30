@@ -135,3 +135,15 @@ test('experiencia ocupa una pantalla de escritorio, con fotografía y textos edi
   assert.match(css,/var\(--rt-banner-image,/);
   assert.match(css,/@media\(max-width:900px\)\{[\s\S]*?\.rt-experience-layout\{grid-template-columns:1fr/);
 });
+
+test('Nosotros abre la landing y el panel nuevo precede a Soluciones Industriales',()=>{
+  const ids=[...html.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids[0],'nosotros');
+  assert.equal(ids.indexOf('experiencia-industrial'),ids.indexOf('soluciones-industriales')-1);
+  assert.ok(ids.indexOf('soluciones-electricas')<ids.indexOf('experiencia-industrial'));
+  assert.equal((html.match(/data-cms-field-href="nav.aboutHref"/g)||[]).length,2);
+  for(const key of ['nosotros.title','nosotros.description','nosotros.mission','nosotros.vision','industrialIntro.title','industrialIntro.description'])assert.ok(html.includes('data-cms-field="'+key+'"'));
+  for(const key of ['nosotros.image','industrialIntro.image'])assert.ok(html.includes('data-cms-field-src="'+key+'"'));
+  assert.equal(defaults.fields['nosotros.visible'],true);
+  assert.equal(defaults.fields['industrialIntro.visible'],true);
+});

@@ -42,3 +42,25 @@ test('rechaza enlaces activos maliciosos, duplicados, datos de contacto inválid
     d=>d.collections.areas.forEach(r=>r.visible=false)
   ]){const d=copy(initial().draft);mutate(d);assert.throws(()=>validateContent(d),{status:400});}
 });
+
+test('los dos paneles nuevos migran contenido publicado y borradores sin sobrescribir cambios',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'rt-panels-'));
+  try{
+    const file=path.join(dir,'contenido.json'),state=initial();
+    state.revision=9;state.publishedRevision=6;
+    for(const key of ['draft','published'])for(const f of Object.keys(state[key].fields))if(/^(nosotros\.|industrialIntro\.|nav\.about)/.test(f))delete state[key].fields[f];
+    state.draft.fields['banner-1.2']='Experiencia personalizada';
+    state.draft.fields['nosotros.mission']='Misión previamente editada';
+    await fs.writeFile(file,JSON.stringify(state));
+    const store=createFileStore(file),next=await store.get();
+    assert.equal(next.revision,9);assert.equal(next.publishedRevision,6);
+    assert.equal(next.draft.fields['banner-1.2'],'Experiencia personalizada');
+    assert.equal(next.draft.fields['nosotros.mission'],'Misión previamente editada');
+    assert.equal(next.published.fields['nosotros.image'],'assets/paneles/nosotros.webp');
+    assert.equal(next.published.fields['industrialIntro.visible'],true);
+    validateContent(next.draft);validateContent(next.published);
+    await store.write(9,'draft',next.draft);
+    await store.write(10,'publish');
+    assert.equal((await store.get()).published.fields['nosotros.mission'],'Misión previamente editada');
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});

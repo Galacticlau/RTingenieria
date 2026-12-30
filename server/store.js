@@ -24,7 +24,7 @@ function withNewDefaults(state) {
       if(state[key].fields[field]===oldValue)state[key].fields[field]=clone(defaults.fields[field]);
     }
     for(const [field,value] of Object.entries(defaults.fields)) {
-      if((field.startsWith('calc.')||field.startsWith('nav.store'))&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
+      if((field.startsWith('calc.')||field.startsWith('nav.store')||field.startsWith('nav.about')||field.startsWith('nosotros.')||field.startsWith('industrialIntro.'))&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
     }
     for(const row of state[key].collections?.suministros || []){
       const seed=defaults.collections.suministros.find(x=>x.template===row.template);
@@ -51,7 +51,7 @@ function validateValue(value, field) {
     if(!v)return v;
     if(/[\x00-\x1f\\]/.test(v)||v.startsWith('//'))fail(label+': enlace inválido.');
     if(kind==='image'){
-      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v)&&!/^assets\/suministros\/(volumen|herramientas|componentes|equipos|repuestos)\.webp$/.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
+      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v)&&!/^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial))\.webp$/.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
     }else if(!/^(https?:\/\/|mailto:|tel:|#[-\w]+$|\/(?!\/))/i.test(v))fail(label+': enlace no permitido.');
     if(/^https?:\/\//i.test(v)){try{const u=new URL(v);if(!u.hostname||u.username||u.password)throw Error();}catch{fail(label+': URL inválida.');}}
   }

@@ -11,7 +11,7 @@
     const v = String(value ?? '').trim();
     if (!v) return '';
     if (v.startsWith('//') || /[\x00-\x1F\\]/.test(v)) return '';
-    if (image) return /^https?:\/\//i.test(v) || /^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v) || /^assets\/suministros\/(volumen|herramientas|componentes|equipos|repuestos)\.webp$/.test(v) ? v : '';
+    if (image) return /^https?:\/\//i.test(v) || /^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v) || /^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial))\.webp$/.test(v) ? v : '';
     return /^(https?:\/\/|mailto:|tel:|#[-\w]+$|\/(?!\/))/i.test(v) ? v : '';
   }
 

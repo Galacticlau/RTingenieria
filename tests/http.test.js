@@ -23,9 +23,11 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     const headers={cookie,origin:base,'Content-Type':'application/json'};
     const init=await(await response('/admin/ingenieria/api',{headers})).json();
     assert.ok(init.csrf);assert.equal(init.revision,0);
-    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','electricas','banner','industriales','suministros','cotizador','contacto','pie','seo']);
+    assert.deepEqual(init.schema.groups.map(g=>g.key),['navegacion','nosotros','electricas','banner','experiencia-industrial','industriales','suministros','cotizador','contacto','pie','seo']);
     const group=key=>init.schema.groups.find(g=>g.key===key);
     assert.equal(group('banner').label,'Experiencia');
+    assert.ok(group('nosotros').fields.some(f=>f.key==='nosotros.mission'&&f.kind==='textarea'));
+    assert.ok(group('experiencia-industrial').fields.some(f=>f.key==='industrialIntro.image'&&f.kind==='image'));
     assert.equal(group('contacto').label,'WhatsApp flotante');
     assert.deepEqual(group('contacto').fields.map(f=>f.key),['contacto-2.1','contacto-2.2','contacto-2.3','contacto-2.4']);
     assert.deepEqual(group('contacto').collections,[]);
@@ -40,7 +42,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.equal(group('suministros').collections[0].key,'suministros');
     assert.equal(init.draft.fields['calc.visible'],true);
     assert.equal(init.draft.fields['ventajas.visible'],false);
-    const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';
+    const draft=init.draft;draft.collections.electricas[0].title='Servicio editado';draft.fields['nosotros.mission']='Misión modificada';draft.fields['industrialIntro.title']='Experiencia modificada';
     const body=JSON.stringify({revision:0,content:draft});
     assert.equal((await response('/admin/ingenieria/api/draft',{method:'PUT',headers,body})).status,403);
     headers['X-CSRF-Token']=init.csrf;
@@ -49,9 +51,13 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.notEqual(public1.content.collections.electricas[0].title,'Servicio editado');
     const preview=await(await response('/ingenieria/api/contenido?preview=1',{headers})).json();
     assert.equal(preview.content.collections.electricas[0].title,'Servicio editado');
+    assert.equal(preview.content.fields['nosotros.mission'],'Misión modificada');
+    assert.notEqual(public1.content.fields['nosotros.mission'],'Misión modificada');
     assert.equal((await response('/admin/ingenieria/api/publish',{method:'POST',headers,body:JSON.stringify({revision:1})})).status,200);
     const public2=await(await response('/ingenieria/api/contenido')).json();
     assert.equal(public2.content.collections.electricas[0].title,'Servicio editado');
+    assert.equal(public2.content.fields['industrialIntro.title'],'Experiencia modificada');
+    assert.equal(public2.content.fields['nosotros.mission'],'Misión modificada');
     assert.deepEqual(public2.content.collections.ventajas,init.published.collections.ventajas);
     assert.equal(public2.content.fields['ventajas.visible'],false);
     const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aK2sAAAAASUVORK5CYII=','base64');
@@ -66,6 +72,10 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
       const asset=await response('/ingenieria/assets/suministros/'+name+'.webp');
       assert.equal(asset.status,200);assert.equal(asset.headers.get('content-type'),'image/webp');
       const bytes=Buffer.from(await asset.arrayBuffer());assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    }
+    for(const name of ['nosotros','industrial']){
+      const asset=await response('/ingenieria/assets/paneles/'+name+'.webp');assert.equal(asset.status,200);assert.equal(asset.headers.get('content-type'),'image/webp');
+      assert.equal(Buffer.from(await asset.arrayBuffer()).toString('ascii',8,12),'WEBP');
     }
     assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
     assert.equal((await response('/ingenieria/calculadora.html')).status,200);

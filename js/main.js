@@ -291,7 +291,7 @@ function iniciarApariciones() {
     ...document.querySelectorAll('#suministros .rt-supply-tile'),
     ...document.querySelectorAll('#ventajas [data-cms-item]'),
     ...document.querySelectorAll('#contacto [data-cms-item]'),
-    ...document.querySelectorAll('#banner-tecnico h2, #cotizador > div > div:first-child')
+    ...document.querySelectorAll('#banner-tecnico h2, #experiencia-industrial .rt-industry-copy, #cotizador > div > div:first-child')
   ];
   const observer=new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){e.target.classList.add('rt-visible');observer.unobserve(e.target);}

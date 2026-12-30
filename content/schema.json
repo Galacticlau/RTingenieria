@@ -6,6 +6,16 @@
       "label": "Navegación y marca",
       "fields": [
         {
+          "key": "nav.aboutHref",
+          "label": "Destino de Nosotros",
+          "kind": "url"
+        },
+        {
+          "key": "nav.aboutLabel",
+          "label": "Texto de Nosotros",
+          "kind": "text"
+        },
+        {
           "key": "nav.experienceHref",
           "label": "Destino de Experiencia",
           "kind": "url"
@@ -219,6 +229,53 @@
       "collections": []
     },
     {
+      "key": "nosotros",
+      "label": "Nosotros",
+      "fields": [
+        {
+          "key": "nosotros.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "nosotros.title",
+          "label": "Título principal",
+          "kind": "text"
+        },
+        {
+          "key": "nosotros.description",
+          "label": "Presentación de la empresa",
+          "kind": "textarea"
+        },
+        {
+          "key": "nosotros.missionTitle",
+          "label": "Título de misión",
+          "kind": "text"
+        },
+        {
+          "key": "nosotros.mission",
+          "label": "Misión",
+          "kind": "textarea"
+        },
+        {
+          "key": "nosotros.visionTitle",
+          "label": "Título de visión",
+          "kind": "text"
+        },
+        {
+          "key": "nosotros.vision",
+          "label": "Visión",
+          "kind": "textarea"
+        },
+        {
+          "key": "nosotros.image",
+          "label": "Fotografía principal",
+          "kind": "image"
+        }
+      ],
+      "collections": []
+    },
+    {
       "key": "electricas",
       "label": "Soluciones eléctricas",
       "fields": [
@@ -370,6 +427,38 @@
         {
           "key": "banner.image",
           "label": "Fotografía de fondo del banner",
+          "kind": "image"
+        }
+      ],
+      "collections": []
+    },
+    {
+      "key": "experiencia-industrial",
+      "label": "Experiencia industrial",
+      "fields": [
+        {
+          "key": "industrialIntro.visible",
+          "label": "Mostrar sección",
+          "kind": "boolean"
+        },
+        {
+          "key": "industrialIntro.kicker",
+          "label": "Etiqueta superior",
+          "kind": "text"
+        },
+        {
+          "key": "industrialIntro.title",
+          "label": "Título principal",
+          "kind": "text"
+        },
+        {
+          "key": "industrialIntro.description",
+          "label": "Descripción breve",
+          "kind": "textarea"
+        },
+        {
+          "key": "industrialIntro.image",
+          "label": "Fotografía industrial",
           "kind": "image"
         }
       ],
