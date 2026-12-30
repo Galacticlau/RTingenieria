@@ -1,11 +1,14 @@
 /* Adaptación de los componentes compartidos del piloto a las herramientas E9. */
 body.rt-tools { --soft:var(--muted); --ink:var(--text); --white:var(--panel); --surface:var(--panel2); }
 body.rt-tools::before { display:none; }
-.site-header { background:color-mix(in srgb,var(--bg) 65%,transparent); border-color:var(--circuit-border); }
+.site-header { background:#060e1a; border-color:#1e293b; }
 .header-inner { max-width:1520px; padding-inline:clamp(20px,3vw,46px); }
 .header-main { min-height:72px; }
 .header-main .brand strong { font-size:clamp(20px,2.5vw,30px); font-style:normal; }
-.catalog-back { font-size:13px; font-weight:650; color:var(--muted); white-space:nowrap; }
+.light .site-header { background:#f8fafc; border-color:#cbd5e1; }
+.catalog-back { display:inline-flex; align-items:center; padding:9px 13px; border:1px solid var(--circuit-border); border-radius:8px; font-size:13px; font-weight:650; color:var(--text); white-space:nowrap; }
+.catalog-back:hover,.catalog-back:focus-visible { border-color:var(--gold-text); color:var(--gold-text); }
+.catalog-back[hidden] { display:none; }
 .tool-route #nav { display:none; }
 .context-bar { border:0; }
 .context-inner { max-width:1220px; padding:8px 34px 0; min-height:0; }
@@ -55,7 +58,7 @@ body.rt-tools::before { display:none; }
 .catalog-heading { max-width:1220px;margin:0 auto;padding:25px 34px 14px; }
 .catalog-heading h1 { font:750 clamp(2.1rem,3.65vw,3.35rem)/1.06 Outfit,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 7px;color:var(--text); }
 .catalog-heading p { margin:0;color:var(--muted);font-size:15px; }
-.tool-route .catalog-heading,.tool-route .catalog-nav,.catalog-route .catalog-back { display:none; }
+.tool-route .catalog-heading,.tool-route .catalog-nav { display:none; }
 .catalog-nav { max-width:1220px;margin:auto;padding:6px 34px 25px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:16px;position:relative; }
 .catalog-tab { --chip-edge:#71b6ca;--chip-glow:#4dbfdf42;position:relative;display:block;padding:8px 0 11px;min-width:0;isolation:isolate;color:var(--text);text-decoration:none; }
 .catalog-tab .catalog-chip-pins { position:absolute;inset:1px 18% auto;height:11px;background:repeating-linear-gradient(90deg,transparent 0 7px,#31596a 7px 10px,#9ec6d3 10px 12px,#344d60 12px 14px,transparent 14px 19px);z-index:-1; }
@@ -398,3 +401,5 @@ body.rt-tools::before { display:none; }
  .reference-pane[data-pane="rgr"] .ric-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
  .reference-pane[data-pane="rgr"] .ric-doc { min-height:86px; }
 }
+
+@media(max-width:580px){.catalog-back:not([hidden]){order:2; flex:1 1 100%; justify-content:center; min-height:36px}.header-main .engineering-back{margin-left:auto}.header-main .search-shell{flex:1 1 0}}

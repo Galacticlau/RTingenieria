@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const root=path.join(__dirname,'..','herramientas');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const context=vm.createContext({TextEncoder,atob,console});
-for(const f of ['calculations.js','didactic.js','ric-references.js','solar-storage.js','technical-references.js','field-tools.js','pdf-fonts.js','pdf-report.js'])vm.runInContext(read(f),context,{filename:f});
+for(const f of ['calculations.js','didactic.js','ric-references.js','solar-storage.js','technical-references.js','field-tools.js','pdf-fonts.js','pdf-report.js','rt-math.js'])vm.runInContext(read(f),context,{filename:f});
 const evaluate=code=>vm.runInContext(code,context);
 const {rtFormula,rtSteps}=require('../herramientas/rt-math');
 test('E9: las 50 herramientas calculan con sus datos de ejemplo y conservan referencias',()=>{
@@ -29,9 +29,9 @@ test('E9: mantiene velocidad síncrona y diferencia con el rotor',()=>{
  assert.equal(induction.results[0].value,1455);
  assert.throws(()=>evaluate('TOOLS.find(t=>t.id==="ME-07").calculate({motorType:"induction",f:50,poles:3,slip:3})'));
 });
-test('E9: el PDF original genera los 50 documentos sin errores',()=>{
+test('E9: el PDF renovado genera los 50 documentos sin errores',()=>{
  for(const id of evaluate('TOOLS.map(t=>t.id)')){
-  const pdf=evaluate(`(()=>{const t=TOOLS.find(t=>t.id==="${id}"),d=Object.fromEntries(t.fields.map(f=>[f.key,f.value])),calc=t.calculate(d);return buildCalculationPdf({id:t.id,name:t.name,area:t.area,date:"30/12/2026",inputs:t.fields.map(f=>[f.label,String(d[f.key])]),results:calc.results.map(r=>[r.label,String(r.value)+" "+(r.unit||"")]),formula:t.formula,formulaHeading:"Fórmula",notes:[calc.note,t.note].filter(Boolean),references:officialReferences(t)})})()`);
+  const pdf=evaluate(`(()=>{const t=TOOLS.find(t=>t.id==="${id}"),d=Object.fromEntries(t.fields.map(f=>[f.key,f.value])),calc=t.calculate(d);return buildCalculationPdf({id:t.id,name:t.name,area:t.area,date:"30/12/2026",inputs:t.fields.map(f=>[f.label,String(d[f.key])]),results:calc.results.map(r=>[r.label,String(r.value)+" "+(r.unit||"")]),formula:t.formula,formulaTex:rtFormulaData(t.id,t.formula).formulas,formulaNotes:rtFormulaData(t.id,t.formula).notes,steps:calc.steps?rtStepParts(calc.steps):[],formulaHeading:"Fórmula",notes:[calc.note,t.note].filter(Boolean),references:officialReferences(t)})})()`);
   assert.equal(Buffer.from(pdf).subarray(0,5).toString(),'%PDF-',id);
  }
 });

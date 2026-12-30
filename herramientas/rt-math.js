@@ -71,14 +71,18 @@ function rtMath(tex,display="block"){
  function seq(stop){let result="";while(i<tex.length&&tex[i]!==stop){let v=atom();while(tex[i]==="_"||tex[i]==="^"){const op=tex[i++];v=tag(op==="_"?"msub":"msup",v+group())}result+=v}return result}
  return '<math display="'+display+'" aria-label="'+rtEscape(tex)+'"><semantics><mrow>'+seq("")+'</mrow><annotation encoding="application/x-tex">'+rtEscape(tex)+'</annotation></semantics></math>';
 }
-function rtFormula(id,source){
- let formulas=RT_FORMULAS[id];if(!formulas)return rtEscape(source);
+function rtFormulaData(id,source){
+ let formulas=RT_FORMULAS[id];if(!formulas)return {formulas:[],notes:[]};
  if(id==="CC-04"&&source.startsWith("Dnom"))formulas=[RT_TEX`A_{ocup}=N·\text{área tabulada del cable}`,RT_TEX`D_{interior}=\sqrt{\frac{4·A_{ocup}}{π·\frac{f}{100}}}`];
  const notes=[];
  if(id==="CC-01"){notes.push("Sección según capacidad de corriente y mínimo normativo (RIC 04).");if(source.includes("Scc"))formulas=[...formulas,RT_TEX`S_{cc}=\frac{I_{cc}·1000·\sqrt{t}}{k}`],notes.push("Icc en kA.")}
  if(id==="CC-04"&&source.startsWith("Dnom"))notes.push("Diámetro nominal: consulta de tabla por calibre y cantidad.");
  if(id==="CC-08")notes.push("m = √3 en trifásico; 1 en monofásico y CC.");
  if(id==="ME-07")notes.push("Motor síncrono en régimen: s = 0.");
+ return {formulas,notes};
+}
+function rtFormula(id,source){
+ const {formulas,notes}=rtFormulaData(id,source);if(!formulas.length)return rtEscape(source);
  return formulas.map(x=>rtMath(x)).join("")+notes.map(x=>'<p class="formula-note">'+rtEscape(x)+'</p>').join("");
 }
 // Convierte los tramos aritméticos de los pasos del motor a LaTeX.
@@ -117,7 +121,7 @@ function rtArithmetic(source){
  }
  try{const result=expression();return i===tokens.length?result.tex:null}catch{return null}
 }
-function rtSteps(source){
+function rtStepParts(source){
  return source.split("\n").map(line=>{
   const parts=[];let last=0;
   // Solo tramos aritméticos: las unidades y las explicaciones quedan en texto.
@@ -128,10 +132,11 @@ function rtSteps(source){
    if(!/[×·/−+²³]/.test(clean))continue;
    const tex=rtArithmetic(clean);if(!tex)continue;
    const index=m.index+start;
-   parts.push(rtEscape(line.slice(last,index)),rtMath(tex,"inline"));
+   parts.push({text:line.slice(last,index)},{tex});
    last=index+clean.length;
   }
-  parts.push(rtEscape(line.slice(last)));return '<p class="math-step">'+parts.join("")+'</p>';
- }).join("");
+  parts.push({text:line.slice(last)});return parts;
+ });
 }
-if(typeof module==="object")module.exports={rtMath,rtFormula,rtSteps,RT_FORMULAS};
+function rtSteps(source){return rtStepParts(source).map(parts=>'<p class="math-step">'+parts.map(p=>p.tex?rtMath(p.tex,"inline"):rtEscape(p.text)).join("")+'</p>').join("")}
+if(typeof module==="object")module.exports={rtMath,rtFormula,rtFormulaData,rtSteps,rtStepParts,RT_FORMULAS};

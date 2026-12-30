@@ -23,9 +23,12 @@ const sectionsFor=a=>a.id==="fv"
  : a.groups.map(g=>({title:areaById(g).name,tools:TOOLS.filter(t=>t.area===g)}));
 
 const toolName=t=>t.area==="me"&&["ME-01","ME-02"].includes(t.id)?t.name+" · motor":t.name;
-let state={};
+let state={},lastCatalog="cc";
 function topNav(route,t,a){
  const active=t?navAreaOf(t.area)?.id:a?.id||route;
+ if(a&&!t)lastCatalog=a.id;
+ const back=document.querySelector(".catalog-back"),backArea=t?active:lastCatalog;
+ back.hidden=!t&&route!=="referencias";back.href=href(backArea);back.setAttribute("aria-label","Volver al catálogo de "+navAreaOf(backArea).name);
  const tabs=[...NAV_AREAS,{id:"referencias",name:"Referencias técnicas",icon:"▤"}];
  nav.innerHTML=tabs.map(item=>{
   const count=item.groups?areaTools(item).length:0;
@@ -198,12 +201,14 @@ function calculationReport(t,d,calc){
  const guide=DIDACTIC[t.id]||{};
  const inputs=t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>[f.label,t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key])]);
  if(t.fixedMaterial)inputs.unshift(["Material",t.fixedMaterial]);
+ const math=rtFormulaData(t.id,formulaText(t,calc));
+ const steps=t.id==="ME-07"?[[{tex:RT_TEX`n_s=\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`}],[{tex:RT_TEX`n=${resultNumber(calc.results[1].value)}·(1−\frac{${d.motorType==="synchronous"?0:number(d.slip)}}{100})=${resultNumber(calc.results[0].value)}\text{ rpm}`}]]:calc.steps?rtStepParts(calc.steps):[];
  const safety=t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"";
- return {id:t.id,name:t.name,area:navAreaOf(t.area).name+" · Rev. E9",date:new Date().toLocaleDateString("es-CL",{timeZone:"America/Santiago"}),inputs,results:calc.results.map(r=>[r.label,String(resultNumber(r.value))+(r.unit?" "+r.unit:"")]),formula:formulaText(t,calc),formulaHeading:["CC-02","CC-03"].includes(t.id)?"Criterio técnico":"Fórmula utilizada",notes:[safety,guide.meaning,calc.note,t.note].filter(Boolean),references:officialReferences(t)};
+ return {id:t.id,name:t.name,area:navAreaOf(t.area).name+" · Rev. E9",date:new Date().toLocaleDateString("es-CL",{timeZone:"America/Santiago"}),inputs,results:calc.results.map(r=>[r.label,String(resultNumber(r.value))+(r.unit?" "+r.unit:"")]),formula:formulaText(t,calc),formulaTex:math.formulas,formulaNotes:math.notes,steps,formulaHeading:["CC-02","CC-03"].includes(t.id)?"Criterio técnico":"Fórmula utilizada",notes:[safety,guide.meaning,calc.note,t.note].filter(Boolean),references:officialReferences(t)};
 }
 function downloadReport(report){
  const data=buildCalculationPdf(report),url=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));
- const a=document.createElement("a");a.href=url;a.download="RT-POWER-E9-"+report.id+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ const a=document.createElement("a");a.href=url;a.download="RT-Calculadora-"+report.id+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
 let circuitObserver;
