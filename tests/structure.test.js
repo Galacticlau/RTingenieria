@@ -120,8 +120,8 @@ test('Suministros destaca en ambos menús sin perder los enlaces editables',()=>
 test('Tienda enlaza al catálogo real en escritorio y móvil con contenido editable',()=>{
   assert.equal(defaults.fields['nav.storeHref'],'https://rtpower.cl/productos');
   assert.equal(defaults.fields['nav.storeLabel'],'Tienda');
-  assert.equal((html.match(/data-cms-field-href="nav.storeHref"/g)||[]).length,2);
-  assert.equal((html.match(/data-cms-field="nav.storeLabel"/g)||[]).length,2);
+  assert.equal((html.match(/data-cms-field-href="nav.storeHref"/g)||[]).length,3);
+  assert.equal((html.match(/data-cms-field="nav.storeLabel"/g)||[]).length,3);
 });
 
 
@@ -147,4 +147,20 @@ test('retícula eléctrica más contenida en escritorio, con separación y altur
   assert.match(css,/#soluciones-electricas>div\{max-width:80rem;padding-inline:clamp/);
   assert.match(css,/margin-top:clamp\(1.4rem,3.5vh,2rem\);gap:clamp\(1.2rem,2.6vh,1.7rem\)/);
   assert.match(css,/@media\(min-width:1024px\)\{[\s\S]*?#soluciones-electricas>div\{max-width:80rem/);
+});
+
+test('pie C: recursos editables y crédito de Austra, sin alterar el menú',()=>{
+  const footer=html.match(/<footer class="rt-footer"[\s\S]*?<\/footer>/)[0];
+  assert.match(footer,/rt-footer-circuit/);
+  assert.match(footer,/data-cms-field-href="nav.storeHref"/);
+  assert.match(footer,/data-cms-field-href="navegacion-1.10"/);
+  assert.match(footer,/data-cms-field-href="navegacion-1.16"/);
+  assert.match(footer,/assets\/marca\/austra.webp/);
+  assert.match(footer,/Creado por <strong>Austra<\/strong>/);
+  assert.match(footer,/Ideas en movimiento\./);
+});
+test('nuevo pie no duplica las colecciones ni los campos de contacto',()=>{
+  const footer=html.match(/<footer class="rt-footer"[\s\S]*?<\/footer>/)[0];
+  for(const col of ['pie-enlaces-1','pie-enlaces-2'])assert.equal(footer.split('data-cms-collection="'+col+'"').length-1,1);
+  for(let i=1;i<=22;i++)assert.equal(footer.split('data-cms-field="pie-1.'+i+'"').length-1+(footer.split('data-cms-field-href="pie-1.'+i+'"').length-1),1);
 });

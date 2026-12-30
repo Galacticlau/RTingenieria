@@ -410,3 +410,70 @@ footer > div > .grid ul{font-size:.83rem;line-height:1.55;overflow-wrap:anywhere
 footer > div > .grid + div{padding-top:1.25rem!important;color:#a4b3c6;padding-right:4.5rem}
 @media(min-width:1024px){footer > div > .grid{grid-template-columns:1.1fr 1fr 1fr 1fr!important}}
 @media(max-width:640px){footer > div > .grid + div{padding-right:0;padding-bottom:3.5rem;align-items:flex-start;text-align:left}}
+
+/* Pie final: composición C, circuito periférico de B, firma de autor separada. */
+body footer.rt-footer{
+  position:relative;isolation:isolate;overflow:hidden;border:0;
+  padding:0!important;
+  background:radial-gradient(ellipse at 1% 0%,#b7843624,transparent 29%),radial-gradient(ellipse at 99% 100%,#1279a82b,transparent 33%),linear-gradient(105deg,#091521f5,#08131eea),url('../assets/suministros/fondo.webp') center/cover!important;
+  color:#b9c6d5;
+}
+.rt-footer-container{position:relative;max-width:83rem;margin:auto;padding:3rem clamp(1.5rem,4vw,3.5rem) 1.3rem}
+.rt-footer-circuit{position:absolute;top:0;left:0;right:0;height:30px;pointer-events:none;z-index:-1}
+.rt-footer-circuit::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#c69443,#f0cd89 27%,#e8b97850 46%,#55bbd269 60%,#57c8eb 88%,#1d7eaa);box-shadow:0 0 10px #e5bd6d50}
+.rt-footer-circuit span{position:absolute;top:0;width:min(29%,360px);height:28px;background:linear-gradient(90deg,#a9772c66,#f3ce8bdb);clip-path:polygon(0 95%,8% 26%,43% 26%,48% 4%,82% 4%,82% 0%,48% 0%,43% 22%,8% 22%,0 91%);filter:drop-shadow(0 0 3px #d8ae65)}
+.rt-footer-circuit span:first-child{left:0}.rt-footer-circuit span:last-child{right:0;transform:scaleX(-1);background:linear-gradient(90deg,#277e9a66,#6ac9e9cf);filter:drop-shadow(0 0 3px #6ccbea)}
+.rt-footer-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.85fr);gap:clamp(1rem,2vw,1.8rem);align-items:start}
+.rt-footer-brand{position:relative;min-width:0;padding-right:clamp(1rem,2vw,1.6rem)}
+.rt-footer-brand::after{content:"";position:absolute;right:0;top:.1rem;bottom:.2rem;width:1px;border-radius:4px;background:linear-gradient(transparent,#c8a05b80 20%,#e4b465 38%,#49badd 72%,transparent);box-shadow:0 0 9px #d8ab5555}
+.rt-footer-brand>.flex:first-child{margin-bottom:1.05rem}
+.rt-footer-brand .bg-marca-dorado-500{background:linear-gradient(130deg,#ffe49d,#d99732);box-shadow:0 4px 15px #cf9b3b2b}
+.rt-footer-brand .text-marca-dorado-500{color:#e9b765}
+.rt-footer-contact{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.rt-footer-contact h4{font-size:.76rem;color:#c2ced9;font-weight:650;margin-bottom:.1rem}
+.rt-footer-contact-row{display:flex;gap:.55rem;align-items:flex-start;line-height:1.5;font-size:.83rem;overflow-wrap:anywhere}
+.rt-footer-contact-row svg{width:1rem;height:1rem;color:#e4ba70;flex:none;margin-top:.13rem}
+.rt-footer-contact-label{font-size:.72rem;color:#9cabbc;padding-left:1.55rem}
+.rt-footer-contact-extra{display:grid;gap:.2rem}
+.rt-footer-site{font-size:.78rem;color:#a7bbc9;padding-left:1.55rem;overflow-wrap:anywhere}
+.rt-footer-cta{display:inline-flex;gap:.5rem;align-items:center;justify-content:center;margin-top:1rem;padding:.58rem .85rem;border-radius:.6rem;color:#121c27!important;background:linear-gradient(105deg,#edb95b,#f9d88e);font-weight:750;font-size:.83rem;box-shadow:0 5px 14px #d5a1461f;transition:filter .2s,transform .2s}
+.rt-footer-cta svg{width:1rem;height:1rem;flex:none}
+.rt-footer-cta:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.rt-footer-column{min-width:0;--footer-accent:#d4dfeb}
+.rt-footer-column+.rt-footer-column{border-left:1px solid #a1b6cc22;padding-left:clamp(.85rem,1.6vw,1.5rem)}
+.rt-footer-electric{--footer-accent:#f3c36e}
+.rt-footer-industrial{--footer-accent:#5ac6f1}
+.rt-footer-column h4{display:flex;align-items:center;gap:.55rem;font-family:var(--fuente-titulos,Outfit,sans-serif);font-weight:750;font-size:clamp(.96rem,1.35vw,1.16rem);line-height:1.2;color:var(--footer-accent);min-height:1.5rem;margin:0 0 .9rem}
+.rt-footer-column h4 svg{width:1.25rem;height:1.25rem;flex:none;stroke-width:1.8}
+.rt-footer-column ul{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.84rem;line-height:1.4}
+.rt-footer-column ul>li{margin:0!important;min-width:0}
+.rt-footer-column ul a{display:flex;align-items:baseline;gap:.55rem;overflow-wrap:anywhere;transition:color .18s;color:#c1cedc}
+.rt-footer-column ul a::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--footer-accent);flex:none;align-self:center;opacity:.82}
+.rt-footer-column ul a:hover,.rt-footer-contact a:hover{color:var(--footer-accent,#f3c36e)}
+.rt-footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1rem;margin-top:1.8rem;padding:1rem 3.6rem 0 0;border-top:1px solid #8da9c239;font-size:.73rem;line-height:1.4;color:#a7b7c9}
+.rt-footer-credit{display:flex;align-items:center;gap:.55rem;white-space:nowrap;justify-self:center}
+.rt-footer-credit img{width:34px;height:34px;object-fit:contain;border-radius:8px}
+.rt-footer-credit-name,.rt-footer-credit-slogan{display:block}
+.rt-footer-credit-name strong{color:#e4e8ed;font-weight:750}
+.rt-footer-credit-slogan{font-size:.69rem;color:#b8c5d7}
+.rt-footer-up{justify-self:end;color:#c7d4e2;transition:color .2s}
+.rt-footer-up:hover{color:#f3c36e}
+.rt-footer a:focus-visible{outline:2px solid #e9bd77;outline-offset:4px;border-radius:4px}
+@media(max-width:1050px){
+  .rt-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem}
+  .rt-footer-brand::after{display:none}
+  .rt-footer-column+.rt-footer-column{border:0;padding-left:0}
+  .rt-footer-column h4{font-size:1.1rem}
+  .rt-footer-bottom{grid-template-columns:1fr auto;padding-right:3.5rem}
+  .rt-footer-credit{grid-row:2;grid-column:1;justify-self:start}
+  .rt-footer-up{grid-column:2;grid-row:1}
+}
+@media(max-width:550px){
+  .rt-footer-container{padding:2rem 1.3rem 5rem}
+  .rt-footer-grid{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  .rt-footer-brand{padding-right:0}
+  .rt-footer-column{border-top:1px solid #829bb025!important;padding-top:1.1rem}
+  .rt-footer-bottom{grid-template-columns:1fr;gap:.75rem;padding-right:0}
+  .rt-footer-credit,.rt-footer-up{grid-column:1;grid-row:auto;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.rt-footer-cta{transition:none}.rt-footer-cta:hover{transform:none}}

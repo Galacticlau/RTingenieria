@@ -67,6 +67,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     const uploaded=await response('/admin/ingenieria/api/image',{method:'POST',headers:{...headers,'Content-Type':'image/png'},body:png});
     assert.equal(uploaded.status,201);const {url}=await uploaded.json();assert.equal((await response(url)).status,200);
     const landing=await response('/ingenieria/');assert.equal(landing.status,200);assert.match(await landing.text(),/rt-flip-card/);
+    const creditLogo=await response('/ingenieria/assets/marca/austra.webp');assert.equal(creditLogo.status,200);assert.equal(creditLogo.headers.get('content-type'),'image/webp');
     assert.equal((await response('/ingenieria/css/suministros.css')).status,200);
     assert.equal((await response('/ingenieria/js/suministros.js')).status,200);
     for(const name of ['volumen','herramientas','componentes','equipos','repuestos','fondo']){
