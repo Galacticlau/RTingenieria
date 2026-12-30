@@ -102,7 +102,7 @@ test('las anclas y secciones comparten la altura medida del menú fijo',()=>{
   const js=fs.readFileSync(require('node:path').join(__dirname,'..','js','main.js'),'utf8');
   assert.match(css,/scroll-margin-top:var\(--rt-nav-height\)!important/);
   assert.match(css,/#soluciones-industriales\{\s*min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
-  assert.match(css,/--rt-card-height:clamp\(12.5rem,calc\(\(100svh - var\(--rt-nav-height\) - 15rem\)\/2\),20.5rem\)/);
+  assert.match(css,/--rt-card-height:clamp\(12.5rem,calc\(\(100svh - var\(--rt-nav-height\) - 18rem\)\/2\),17rem\)/);
   assert.match(supply,/min-height:calc\(100svh - var\(--rt-nav-height\)\)!important/);
   assert.match(js,/new ResizeObserver\(medirBarra\)/);
 });
@@ -158,4 +158,11 @@ test('los paneles mantienen un margen seguro entre fotografía y texto en pantal
   assert.match(css,/padding-left:calc\(55% \+ clamp\(1\.25rem,2vw,2\.5rem\)\)/);
   assert.match(css,/\.rt-about-copy\{\s*max-width:min\(46rem,calc\(45vw/);
   assert.match(css,/mask-image:linear-gradient\(180deg,transparent 0%,#0005 3%,#000b 7%,#000 15%,#000 42%,#000e 55%,#0009 70%,#0004 85%,transparent 100%\)/);
+});
+
+test('retícula eléctrica más contenida en escritorio, con separación y altura responsiva',()=>{
+  const css=fs.readFileSync(require('node:path').join(__dirname,'..','css','ingenieria.css'),'utf8');
+  assert.match(css,/#soluciones-electricas>div\{max-width:80rem;padding-inline:clamp/);
+  assert.match(css,/margin-top:clamp\(1.4rem,3.5vh,2rem\);gap:clamp\(1.2rem,2.6vh,1.7rem\)/);
+  assert.match(css,/@media\(min-width:1024px\)\{[\s\S]*?#soluciones-electricas>div\{max-width:80rem/);
 });

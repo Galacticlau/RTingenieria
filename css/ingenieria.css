@@ -217,16 +217,20 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
 #soluciones-electricas{scroll-margin-top:0!important}
 #soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:calc(var(--rt-nav-height) + 1.2rem)}
 @media(min-width:1024px){
+  /* Una retícula más contenida deja respirar el conjunto sin perder las seis fichas. */
+  #soluciones-electricas>div{max-width:80rem;padding-inline:clamp(2rem,4vw,3rem)}
   #soluciones-electricas .rt-electric-screen{
-    min-height:100svh!important;padding-bottom:1.15rem;
+    min-height:100svh!important;padding-bottom:clamp(1.5rem,3.5vh,2.5rem);
   }
+  #soluciones-electricas .rt-electric-screen>.text-center h2{font-size:clamp(2rem,3.2vw,2.75rem)}
+  #soluciones-electricas .rt-electric-screen>.text-center p{max-width:64rem!important}
   #soluciones-electricas .rt-electric-screen>.text-center{flex-shrink:0}
   #soluciones-electricas .rt-electric-screen>.text-center>*+*{margin-top:clamp(.55rem,1.3vh,.95rem)}
   #soluciones-electricas [data-cms-collection="electricas"]{
-    margin-top:clamp(1rem,2.7vh,1.6rem);gap:clamp(.8rem,1.9vh,1.25rem)
+    margin-top:clamp(1.4rem,3.5vh,2rem);gap:clamp(1.2rem,2.6vh,1.7rem)
   }
   #soluciones-electricas .rt-flip-card{
-    --rt-card-height:clamp(12.5rem,calc((100svh - var(--rt-nav-height) - 15rem)/2),20.5rem);
+    --rt-card-height:clamp(12.5rem,calc((100svh - var(--rt-nav-height) - 18rem)/2),17rem);
   }
   #soluciones-electricas .rt-flip-front .capa-tarjeta-imagen{padding:clamp(.85rem,2vh,1.5rem)}
   #soluciones-industriales{
@@ -341,7 +345,7 @@ section[id],#experiencia,#banner-tecnico,#soluciones-industriales,#cotizador,#co
   background:linear-gradient(0deg,#071321b0,transparent 24%),linear-gradient(90deg,#07132130,transparent 30%);
 }
 #nosotros:not(.rt-cms-hidden)+#soluciones-electricas{scroll-margin-top:var(--rt-nav-height)!important}
-#nosotros:not(.rt-cms-hidden)+#soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:clamp(1.2rem,3vh,2rem);min-height:calc(100svh - var(--rt-nav-height))!important}
+#nosotros:not(.rt-cms-hidden)+#soluciones-electricas > div > .rt-electric-screen:first-child{padding-top:clamp(1.2rem,3.5vh,2.5rem);min-height:calc(100svh - var(--rt-nav-height))!important}
 /* Panel industrial · propuesta A: transición panorámica, no intenta sustituir Experiencia. */
 #experiencia-industrial.rt-industry-intro{
   isolation:isolate;position:relative;display:grid;align-items:center;overflow:hidden;
