@@ -7,7 +7,7 @@
   let csrf=root.dataset.csrf,state,working,baseSchema,original,active,dirty=false,busy=false;
   let openCard=null,statusNode,contentNode,saveButton,publishButton,previewButton,summaryNode;
   const clone=o=>JSON.parse(JSON.stringify(o));
-  const imagePreviewUrl=v=>/^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial))\.webp$/.test(v)?new URL(v,new URL(landing,location.origin)).href:/^(https?:\/\/|\/ingenieria\/media\/)/i.test(v)?v:'';
+  const imagePreviewUrl=v=>/^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial)|servicios\/(?:pmgd|sitr|pmu|slrp|sincronizacion|scada))\.webp$/.test(v)?new URL(v,new URL(landing,location.origin)).href:/^(https?:\/\/|\/ingenieria\/media\/)/i.test(v)?v:'';
 
   const el=(tag,cls,text)=>{
     const n=document.createElement(tag);

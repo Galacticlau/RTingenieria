@@ -368,3 +368,45 @@ section[id],#experiencia,#soluciones-industriales,#cotizador,#contacto{scroll-ma
     mask-image:linear-gradient(180deg,#0003 0%,#000a 5%,#000 12%,#000 45%,#000a 61%,#0003 76%,transparent 91%);
   }
 }
+
+/* Un acabado común a toda la landing, conservando el diseño y la animación. */
+@media(min-width:1001px){
+  .rt-about-layout{padding-inline:max(clamp(2rem,4vw,3rem),calc((100vw - 80rem)/2 + 3rem))}
+  .rt-about-copy{max-width:min(46rem,calc(45vw - max(clamp(2rem,4vw,3rem),calc((100vw - 80rem)/2 + 3rem)) - 1.25rem))}
+}
+.rt-flip-open::after{
+  content:"↻";position:absolute;top:.8rem;right:.8rem;display:grid;place-items:center;
+  width:1.9rem;height:1.9rem;border:1px solid #d4b17b80;border-radius:50%;
+  background:#081522b0;color:#f6d08a;font-size:1.1rem;line-height:1;
+}
+.rt-flip-scroll{scrollbar-color:#cda466 #142333;scrollbar-width:thin;scrollbar-gutter:stable;padding-right:.65rem}
+.rt-flip-scroll::-webkit-scrollbar{width:6px}
+.rt-flip-scroll::-webkit-scrollbar-thumb{background:#cda466;border-radius:6px}
+.rt-flip-scroll::-webkit-scrollbar-track{background:#142333;border-radius:6px}
+.rt-flip-description{line-height:1.48;color:#e1e8ef}
+.rt-flip-bullets{gap:.3rem}
+.rt-flip-bullets li{padding-block:.4rem;border-bottom:1px solid #a8bbce15}
+#soluciones-industriales .tarjeta-industrial .capa-tarjeta-imagen{
+  background:linear-gradient(180deg,#060e1a12 0%,#060e1a75 43%,#060e1af5 100%);
+}
+@media(hover:hover) and (pointer:fine){
+  #soluciones-industriales .tarjeta-industrial:hover .capa-tarjeta-imagen{background:linear-gradient(180deg,#060e1a38,#061e31d4 52%,#060e1afa)}
+}
+#soluciones-industriales .tarjeta-industrial:focus-visible .capa-tarjeta-imagen,
+#soluciones-industriales .tarjeta-industrial[data-touch-open=true] .capa-tarjeta-imagen{background:linear-gradient(180deg,#060e1a38,#061e31d4 52%,#060e1afa)}
+.rt-quote-label{font-size:.86rem;letter-spacing:.025em;color:#d0dce9}
+.rt-quote-preview-heading{font-size:.83rem}
+.rt-quote-preview-meta{font-size:.75rem}
+.rt-quote-preview{font-size:.84rem;line-height:1.6}
+.rt-quote-fields{gap:1.25rem}
+.rt-quote-input{min-height:3.2rem;font-size:.96rem}
+.rt-quote-send svg{width:1.15rem;height:1.15rem;stroke-width:1.8}
+.rt-quote-privacy{font-size:.75rem}
+@media(max-width:400px){.rt-quote-section .rt-quote-preview{font-size:.8rem}}
+footer{padding-top:2.5rem!important;padding-bottom:2rem!important}
+footer > div > .grid{gap:clamp(1.5rem,3vw,2.5rem);padding-bottom:1.65rem!important}
+footer > div > .grid h4{font-size:.82rem;letter-spacing:.055em}
+footer > div > .grid ul{font-size:.83rem;line-height:1.55;overflow-wrap:anywhere;color:#b0bfd0}
+footer > div > .grid + div{padding-top:1.25rem!important;color:#a4b3c6;padding-right:4.5rem}
+@media(min-width:1024px){footer > div > .grid{grid-template-columns:1.1fr 1fr 1fr 1fr!important}}
+@media(max-width:640px){footer > div > .grid + div{padding-right:0;padding-bottom:3.5rem;align-items:flex-start;text-align:left}}

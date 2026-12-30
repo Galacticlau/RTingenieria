@@ -358,54 +358,28 @@ body.tema-claro #soluciones-industriales > div > .grid > div:first-child h2 > sp
   background-clip: text !important;
 }
 
-/* El encabezado industrial replica la jerarquía visual del título eléctrico,
-   pero utiliza el degradado celeste propio de esta sección. */
-#soluciones-industriales > div > .grid > div:first-child h2 {
-  font-family: var(--fuente-titulos) !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.08 !important;
-  font-size: 0 !important;
-}
 
-#soluciones-industriales > div > .grid > div:first-child h2::before {
-  content: "Soluciones Industriales &";
-  display: block;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+/* Pulido final: acentos propios de cada área, no nuevos componentes. */
+#barra-navegacion-principal a.rt-nav-current,
+#menu-movil a.rt-nav-current{box-shadow:inset 0 -2px 0 currentColor}
+#soluciones-electricas .rt-flip-front{border-color:#5a72858c!important;box-shadow:0 8px 24px #0002!important}
+body.tema-claro #soluciones-electricas .rt-flip-front{border-color:#b7c7d4!important}
+#soluciones-industriales h2 .rt-industrial-heading,
+#soluciones-industriales h2 > span.text-transparent{display:block}
+#soluciones-industriales > div > .grid > div:first-child h2{
+  font-size:clamp(1.875rem,2.85vw,2.65rem);line-height:1.12;letter-spacing:-.025em;
 }
-
-#soluciones-industriales > div > .grid > div:first-child h2::after {
-  content: "Control y Automatización";
-  display: block;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
-  color: transparent;
-  background-image: linear-gradient(to right, #38bdf8, #3b82f6);
-  -webkit-background-clip: text;
-  background-clip: text;
+#soluciones-industriales [data-cms-letter]{background:#38bdf8!important;color:#082338!important}
+body.tema-claro #soluciones-electricas .rt-electric-screen>.text-center h2 .text-transparent{
+  color:transparent!important;background-image:linear-gradient(95deg,#8b540b,#a66a16)!important;
 }
-
-body:not(.tema-claro) #soluciones-industriales > div > .grid > div:first-child h2::before {
-  color: #ffffff;
+body.tema-claro #soluciones-electricas .rt-electric-screen>.text-center .text-amber-400,
+body.tema-claro #soluciones-industriales > div > .grid > div:first-child .text-amber-400{color:#85510a!important}
+body.tema-claro #soluciones-industriales > div > .grid > div:first-child h2 > span.text-transparent{
+  background-image:linear-gradient(90deg,#036a9c,#2459a8)!important;
 }
-
-body.tema-claro #soluciones-industriales > div > .grid > div:first-child h2::before {
-  color: var(--tema-claro-titulo);
-}
-
-@media (min-width: 640px) {
-  #soluciones-industriales > div > .grid > div:first-child h2::before,
-  #soluciones-industriales > div > .grid > div:first-child h2::after {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  #soluciones-industriales > div > .grid > div:first-child h2::before,
-  #soluciones-industriales > div > .grid > div:first-child h2::after {
-    font-size: 3rem;
-    line-height: 1.05;
-  }
-}
+body.tema-claro #soluciones-industriales > div > .grid > div:first-child .text-sky-400,
+body.tema-claro #soluciones-industriales > div > .grid > div:first-child .text-sky-300{color:#075985!important}
+body.tema-claro #soluciones-industriales [data-quote-area]{background:#0369a1!important;color:#fff!important}
+body.tema-claro #suministros .rt-supply-tile .rt-supply-title{color:#fff!important}
+body:not(.tema-claro) #soluciones-electricas .rt-flip-front{border-color:#5a72858c!important}

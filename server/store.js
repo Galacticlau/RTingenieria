@@ -7,6 +7,8 @@ const schema = require('../content/schema.json');
 const clone = value => JSON.parse(JSON.stringify(value));
 const initial = () => ({revision:0, publishedRevision:0, draft:clone(defaults), published:clone(defaults), updatedAt:null, publishedAt:null});
 const previousFieldDefaults = {
+  "industriales-1.2": "Control y automatización",
+  "industriales-1.3": "para que su proceso funcione mejor.",
   "navegacion-2.19": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20comercial.",
   "navegacion-2.20": "WhatsApp Área Comercial (Elizabeth)",
   "suministros-1.5": "https://wa.me/56942584408?text=Hola%20Elizabeth,%20quisiera%20enviar%20un%20requerimiento%20de%20suministros.",
@@ -15,6 +17,21 @@ const previousFieldDefaults = {
   "cotizador-1.2": "Cotiza tu Proyecto en",
   "cotizador-1.3": "1 Minuto",
   "cotizador-1.4": "Selecciona el tipo de solución eléctrica o industrial que necesitas. Puedes enviar la solicitud directamente a WhatsApp o por correo formal."
+};
+const previousElectricalImages = {
+  "electricas-1": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80",
+  "electricas-2": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+  "electricas-3": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80",
+  "electricas-4": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+  "electricas-5": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+  "electricas-6": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
+};
+const previousIndustrialFooter = {
+  "pie-enlaces-2-1": "Tableros de Fuerza y Control",
+  "pie-enlaces-2-2": "Instrumentación de Procesos",
+  "pie-enlaces-2-3": "Desarrollo HMI y SCADA",
+  "pie-enlaces-2-4": "Salas de Bombas y Motores",
+  "pie-enlaces-2-5": "Mantenimiento y Termografía"
 };
 // Completa campos nuevos en documentos existentes, sin cambiar revisiones ni ediciones.
 function withNewDefaults(state) {
@@ -25,6 +42,12 @@ function withNewDefaults(state) {
     }
     for(const [field,value] of Object.entries(defaults.fields)) {
       if((field.startsWith('calc.')||field.startsWith('nav.store')||field.startsWith('nosotros.')||field.startsWith('industrialIntro.'))&&!Object.hasOwn(state[key].fields,field))state[key].fields[field]=clone(value);
+    }
+    for(const row of state[key].collections?.electricas || []){
+      if(row.image===previousElectricalImages[row.template])row.image=defaults.collections.electricas.find(x=>x.template===row.template).image;
+    }
+    for(const row of state[key].collections?.['pie-enlaces-2'] || []){
+      if(row.title===previousIndustrialFooter[row.template])row.title=defaults.collections['pie-enlaces-2'].find(x=>x.template===row.template).title;
     }
     for(const row of state[key].collections?.suministros || []){
       const seed=defaults.collections.suministros.find(x=>x.template===row.template);
@@ -51,7 +74,7 @@ function validateValue(value, field) {
     if(!v)return v;
     if(/[\x00-\x1f\\]/.test(v)||v.startsWith('//'))fail(label+': enlace inválido.');
     if(kind==='image'){
-      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v)&&!/^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial))\.webp$/.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
+      if(!/^https?:\/\//i.test(v)&&!/^\/ingenieria\/media\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(v)&&!/^assets\/(?:suministros\/(?:volumen|herramientas|componentes|equipos|repuestos)|paneles\/(?:nosotros|industrial)|servicios\/(?:pmgd|sitr|pmu|slrp|sincronizacion|scada))\.webp$/.test(v))fail(label+': usa una URL HTTP(S) o sube una imagen.');
     }else if(!/^(https?:\/\/|mailto:|tel:|#[-\w]+$|\/(?!\/))/i.test(v))fail(label+': enlace no permitido.');
     if(/^https?:\/\//i.test(v)){try{const u=new URL(v);if(!u.hostname||u.username||u.password)throw Error();}catch{fail(label+': URL inválida.');}}
   }

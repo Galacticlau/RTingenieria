@@ -115,3 +115,9 @@ body #suministros.rt-supply-section .rt-supply-tile:focus-within{border-color:#e
   .rt-supply-footer{margin-top:clamp(18px,3vh,32px);gap:clamp(14px,2.4vh,27px)}
   #suministros.rt-supply-section{--supply-card-min:clamp(155px,22vh,190px)}
 }
+
+/* El ancho depende de la columna, no de la altura mínima de la tarjeta. */
+.rt-supply-grid{column-gap:clamp(14px,1.35vw,20px)}
+#suministros.rt-supply-section .rt-supply-tile{width:100%;max-width:100%;min-width:0;aspect-ratio:auto}
+body:not(.tema-claro) #suministros.rt-supply-section .rt-supply-tile,
+body.tema-claro #suministros.rt-supply-section .rt-supply-tile{aspect-ratio:auto}

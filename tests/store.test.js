@@ -64,3 +64,29 @@ test('los dos paneles nuevos migran contenido publicado y borradores sin sobresc
     assert.equal((await store.get()).published.fields['nosotros.mission'],'Misión previamente editada');
   }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+
+test('pulido: migra solo los valores anteriores y mantiene personalizaciones del editor',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'rt-refine-'));
+  try{
+    const file=path.join(dir,'contenido.json'),state=initial();
+    state.revision=4;state.publishedRevision=2;
+    state.draft.fields['industriales-1.2']='Título personalizado';
+    state.published.fields['industriales-1.2']='Control y automatización';
+    state.draft.fields['industriales-1.3']='para que su proceso funcione mejor.';
+    state.published.collections.electricas[0].image='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80';
+    state.draft.collections.electricas[0].image='https://example.com/foto-personal.webp';
+    state.draft.collections['pie-enlaces-2'][0].title='Servicio personalizado';
+    state.published.collections['pie-enlaces-2'][0].title='Tableros de Fuerza y Control';
+    await fs.writeFile(file,JSON.stringify(state));
+    const next=await createFileStore(file).get();
+    assert.equal(next.revision,4);assert.equal(next.publishedRevision,2);
+    assert.equal(next.draft.fields['industriales-1.2'],'Título personalizado');
+    assert.equal(next.published.fields['industriales-1.2'],'Soluciones Industriales &');
+    assert.equal(next.draft.fields['industriales-1.3'],'Control y Automatización');
+    assert.equal(next.published.collections.electricas[0].image,'assets/servicios/pmgd.webp');
+    assert.equal(next.draft.collections.electricas[0].image,'https://example.com/foto-personal.webp');
+    assert.equal(next.draft.collections['pie-enlaces-2'][0].title,'Servicio personalizado');
+    assert.equal(next.published.collections['pie-enlaces-2'][0].title,'Diseño de control');
+    validateContent(next.draft);validateContent(next.published);
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});

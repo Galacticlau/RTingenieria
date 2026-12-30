@@ -3,11 +3,6 @@
 /* ========================================================================== */
 
 (function prepararTemasRTPOWER() {
-  const enlaceTemas = document.createElement('link');
-  enlaceTemas.rel = 'stylesheet';
-  enlaceTemas.href = 'css/temas.css';
-  document.head.appendChild(enlaceTemas);
-
   try {
     if (localStorage.getItem('rtpower-tema') === 'claro') {
       document.body.classList.add('tema-claro');
@@ -175,6 +170,28 @@ function iniciarBarraAlDesplazar() {
 }
 
 
+// Marca únicamente la sección visible; conserva los colores del menú.
+function iniciarIndicadorSeccion() {
+  const links = [...document.querySelectorAll('#barra-navegacion-principal a[href^="#"], #menu-movil a[href^="#"]')]
+    .filter(a => a.hash && a.hash !== '#inicio' && !a.classList.contains('rt-cms-hidden'));
+  const sections = [...new Set(links.map(a=>document.getElementById(a.hash.slice(1))).filter(el=>el?.matches('section') && !el.classList.contains('rt-cms-hidden')))];
+  let pending=false;
+  function update() {
+    pending=false;
+    const line=window.innerHeight*.36;
+    const active=sections.find(el=>{const r=el.getBoundingClientRect();return r.top<=line && r.bottom>line;});
+    for(const link of links){
+      const current=!!active && link.hash==='#'+active.id;
+      link.classList.toggle('rt-nav-current',current);
+      if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  update();
+}
+
 function iniciarSelectorWhatsApp() {
   const botonFlotante = document.getElementById(
     'boton-whatsapp-flotante'
@@ -226,6 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   iniciarSelectorTemaRTPOWER();
   iniciarMenuMovil();
   iniciarBarraAlDesplazar();
+  iniciarIndicadorSeccion();
   iniciarTarjetasReversibles();
   iniciarTarjetasIndustriales();
   window.RTSupply?.init();
