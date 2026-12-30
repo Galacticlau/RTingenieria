@@ -248,32 +248,38 @@ const background=document.getElementById("circuit-background");
     }
   }
 
+// Las pistas SVG conservan la geometría al redibujar y animan la luz sin
+// repintar el fondo ni consultar posiciones en cada cuadro.
 function drawToolCircuit(){
  drawBoard();
- const workspace=document.querySelector(".didactic-workspace"),canvas=workspace?.querySelector(".tool-circuit");
- if(!canvas)return;
- const rect=workspace.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
- const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);
- if(innerWidth<=1000)return;
- const chip=workspace.querySelector(".chip-shell");if(!chip)return;
- const target=chip.getBoundingClientRect();
+ const workspace=document.querySelector(".didactic-workspace"),svg=workspace?.querySelector(".tool-circuit");
+ if(!svg)return;
+ const chip=workspace.querySelector(".chip-shell"),rect=workspace.getBoundingClientRect();
  const all=[...workspace.querySelectorAll(".input-panel form>.fields>.field")];
  const visible=all.filter(f=>!f.hidden);
  const rightmost=Math.max(...visible.map(f=>f.getBoundingClientRect().right));
  const edge=visible.filter(f=>Math.abs(f.getBoundingClientRect().right-rightmost)<2);
  const numeric=edge.filter(f=>f.querySelector("input[type=number]"));
- const fields=(numeric.length>=2?numeric:edge).slice(0,2);
+ const fields=chip&&innerWidth>1000?(numeric.length>=2?numeric:edge).slice(0,2):[];
  all.forEach(field=>field.classList.toggle("wired",fields.includes(field)));
- fields.forEach((field,i)=>{
-  const terminal=field.querySelector(".module-terminal"),contact=chip.querySelectorAll(".chip-contacts span")[i]; if(!terminal||!contact)return;const a=terminal.getBoundingClientRect(),b=contact.getBoundingClientRect(),x1=a.x+a.width/2-rect.left,y1=a.y+a.height/2-rect.top,x2=b.x+b.width/2-rect.left,y2=b.y+b.height/2-rect.top;
-  if(x2-x1<15)return;
-  const mid=x1+(x2-x1)*(.38+i*.24),r=Math.min(15,Math.abs(y2-y1)/2,(x2-x1)/9),sign=Math.sign(y2-y1);
-  const color=i?"#72d8f1":"#efbd62";ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.lineWidth=2;ctx.lineCap="round";
-  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(mid-r,y1);ctx.quadraticCurveTo(mid,y1,mid,y1+sign*r);ctx.lineTo(mid,y2-sign*r);ctx.quadraticCurveTo(mid,y2,mid+r,y2);ctx.lineTo(x2,y2);ctx.stroke();
-  ctx.beginPath();ctx.arc(x1,y1,4,0,Math.PI*2);ctx.fillStyle="#0e2839";ctx.fill();ctx.stroke();
-  ctx.shadowBlur=12;ctx.fillStyle="#fff2bc";ctx.beginPath();ctx.arc(mid+(x2-mid)*.6,y2,2.4,0,Math.PI*2);ctx.fill();
+ const paths=fields.flatMap((field,i)=>{
+  const terminal=field.querySelector(".module-terminal"),contact=chip.querySelectorAll(".chip-contacts span")[i];
+  if(!terminal||!contact)return [];
+  const a=terminal.getBoundingClientRect(),b=contact.getBoundingClientRect();
+  const x1=a.x+a.width/2-rect.left,y1=a.y+a.height/2-rect.top,x2=b.x+b.width/2-rect.left,y2=b.y+b.height/2-rect.top;
+  if(x2-x1<15)return [];
+  const mid=x1+(x2-x1)*(.40+i*.17),radius=Math.min(25,(x2-x1)*.20,Math.abs(y2-y1)/2);
+  // Curvas tangentes: cuando las alturas son casi iguales, se usa una S suave.
+  const d=Math.abs(y2-y1)<32
+   ? `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`
+   : `M ${x1} ${y1} H ${mid-radius} Q ${mid} ${y1} ${mid} ${y1+Math.sign(y2-y1)*radius} V ${y2-Math.sign(y2-y1)*radius} Q ${mid} ${y2} ${mid+radius} ${y2} H ${x2}`;
+  return [{d,i}];
  });
+ const key=JSON.stringify([rect.width,rect.height,paths]);
+ if(svg.dataset.geometry===key)return;
+ svg.dataset.geometry=key;
+ svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+ svg.innerHTML='<defs><filter id="wire-bloom" filterUnits="userSpaceOnUse" x="-25" y="-25" width="'+(rect.width+50)+'" height="'+(rect.height+50)+'"><feGaussianBlur stdDeviation="3.2"/></filter><filter id="wire-soft" filterUnits="userSpaceOnUse" x="-25" y="-25" width="'+(rect.width+50)+'" height="'+(rect.height+50)+'"><feGaussianBlur stdDeviation="1.2"/></filter></defs>'+paths.map(({d,i})=>'<g class="wire wire-'+i+'">'+['halo','edge','core','pulse-glow','pulse-soft','pulse-core'].map(layer=>'<path class="wire-'+layer+'" pathLength="100" d="'+d+'"/>').join("")+'</g>').join("");
 }
 
 function showTool(t){
@@ -285,7 +291,7 @@ function showTool(t){
  const guide=DIDACTIC[t.id]||{};
  const fixed=t.fixedMaterial?'<div class="fixed-material"><span>Material fijo</span><strong>'+html(t.fixedMaterial)+'</strong></div>':"";
  const extra=advanced.length?'<div class="assumption-box"><button id="openAdvanced" type="button" class="advanced-trigger" aria-haspopup="dialog"><span>Parámetros adicionales</span><span>Editar ↗</span></button><p id="advancedStatus" class="advanced-status">'+(t.id==="CC-01"?"Protección y cortocircuito: pendientes si no ingresas datos reales.":"Valores de referencia editables.")+'</p><dialog id="advanced" class="parameter-dialog" aria-labelledby="advancedTitle"><div class="parameter-dialog-header"><div><h2 id="advancedTitle">Parámetros adicionales</h2><p>Revisa los valores de referencia y ajusta los datos de tu proyecto.</p></div><button class="close-parameters" id="closeAdvanced" type="button" aria-label="Cerrar parámetros">×</button></div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div><div class="parameter-dialog-actions"><button type="button" id="doneAdvanced" class="gold-button">Listo</button></div></dialog></div>':"";
- view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><canvas class="tool-circuit circuit-connections" aria-hidden="true"></canvas><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="calculation-actions"><button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="result-actions dense-pdf"></div></div><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div><div class="result-actions"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
+ view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><svg class="tool-circuit circuit-connections" aria-hidden="true" focusable="false"></svg><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="calculation-actions"><button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="result-actions action-pdf"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></div><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
  const form=document.querySelector("#calcForm");const apply=()=>renderResults(t,form);
  const advDialog=form.querySelector("#advanced");
  const openAdvanced=()=>{if(advDialog&&!advDialog.open)advDialog.showModal()};
@@ -295,7 +301,6 @@ function showTool(t){
   form.querySelector("#closeAdvanced").onclick=closeAdvanced;
   form.querySelector("#doneAdvanced").onclick=closeAdvanced;
  }
- if(document.body.classList.contains("dense-tool"))form.querySelector(".dense-pdf").append(document.querySelector("#pdf"));
 
  if(form.elements.poles){const poles=form.elements.poles,group=document.createElement("div");group.className="quick-poles";group.setAttribute("aria-label","Número de polos habitual");for(const n of [2,4,6,8]){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{poles.value=n;poles.dispatchEvent(new Event("input",{bubbles:true}))});group.append(b)}poles.closest(".field-box").after(group);const sync=()=>{for(const b of group.children)b.setAttribute("aria-pressed",String(Number(poles.value)===Number(b.textContent)))};form.addEventListener("input",sync);form.addEventListener("reset",sync);sync();}
 

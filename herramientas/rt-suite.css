@@ -118,9 +118,8 @@ body.rt-tools::before { display:none; }
 /* Adaptive input bench: use the available screen width before adding height. */
 .tool-route .calculation-actions { display:flex;align-items:stretch;gap:12px;margin-top:14px; }
 .tool-route .calculation-actions .gold-button { margin:0;flex:1;min-width:0; }
-.tool-route .dense-pdf:empty,.tool-route .result-panel>.result-actions:empty { display:none; }
-.tool-route .dense-pdf { margin:0; }
-.tool-route .dense-pdf .print-button { white-space:nowrap;padding:10px 14px;font-size:15px;gap:9px; }
+.tool-route .action-pdf { margin:0; }
+.tool-route .action-pdf .print-button { white-space:nowrap;padding:10px 14px;font-size:15px;gap:9px; }
 .tool-route .advanced-trigger { display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;background:none;color:var(--gold-text);font:650 15px Outfit,sans-serif;text-align:left;cursor:pointer;padding:0; }
 .tool-route .advanced-trigger span:last-child { font-size:12px;color:var(--circuit-blue);white-space:nowrap; }
 .tool-route .advanced-trigger:hover span:last-child { color:var(--gold-text); }
@@ -213,4 +212,60 @@ body.rt-tools::before { display:none; }
  .tool-route.dense-tool .load-form>.fields>.circuit-field .module-controls{border:0;padding:0}
 }
 @media(max-width:650px){ .tool-route .didactic-workspace .parameter-dialog .advanced-fields{grid-template-columns:repeat(2,minmax(0,1fr))} .parameter-dialog{padding:16px} }
-@media(max-width:420px){ .tool-route .didactic-workspace .parameter-dialog .advanced-fields{grid-template-columns:1fr} .tool-route .calculation-actions{flex-wrap:wrap} .tool-route .dense-pdf{width:100%} .tool-route .dense-pdf .print-button{width:100%} }
+@media(max-width:420px){ .tool-route .didactic-workspace .parameter-dialog .advanced-fields{grid-template-columns:1fr} .tool-route .calculation-actions{flex-wrap:wrap} .tool-route .action-pdf{width:100%} .tool-route .action-pdf .print-button{width:100%} }
+
+/* Pistas de cobre: halo difuso, núcleo fino y un pulso que recorre la curva. */
+.tool-route .tool-circuit { overflow:visible; }
+.wire { --wire:#eeb95c;--wire-core:#ffe3a4;--pulse:#fff9dc;fill:none;stroke-linecap:round;stroke-linejoin:round; }
+.wire-1 { --wire:#70cfe7;--wire-core:#c5f3ff;--pulse:#edfcff; }
+.light .wire-0 { --wire:#ad761f;--wire-core:#dfad53; }
+.light .wire-1 { --wire:#287f9b;--wire-core:#73c4da; }
+.wire-halo { stroke:var(--wire);stroke-width:6;opacity:.30;filter:url(#wire-bloom); }
+.wire-edge { stroke:var(--wire);stroke-width:2.5;opacity:.65; }
+.wire-core { stroke:var(--wire-core);stroke-width:.9;opacity:.85; }
+.wire-pulse-glow,.wire-pulse-soft,.wire-pulse-core { animation:wire-travel 2.65s linear infinite; }
+.wire-1 .wire-pulse-glow,.wire-1 .wire-pulse-soft,.wire-1 .wire-pulse-core { animation-delay:-1.15s; }
+.wire-pulse-glow { stroke:var(--wire);stroke-width:8;stroke-dasharray:13 100;filter:url(#wire-bloom);opacity:.9; }
+.wire-pulse-soft { stroke:var(--wire-core);stroke-width:4;stroke-dasharray:8 105;filter:url(#wire-soft); }
+.wire-pulse-core { stroke:var(--pulse);stroke-width:1.9;stroke-dasharray:3 110; }
+@keyframes wire-travel {
+ 0% { stroke-dashoffset:14;opacity:0; }
+ 10% { opacity:1; }
+ 78% { opacity:1; }
+ 88%,100% { stroke-dashoffset:-113;opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .wire-pulse-glow,.wire-pulse-soft,.wire-pulse-core { animation:none;stroke-dashoffset:-55; }
+}
+@media(min-width:1001px) {
+ .tool-route .intro.circuit-intro h1 { font-size:clamp(30px,3.4vw,49px); }
+ .tool-route .intro.circuit-intro p { font-size:clamp(15px,1.35vw,19px); }
+ .tool-route .intro.circuit-intro { margin-bottom:clamp(14px,2.4vh,23px); }
+ .tool-route:not(.dense-tool) .didactic-workspace .input-panel form>.fields>.circuit-field { padding:clamp(10px,1.45vh,16px);margin-bottom:12px;gap:14px;grid-template-columns:60px minmax(0,1fr); }
+ .tool-route:not(.dense-tool) .input-panel .module-icon { width:48px;height:48px; }
+ .tool-route:not(.dense-tool) .input-panel .module-controls { padding-left:13px; }
+ .tool-route:not(.dense-tool) .input-panel .field label { font-size:clamp(16px,1.25vw,20px); }
+ .tool-route:not(.dense-tool) .chip-shell { margin:3px auto 17px; }
+ .tool-route:not(.dense-tool) .chip-shell .result-hero { min-height:clamp(110px,15vh,150px);padding:16px 10px; }
+ .tool-route .input-panel .calculation-actions .gold-button { min-height:46px;font-size:clamp(19px,1.7vw,25px);gap:9px; }
+ .tool-route .action-pdf .print-button { min-height:46px;padding:9px 12px;font-size:14px; }
+ .tool-route .formula-view { margin-top:12px;padding:14px 16px; }
+}
+@media(min-width:1001px) and (max-height:850px) {
+ .tool-route .view,.tool-route.dense-tool .view { padding-top:8px; }
+ .tool-route .intro.circuit-intro,.tool-route.dense-tool .intro.circuit-intro { margin-bottom:13px; }
+ .tool-route .intro.circuit-intro h1,.tool-route.dense-tool .intro.circuit-intro h1 { font-size:clamp(28px,3vw,40px); }
+ .tool-route .intro.circuit-intro p,.tool-route.dense-tool .intro.circuit-intro p { font-size:15px; }
+ .tool-route .input-panel form>.fields>.circuit-field { margin-bottom:9px; }
+ .tool-route.dense-tool .input-panel form>.fields>.circuit-field { margin:0;padding:7px 10px; }
+ .tool-route.dense-tool .input-panel form>.fields>.circuit-field label { margin-bottom:4px; }
+ .tool-route.dense-tool .input-panel form>.fields>.circuit-field .field-box input,.tool-route.dense-tool .input-panel form>.fields>.circuit-field .field-box select { min-height:31px; }
+ .tool-route.dense-tool .didactic-workspace .input-panel form>.fields { gap:7px; }
+ .tool-route .assumption-box { margin-top:8px;padding:7px 11px; }
+ .tool-route .calculation-actions { margin-top:9px;gap:8px; }
+ .tool-route .input-panel .calculation-actions .gold-button,.tool-route .action-pdf .print-button { min-height:41px; }
+ .tool-route .entry-meta { margin-top:5px; }
+ .tool-route:not(.dense-tool) .chip-shell .result-hero { min-height:110px;padding-block:11px; }
+ .tool-route .output .formula-card { padding:11px 14px; }
+ .tool-route .secondary-card { padding:7px 10px; }
+}
