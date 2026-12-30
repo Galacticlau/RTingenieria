@@ -92,6 +92,7 @@ const toolAssets=new Set([
   'herramientas/pdf-report.js',
   'herramientas/ric-references.js',
   'herramientas/rt-circuit.css',
+  'herramientas/rt-suite.css',
   'herramientas/rt-math.js',
   'herramientas/solar-storage.js',
   'herramientas/style.css',

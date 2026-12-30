@@ -29,7 +29,7 @@ function topNav(route,t,a){
  const tabs=[...NAV_AREAS,{id:"referencias",name:"Referencias técnicas",icon:"▤"}];
  nav.innerHTML=tabs.map(item=>'<a class="area-tab '+(active===item.id?"active":"")+'" href="'+href(item.id)+'" '+(active===item.id?'aria-current="page"':"")+'><span class="tab-icon" aria-hidden="true">'+item.icon+'</span><span>'+html(item.name)+'</span></a>').join("");
  const context=document.querySelector("#contextBar"),toolSwitch=document.querySelector("#toolSwitch");
- context.hidden=!t&&!a&&route!=="referencias";
+ document.body.classList.toggle("tool-route",Boolean(t)); context.hidden=!t;
  toolSwitch.innerHTML=t?'<label for="switchCalc">Cambiar cálculo</label><select id="switchCalc" aria-label="Cambiar cálculo">'+sectionsFor(navAreaOf(t.area)).map(g=>'<optgroup label="'+html(g.title)+'">'+g.tools.map(x=>'<option value="'+x.id+'" '+(x.id===t.id?"selected":"")+'>'+html(x.name)+'</option>').join("")+'</optgroup>').join("")+'</select>':"";
  if(t)document.querySelector("#switchCalc").addEventListener("change",e=>{location.hash=href(e.target.value)});
 }
@@ -49,7 +49,8 @@ function fieldMarkup(f,value,toolId){
  else if(f.type==="textarea")tag='<textarea id="'+id+'" name="'+f.key+'" spellcheck="false" rows="4">'+html(value)+'</textarea>';
  else tag='<input id="'+id+'" name="'+f.key+'" type="number" inputmode="decimal" step="any" '+(Number.isFinite(f.min)?'min="'+f.min+'" ':"")+(Number.isFinite(f.max)?'max="'+f.max+'" ':"")+'value="'+html(value)+'" required>'+(f.unit?'<span class="unit">'+html(f.unit)+'</span>':"");
  tag=tag.replace(' id="'+id+'"',' id="'+id+'" aria-describedby="'+id+'-error'+(hint?' '+id+'-hint':'')+'"');
- return '<div class="field '+(f.type==="textarea"||f.full?"full":"")+'"><label for="'+id+'">'+html(f.label)+'</label><div class="field-box">'+tag+'</div>'+(hint?'<details class="hint" id="'+id+'-hint" '+(f.advanced||['CC-01','CC-02','CC-03','CC-04','FV-08','TE-10'].includes(toolId)?'open':'')+'><summary>¿Qué significa este dato?</summary><p>'+html(hint)+'</p></details>':"")+'<div class="field-error" id="'+id+'-error" hidden></div></div>';
+ const icon=f.key==="poles"?'<div class="module-icon motor-icon" aria-hidden="true"><span class="motor-mark"><i></i></span></div>':f.unit==="Hz"?'<div class="module-icon wave-icon" aria-hidden="true"><span>∿</span></div>':'<div class="module-icon generic-icon" aria-hidden="true">'+html(({V:"V",A:"A",kW:"P",kVA:"S","%":"%",m:"↔",rpm:"↻","Ω":"Ω","mm²":"A",h:"◷"})[f.unit]|| (f.type==="select"?"≡":"±"))+'</div>';
+ return '<div class="field circuit-field '+(f.type==="textarea"||f.full?"full":"")+'">'+icon+'<div class="module-controls"><label for="'+id+'">'+html(f.label)+'</label><div class="field-box input-unit">'+tag+'</div>'+(hint?'<details class="hint" id="'+id+'-hint" '+(f.advanced||['CC-01','CC-02','CC-03','CC-04','FV-08','TE-10'].includes(toolId)?'open':'')+'><summary>¿Qué significa este dato?</summary><p>'+html(hint)+'</p></details>':"")+'<div class="field-error" id="'+id+'-error" hidden></div></div><span class="module-terminal" aria-hidden="true"></span></div>';
 }
 function activeField(f,d){return !f.when||f.when(d)}
 function readFields(t,form){
@@ -135,10 +136,12 @@ function formulaText(t,calc){
  if(t.id==="CC-01"&&calc?.results?.some(r=>r.label==="Sección térmica por falla"))return t.formula+"\nScc = Icc × 1000 · √t / k (Icc en kA)";
  return t.id==="CC-04"&&calc?.results[0]?.label==="Diámetro nominal mínimo según tabla"?"Dnom = consulta de tabla por calibre y cantidad\nAocup = N × área tabulada del cable\nDinterior = √(4 × Aocup / (π × f/100))":t.formula;
 }
-function formulaMarkup(t,calc){
+function formulaMarkup(t,calc,d){
  const guide=DIDACTIC[t.id]||{},qualitative=["CC-02","CC-03"].includes(t.id);
  const symbols=guide.symbols?.length?'<details class="symbol-legend"><summary>Significado de las variables</summary><dl>'+guide.symbols.map(([a,b])=>'<div><dt>'+html(a)+'</dt><dd>'+html(b)+'</dd></div>').join("")+'</dl></details>':"";
- return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div><div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>'+symbols;
+ const direct=t.id==="ME-07"&&calc&&d;
+ const equations=direct?'<div class="formula-row"><div class="equation">'+rtMath(RT_TEX`n_s=\frac{120f}{p}`)+'</div><div class="equation substitution-equation">'+rtMath(RT_TEX`\frac{120·${number(d.f)}}{${number(d.poles)}}=${resultNumber(calc.results[1].value)}\text{ rpm}`)+'</div></div><div class="suite-equations">'+rtMath(RT_TEX`n=n_s·(1−\frac{s}{100})`)+'</div>':'<div class="formula">'+rtFormula(t.id,formulaText(t,calc))+'</div>';
+ return '<div class="formula-title"><h3>'+(qualitative?"Criterio técnico":"Fórmula utilizada")+'</h3>'+(officialReferences(t).length?'<a href="#technical" data-scroll-citations>Ver fuentes</a>':"")+'</div>'+equations+symbols;
 }
 function sourceMarkup(entries){
  return '<ul class="citation-list">'+entries.map(c=>'<li><span class="citation-kind">'+html(c.kind)+'</span><div><strong>'+html(c.author)+'</strong><p>'+(c.url?'<a class="citation-link" href="'+html(c.url)+'" target="_blank" rel="noopener noreferrer">'+html(c.title)+'</a>':html(c.title))+'</p><p class="citation-detail">'+html(c.detail)+'</p></div></li>').join("")+'</ul>';
@@ -148,7 +151,7 @@ function citationMarkup(t){
 }
 function renderResults(t,form){
  const dest=document.querySelector("#results"),technical=document.querySelector("#technical"),formula=document.querySelector("#formulaView");
- const setFormula=calc=>{formula.innerHTML=formulaMarkup(t,calc);const link=formula.querySelector("[data-scroll-citations]");if(link)link.onclick=e=>{e.preventDefault();document.querySelector("#technical").scrollIntoView({behavior:"smooth",block:"start"})}};
+ const setFormula=calc=>{formula.innerHTML=formulaMarkup(t,calc,state[t.id]);const link=formula.querySelector("[data-scroll-citations]");if(link)link.onclick=e=>{e.preventDefault();document.querySelector("#technical").scrollIntoView({behavior:"smooth",block:"start"})}};
  try{
   const d=readFields(t,form);state[t.id]=d;
   const assumptions=document.querySelector("#assumptionValues");if(assumptions)assumptions.innerHTML=assumptionsText(t,d);
@@ -156,12 +159,12 @@ function renderResults(t,form){
   const calc=t.calculate(d);if(!calc||!calc.results||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Resultado fuera del rango numérico. Revisa los datos.");
   const [main,...secondary]=calc.results,guide=DIDACTIC[t.id]||{};
   setFormula(calc);
-  if(t.note)formula.insertAdjacentHTML('beforeend','<p class="direct-scope"><strong>Alcance:</strong> '+html(t.note)+'</p>');
-  let values='<div class="result-main"><div class="r-label">'+html(main.label)+'</div><div class="result-value '+(typeof main.value==="string"?"r-value-text":"")+'">'+html(resultNumber(main.value))+(main.unit?' <span class="r-unit">'+html(main.unit)+'</span>':"")+'</div></div>';
+  if(t.note)formula.insertAdjacentHTML('beforeend','<p class="scope-note"><strong>Alcance:</strong> '+html(t.note)+'</p>');
+  let values='<div class="chip-shell is-valid" id="result-chip"><div class="chip-pins chip-pins-top" aria-hidden="true"></div><div class="chip-pins chip-pins-bottom" aria-hidden="true"></div><div class="chip-contacts" aria-hidden="true"><span></span><span></span></div><div class="chip-face"><div class="result-hero"><span class="chip-screw tl"></span><span class="chip-screw tr"></span><span class="chip-screw bl"></span><span class="chip-screw br"></span><div class="r-label">'+html(main.label)+'</div><div class="result-number '+(typeof main.value==="string"?"result-text":"")+'"><span>'+html(resultNumber(main.value))+'</span>'+(main.unit?' <span class="unit">'+html(main.unit)+'</span>':"")+'</div></div></div></div>';
   const safety=["CC-01","TE-10"].includes(t.id)?'<div class="inline-warning">'+(t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"Orientación inicial; comprobar los requisitos aplicables.")+'</div>':"";
   if(secondary.length)values+='<div class="secondary-grid">'+secondary.map(r=>'<div class="secondary-card"><span>'+html(r.label)+'</span><strong>'+val(r.value,r.unit)+'</strong></div>').join("")+'</div>';
   // Highlight the interpretation and comparison, not just the number.
-  dest.innerHTML=safety+values;
+  dest.innerHTML=values+safety;
   document.querySelector("#learning-content").innerHTML=(guide.meaning?'<div class="interpretation"><h3>¿Cómo interpreto el resultado?</h3><p>'+html(guide.meaning)+'</p></div>':"")+(calc.steps?'<div class="development"><h3>Desarrollo del cálculo</h3>'+rtSteps(calc.steps)+'</div>':'')+visualization(t,d,calc);
   const inputs=(t.fixedMaterial?"Material: "+html(t.fixedMaterial)+" · ":"")+t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>html(f.label)+": "+html(t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key]))).join(" · ");
   technical.innerHTML=(calc.note?note(calc.note):"")+(t.note?note(t.note):"")+citationMarkup(t)+'<div class="print-only"><p>Datos: '+inputs+'</p></div>';
@@ -182,18 +185,66 @@ function downloadReport(report){
 }
 
 let circuitObserver;
+const background=document.getElementById("circuit-background");
+  function setup(canvas){
+    const rect=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+    if(!rect.width||!rect.height)return null;
+    const w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    const ctx=canvas.getContext('2d');if(!ctx)return null;
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+    return {ctx,rect};
+  }
+  function line(ctx,points,radius=0){
+    ctx.beginPath();ctx.moveTo(...points[0]);
+    for(let i=1;i<points.length-1;i++){
+      const a=points[i-1],b=points[i],c=points[i+1];
+      const ba=Math.hypot(a[0]-b[0],a[1]-b[1]),bc=Math.hypot(c[0]-b[0],c[1]-b[1]);
+      const r=Math.min(radius,ba/2,bc/2);
+      if(!r){ctx.lineTo(...b);continue;}
+      ctx.lineTo(b[0]+(a[0]-b[0])*r/ba,b[1]+(a[1]-b[1])*r/ba);
+      ctx.quadraticCurveTo(...b,b[0]+(c[0]-b[0])*r/bc,b[1]+(c[1]-b[1])*r/bc);
+    }
+    ctx.lineTo(...points[points.length-1]);
+  }
+  function drawBoard(){
+    const setupResult=setup(background);if(!setupResult)return;
+    const {ctx,rect:{width:w,height:h}}=setupResult;
+    const light=document.body.classList.contains('light');
+    // Cada grupo reproduce pistas de placa en las orillas, sin interferir con los controles.
+    const gap=10, scale=Math.min(w/1250,1.3);
+    const groups=[
+      {n:4,anchor:[.54*w,0],points:[[0,0],[35,32],[182,32],[215,-1]]},
+      {n:5,anchor:[w,.29*h],points:[[0,0],[-29,0],[-49,22],[-49,98],[-86,136],[-143,136]]},
+      {n:4,anchor:[0,.25*h],points:[[0,0],[14,-14],[14,-55],[39,-80],[39,-112]]},
+      {n:5,anchor:[0,.76*h],points:[[0,0],[18,18],[18,65],[53,100],[201,100],[243,58],[270,58]]},
+      {n:4,anchor:[.48*w,h],points:[[0,0],[39,-37],[140,-37],[177,0]]},
+      {n:3,anchor:[w,.86*h],points:[[0,0],[-26,24],[-95,24],[-133,62],[-190,62]]}
+    ];
+    for(const g of groups){
+      for(let i=0;i<g.n;i++){
+        const d=i*gap*scale;
+        const p=g.points.map(([x,y],j)=>[g.anchor[0]+x*scale+(g.anchor[0]===w?-d:d),g.anchor[1]+y*scale+(g.anchor[1]===h?-d:d)]);
+        line(ctx,p,2);ctx.lineWidth=5;ctx.strokeStyle=light?'#648ca318':'#1c41524a';ctx.stroke();
+        line(ctx,p,2);ctx.lineWidth=1.3;ctx.strokeStyle=light?'#4d829c45':'#4f829f60';ctx.stroke();
+        const tip=p[p.length-1];ctx.beginPath();ctx.arc(...tip,2.5,0,2*Math.PI);ctx.fillStyle=light?'#78a6bb66':'#416b83a0';ctx.fill();
+      }
+    }
+  }
+
 function drawToolCircuit(){
+ drawBoard();
  const workspace=document.querySelector(".didactic-workspace"),canvas=workspace?.querySelector(".tool-circuit");
  if(!canvas)return;
  const rect=workspace.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
  canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
  const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);
  if(innerWidth<=1000)return;
- const chip=workspace.querySelector(".result-main");if(!chip)return;
+ const chip=workspace.querySelector(".chip-shell");if(!chip)return;
  const target=chip.getBoundingClientRect();
  const fields=[...workspace.querySelectorAll(".input-panel form>.fields>.field:not([hidden])")].slice(0,2);
  fields.forEach((field,i)=>{
-  const a=field.getBoundingClientRect(),x1=a.right-rect.left,y1=a.top+a.height/2-rect.top,x2=target.left-rect.left,y2=target.top+target.height*(.4+i*.2)-rect.top;
+  const terminal=field.querySelector(".module-terminal"),contact=chip.querySelectorAll(".chip-contacts span")[i]; if(!terminal||!contact)return;const a=terminal.getBoundingClientRect(),b=contact.getBoundingClientRect(),x1=a.x+a.width/2-rect.left,y1=a.y+a.height/2-rect.top,x2=b.x+b.width/2-rect.left,y2=b.y+b.height/2-rect.top;
   if(x2-x1<15)return;
   const mid=x1+(x2-x1)*(.38+i*.24),r=Math.min(15,Math.abs(y2-y1)/2,(x2-x1)/9),sign=Math.sign(y2-y1);
   const color=i?"#72d8f1":"#efbd62";ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.lineWidth=2;ctx.lineCap="round";
@@ -211,7 +262,7 @@ function showTool(t){
  const guide=DIDACTIC[t.id]||{};
  const fixed=t.fixedMaterial?'<div class="fixed-material"><span>Material fijo</span><strong>'+html(t.fixedMaterial)+'</strong></div>':"";
  const extra=advanced.length?'<div class="assumption-box"><div class="assumptions-heading">Parámetros de referencia</div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div>'+(t.id==="CC-01"?'<p>Protección y cortocircuito quedan pendientes si no ingresas datos reales. Puedes verificarlos aquí.</p>':"")+'<details id="advanced" '+(values.method==="manual"?"open":"")+'><summary>Editar parámetros adicionales</summary><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div></details></div>':"";
- view.innerHTML='<div class="page-title calc-title"><div><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace"><canvas class="tool-circuit" aria-hidden="true"></canvas><section class="panel input-panel"><h2 class="sr-only">Datos de entrada</h2><p class="example-label">Valores iniciales de ejemplo · puedes modificarlos.</p><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="button-row"><button class="btn btn-primary" type="submit">Calcular</button><button type="button" class="btn" id="reset">Restablecer</button></div></form></section><section class="panel result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-view"></div><div class="result-actions"><button type="button" class="btn export-btn" id="pdf" title="Descargar informe de cálculo en formato PDF">Guardar PDF</button></div></section></div><details class="learn-bar"><summary>Quiero aprender más sobre esto</summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
+ view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><canvas class="tool-circuit circuit-connections" aria-hidden="true"></canvas><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div><div class="result-actions"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
  const form=document.querySelector("#calcForm");const apply=()=>renderResults(t,form);
  if(form.elements.poles){const poles=form.elements.poles,group=document.createElement("div");group.className="quick-poles";group.setAttribute("aria-label","Número de polos habitual");for(const n of [2,4,6,8]){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{poles.value=n;poles.dispatchEvent(new Event("input",{bubbles:true}))});group.append(b)}poles.closest(".field-box").after(group);const sync=()=>{for(const b of group.children)b.setAttribute("aria-pressed",String(Number(poles.value)===Number(b.textContent)))};form.addEventListener("input",sync);form.addEventListener("reset",sync);sync();}
 
@@ -229,7 +280,7 @@ function showReferences(){
  view.insertAdjacentHTML("beforeend",'<section class="panel reference ric-scope"><h2>Propiedad intelectual y uso de referencias</h2><p>Las herramientas de cálculo y su presentación son desarrolladas por RT POWER SpA. Los documentos normativos de la SEC y el Explorador Solar del Ministerio de Energía se proporcionan mediante enlaces a sus fuentes originales. Las referencias normativas se identifican por pliego, numeral o tabla cuando corresponde; las fórmulas generales son modelos de cálculo y no constituyen certificaciones.</p><p>Los resultados constituyen herramientas de apoyo a la ingeniería y no sustituyen la verificación normativa vigente ni el criterio del profesional responsable. Esta plataforma no está certificada ni patrocinada por la SEC.</p></section>');
 
 }
-function route(){circuitObserver?.disconnect();let r=getRoute();if(!byId(r)&&!navAreaOf(r)&&r!=="referencias"){r="cc";history.replaceState(null,"","#cc");}const t=byId(r),a=navAreaOf(r);topNav(r,t,a);if(t)showTool(t);else if(a)showArea(a);else if(r==="referencias")showReferences();searchResults.hidden=true;search.value="";document.title=(t?t.name:a?a.name:"Calculadora eléctrica")+" | RT POWER · E9";window.scrollTo({top:0,behavior:"instant"});}
+function route(){circuitObserver?.disconnect();let r=getRoute();if(!byId(r)&&!navAreaOf(r)&&r!=="referencias"){r="cc";history.replaceState(null,"","#cc");}const t=byId(r),a=navAreaOf(r);topNav(r,t,a);if(t)showTool(t);else if(a)showArea(a);else if(r==="referencias")showReferences();searchResults.hidden=true;search.value="";document.title=(t?t.name:a?a.name:"Herramientas")+" | RT Calculadora";window.scrollTo({top:0,behavior:"instant"});requestAnimationFrame(drawToolCircuit);}
 window.addEventListener("hashchange",route);
 const normalized=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 search.addEventListener("input",()=>{const q=normalized(search.value.trim());if(!q){searchResults.hidden=true;return;}const matches=TOOLS.filter(t=>normalized(t.name+" "+t.id+" "+areaById(t.area).name+" "+t.desc+" "+(DIDACTIC[t.id]?.question||"")).includes(q));searchResults.innerHTML=matches.length?matches.map(t=>'<a class="search-result" href="'+href(t.id)+'">'+html(t.name)+'<small>'+html(areaById(t.area).name)+' · '+t.id+'</small></a>').join(""):'<div class="search-result">Sin coincidencias.</div>';searchResults.hidden=false;});
@@ -237,7 +288,7 @@ search.addEventListener("keydown",e=>{if(e.key==="Escape")searchResults.hidden=t
 document.addEventListener("click",e=>{if(!e.target.closest(".search-shell"))searchResults.hidden=true;});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search.focus();}if(e.key==="Escape")searchResults.hidden=true});
 const themeToggle=document.querySelector("#theme-toggle");
-const setTheme=light=>{document.documentElement.classList.toggle("light",light);themeToggle.textContent=light?"☾":"☀";themeToggle.setAttribute("aria-label",light?"Cambiar a tema oscuro":"Cambiar a tema claro");try{localStorage.setItem("rt-tools-theme",light?"light":"dark")}catch{}};
+const setTheme=light=>{document.documentElement.classList.toggle("light",light);document.body.classList.toggle("light",light);themeToggle.textContent=light?"☾":"☀";themeToggle.setAttribute("aria-label",light?"Cambiar a tema oscuro":"Cambiar a tema claro");try{localStorage.setItem("rt-tools-theme",light?"light":"dark")}catch{}};
 let light=false;try{light=localStorage.getItem("rt-tools-theme")==="light"}catch{}setTheme(light);
 themeToggle.addEventListener("click",()=>{setTheme(!document.documentElement.classList.contains("light"));drawToolCircuit()});
 window.addEventListener("resize",drawToolCircuit);

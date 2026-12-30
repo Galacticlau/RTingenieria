@@ -8,8 +8,9 @@ const {spawn}=require('node:child_process');
 async function getPort(){return new Promise(r=>{const s=net.createServer().listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>r(p));});});}
 test('servidor independiente: acceso, CSRF, borrador privado, publicación e imágenes',async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'rt-http-'));
+  const testPassword=require('node:crypto').randomBytes(24).toString('hex');
   const port=await getPort(),base='http://127.0.0.1:'+port;
-  const child=spawn(process.execPath,['server/app.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,NODE_ENV:'test',PORT:String(port),STORAGE_ROOT:dir,ADMIN_USER:'test',ADMIN_PASSWORD:'prueba-segura-123'},stdio:'ignore'});
+  const child=spawn(process.execPath,['server/app.js'],{cwd:path.resolve(__dirname,'..'),env:{...process.env,NODE_ENV:'test',PORT:String(port),STORAGE_ROOT:dir,ADMIN_USER:'test',ADMIN_PASSWORD:testPassword},stdio:'ignore'});
   const response=(url,opts={})=>fetch(base+url,{redirect:'manual',...opts});
   try{
     for(let i=0;i<50;i++){try{if((await response('/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,40));}
@@ -17,7 +18,7 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.equal((await response('/ingenieria/api/contenido?preview=1')).status,401);
     const page=await response('/admin/login');assert.equal(page.status,200);
     const nonce=page.headers.get('set-cookie').match(/rtingenieria_login=([a-f0-9]+)/)[1];
-    const login=await response('/admin/login',{method:'POST',headers:{cookie:'rtingenieria_login='+nonce,origin:base,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({usuario:'test',password:'prueba-segura-123',csrf:nonce})});
+    const login=await response('/admin/login',{method:'POST',headers:{cookie:'rtingenieria_login='+nonce,origin:base,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({usuario:'test',password:''+testPassword+'',csrf:nonce})});
     assert.equal(login.status,303);
     const cookie=login.headers.get('set-cookie').split(';')[0];
     const headers={cookie,origin:base,'Content-Type':'application/json'};
@@ -82,7 +83,8 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicación e im�
     assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
     assert.equal((await response('/ingenieria/calculadora.html')).status,200);
     assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
-    const e9=await response('/ingenieria/herramientas/');assert.equal(e9.status,200);assert.match(await e9.text(),/REV. E9/);
+    const e9=await response('/ingenieria/herramientas/');assert.equal(e9.status,200);assert.match(await e9.text(),/RT Calculadora/);
+    assert.equal((await response("/ingenieria/herramientas/rt-suite.css")).status,200);
     assert.equal((await response('/ingenieria/herramientas/rt-math.js')).status,200);
     assert.equal((await response('/ingenieria/herramientas/pdf-fonts.js')).status,200);
     const svg=await response('/ingenieria/herramientas/diagrams/9-12.svg');assert.equal(svg.status,200);assert.equal(svg.headers.get('content-type'),'image/svg+xml');
