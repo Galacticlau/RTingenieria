@@ -72,3 +72,32 @@ test('el circuito decorativo usa los módulos reales y la fórmula compacta cons
   assert.match(circuit,/prefers-reduced-motion: reduce/);
   assert.match(circuit,/rt:calculation/);
 });
+
+test('desarrollo con fracciones verticales MathML y fuente LaTeX actualizable', async()=>{
+  const html=await fs.readFile(path.join(__dirname,'../calculadora.html'),'utf8');
+  const script=await fs.readFile(path.join(__dirname,'../js/calculadora.js'),'utf8');
+  assert.equal((html.match(/<mfrac>/g)||[]).length,3);
+  assert.equal((html.match(/<annotation encoding="application\/x-tex">/g)||[]).length,4);
+  const nodes=Object.fromEntries(['step-frequency','step-poles','step-numerator','step-divisor','step-equals','step-result'].map(id=>[id,{textContent:''}]));
+  const annotations={};
+  for(const id of ['substitution','division','answer']) {
+    annotations[id]={textContent:''};
+    nodes[id]={querySelector:()=>annotations[id]};
+  }
+  // Evaluate the presentation helper independently from the DOM and calculation engine.
+  const vm=require('node:vm');
+  const helper=script.slice(script.indexOf('  const texNumber'),script.indexOf('  // Format the known expressions'));
+  const {format}=require('../js/calculo-sincrono');
+  const context=vm.createContext({fmt:format,$:id=>nodes[id],r:calculate(50,8)});
+  vm.runInContext(helper+'\nupdateStepMath(r, fmt(r.rpm), false);',context);
+  assert.equal(nodes['step-poles'].textContent,8);
+  assert.equal(nodes['step-numerator'].textContent,'6.000');
+  assert.equal(nodes['step-result'].textContent,'750');
+  assert.equal(annotations.substitution.textContent,String.raw`n_s=\dfrac{120\cdot 50}{8}`);
+  assert.equal(annotations.division.textContent,String.raw`n_s=\dfrac{6{.}000}{8}`);
+  assert.equal(annotations.answer.textContent,String.raw`n_s=750\,\mathrm{rpm}`);
+  context.r=calculate(50,14);
+  vm.runInContext('updateStepMath(r, fmt(r.rpm), true)',context);
+  assert.equal(nodes['step-equals'].textContent,'≈');
+  assert.match(annotations.answer.textContent,/\\approx /);
+});

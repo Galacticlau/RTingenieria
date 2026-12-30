@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Velocidad síncrona | RT Power Engineering Tools</title>
-  <link rel="stylesheet" href="css/calculadora.css?v=20261230-7">
+  <link rel="stylesheet" href="css/calculadora.css?v=20261230-8">
   <link rel="stylesheet" href="css/calculadora-circuito.css?v=20261230-7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="js/contenido.js?v=20261230-7" defer></script>
   <script src="js/calculo-sincrono.js" defer></script>
-  <script src="js/calculadora.js?v=20261230-4" defer></script>
+  <script src="js/calculadora.js?v=20261230-5" defer></script>
   <script src="js/calculadora-circuito.js?v=20261230-2" defer></script>
 </head>
 <body class="rt-tools compact-layout">
@@ -113,10 +113,55 @@
             </div>
             <div class="steps" id="steps">
               <h3>Desarrollo del cálculo</h3>
-              <div class="step"><span class="step-no">01</span><div><strong>Identificamos la relación</strong><p>La frecuencia es directamente proporcional a la velocidad; el número de polos es inversamente proporcional.</p><span class="step-math">nₛ = 120 · f / p</span></div></div>
-              <div class="step"><span class="step-no">02</span><div><strong>Sustituimos los valores</strong><span class="step-math" id="substitution">nₛ = 120 · 50 / 4</span></div></div>
-              <div class="step"><span class="step-no">03</span><div><strong>Resolvemos el numerador y dividimos</strong><span class="step-math" id="division">nₛ = 6.000 / 4</span></div></div>
-              <div class="step answer-step"><span class="step-no">04</span><div><strong>Expresamos el resultado</strong><span class="step-math" id="answer">nₛ = 1.500 rpm</span></div></div>
+              <div class="step">
+                <span class="step-no">01</span>
+                <div>
+                  <strong>Identificamos la relación</strong>
+                  <p>La frecuencia es directamente proporcional a la velocidad; el número de polos es inversamente proporcional.</p>
+                  <math class="step-math" display="block">
+                    <semantics>
+                      <mrow><msub><mi>n</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>·</mo><mi>f</mi></mrow><mi>p</mi></mfrac></mrow>
+                      <annotation encoding="application/x-tex">n_s=\dfrac{120\cdot f}{p}</annotation>
+                    </semantics>
+                  </math>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-no">02</span>
+                <div>
+                  <strong>Sustituimos los valores</strong>
+                  <math class="step-math" display="block" id="substitution">
+                    <semantics>
+                      <mrow><msub><mi>n</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>·</mo><mn id="step-frequency">50</mn></mrow><mn id="step-poles">4</mn></mfrac></mrow>
+                      <annotation encoding="application/x-tex">n_s=\dfrac{120\cdot 50}{4}</annotation>
+                    </semantics>
+                  </math>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-no">03</span>
+                <div>
+                  <strong>Resolvemos el numerador y dividimos</strong>
+                  <math class="step-math" display="block" id="division">
+                    <semantics>
+                      <mrow><msub><mi>n</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn id="step-numerator">6.000</mn><mn id="step-divisor">4</mn></mfrac></mrow>
+                      <annotation encoding="application/x-tex">n_s=\dfrac{6{.}000}{4}</annotation>
+                    </semantics>
+                  </math>
+                </div>
+              </div>
+              <div class="step answer-step">
+                <span class="step-no">04</span>
+                <div>
+                  <strong>Expresamos el resultado</strong>
+                  <math class="step-math" display="block" id="answer">
+                    <semantics>
+                      <mrow><msub><mi>n</mi><mi>s</mi></msub><mo id="step-equals">=</mo><mn id="step-result">1.500</mn><mspace width="0.3em"></mspace><mtext>rpm</mtext></mrow>
+                      <annotation encoding="application/x-tex">n_s=1{.}500\,\mathrm{rpm}</annotation>
+                    </semantics>
+                  </math>
+                </div>
+              </div>
             </div>
         </section>
         <section class="panel explore" aria-labelledby="explore-title">

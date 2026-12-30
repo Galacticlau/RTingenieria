@@ -572,12 +572,14 @@ details summary {
   margin: 4px 0;
 }
 .step-math {
-  font-family: Georgia,serif;
-  font-size: 17px;
+  font-family: math,serif;
+  font-size: 21px;
   color: var(--text);
-  display: block;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  overflow-x: auto;
+  padding: 3px 1px;
 }
 .answer-step {
   border-bottom: none;
@@ -1143,8 +1145,7 @@ td:last-child,thead th:last-child {
     font-size: 13px;
   }
   .step-math {
-    font-size: 19px;
-    margin-top: 6px;
+    font-size: 22px;
   }
   .scope-note {
     margin-top: 20px;
@@ -1261,7 +1262,7 @@ td:last-child,thead th:last-child {
       min-height: 170px;
     }
     .step-math,.answer-step .step-math {
-      font-size: 16px;
+      font-size: 19px;
     }
     .chart-wrap {
       padding: 8px;

@@ -16,6 +16,44 @@
     storage.set('rtpower-tema', theme);
     drawChart();
   }
+  // LaTeX source is kept alongside native MathML, avoiding a runtime math library.
+  const texNumber = value => fmt(value).replace(/[.,]/g, '{$&}');
+  function updateStepMath(r, rendered, approximate) {
+    const values = {
+      'step-frequency': fmt(r.frequency), 'step-poles': r.poles,
+      'step-numerator': fmt(r.numerator), 'step-divisor': r.poles,
+      'step-equals': approximate ? '≈' : '=', 'step-result': rendered
+    };
+    for (const [id, value] of Object.entries(values)) $(id).textContent = value;
+    const tex = {
+      substitution: String.raw`n_s=\dfrac{120\cdot ${texNumber(r.frequency)}}{${r.poles}}`,
+      division: String.raw`n_s=\dfrac{${texNumber(r.numerator)}}{${r.poles}}`,
+      answer: String.raw`n_s${approximate ? '\\approx ' : '='}${texNumber(r.rpm)}\,\mathrm{rpm}`
+    };
+    for (const [id, source] of Object.entries(tex)) $(id).querySelector('annotation').textContent = source;
+  }
+
+  // Format the known expressions in the CMS prose without interpreting editor HTML.
+  function formatFundamentals() {
+    const paragraph = document.querySelector('[data-cms-field="calc.fundamentals"]');
+    const expressions = {
+      'p/2': ['<mfrac><mi>p</mi><mn>2</mn></mfrac>', String.raw`\frac{p}{2}`],
+      'f/(p/2)': ['<mfrac><mi>f</mi><mfrac><mi>p</mi><mn>2</mn></mfrac></mfrac>', String.raw`\frac{f}{\frac{p}{2}}`],
+      'nₛ = 120f/p': ['<mrow><msub><mi>n</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mi>f</mi></mrow><mi>p</mi></mfrac></mrow>', String.raw`n_s=\frac{120f}{p}`]
+    };
+    const parts = paragraph.textContent.split(/(f\/\(p\/2\)|nₛ = 120f\/p|p\/2)/g);
+    paragraph.replaceChildren(...parts.map(part => {
+      if (!Object.hasOwn(expressions, part)) return document.createTextNode(part);
+      const [markup, source] = expressions[part];
+      const xml = new DOMParser().parseFromString(
+        '<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics>' + markup +
+        '<annotation encoding="application/x-tex">' + source + '</annotation></semantics></math>',
+        'application/xml'
+      );
+      return document.importNode(xml.documentElement, true);
+    }));
+  }
+
   function update() {
     state = engine.calculate(frequency.value, poles.value);
     for (const field of [frequency, poles]) {
@@ -36,12 +74,10 @@
       const r = state;
       $('result').textContent = fmt(r.rpm);
       $('result-caption').textContent = 'Revoluciones por minuto del campo magnético.';
-      $('substitution').textContent = 'nₛ = 120 · ' + fmt(r.frequency) + ' / ' + r.poles;
-      $('division').textContent = 'nₛ = ' + fmt(r.numerator) + ' / ' + r.poles;
       const rendered = fmt(r.rpm);
       // The display may round; the engine keeps the full precision.
       const approximate = Number(rendered.replace(/\./g,'').replace(',','.')) !== r.rpm;
-      $('answer').textContent = 'nₛ ' + (approximate ? '≈' : '=') + ' ' + rendered + ' rpm';
+      updateStepMath(r, rendered, approximate);
       $('compact-frequency').textContent = fmt(r.frequency);
       $('compact-poles').textContent = r.poles;
       $('compact-equals').textContent = approximate ? '≈' : '=';
@@ -128,6 +164,7 @@
   const preview = new URLSearchParams(location.search).get('preview')==='1';
   if (preview) document.querySelectorAll('[data-calc-back]').forEach(a=>a.href='./?preview=1');
   Promise.resolve(window.rtContenidoReady).then(()=>{
+    formatFundamentals();
     if (window.rtContenido?.fields['calc.visible']===false) {$('pilot').hidden=true;$('unavailable').hidden=false;}
   });
   applyTheme(storage.get('rtpower-tema')==='claro'?'claro':'oscuro');
