@@ -9,7 +9,7 @@ const archivedFields=new Set([
   'navegacion-1.12','navegacion-1.13','navegacion-1.14','navegacion-1.15',
   'navegacion-2.11','navegacion-2.12','navegacion-2.15','navegacion-2.16',
   'pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible',
-  'pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13'
+  'pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13','pie-1.14','pie-1.18','pie-1.19'
 ]);
 const whatsappLabels={
   'contacto-2.1':'Título de la ventana',

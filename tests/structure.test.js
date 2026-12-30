@@ -12,6 +12,7 @@ test('secciones retiradas siguen ocultas, sin anclas huérfanas ni campos de cot
   assert.ok(ids.has('cotizacion-nombre'));assert.ok(ids.has('cotizacion-telefono'));assert.ok(ids.has('cotizacion-correo'));
   for(const id of ['cotizacion-empresa','cotizacion-region','cotizacion-urgencia','cotizacion-detalles'])assert.ok(!ids.has(id));
   for(const g of schema.groups)for(const f of g.fields){
+    if(['pie.contactoExtraVisible','pie.sellosVisible','pie.resumenVisible','pie-1.4','pie-1.5','pie-1.6','pie-1.10','pie-1.11','pie-1.12','pie-1.13','pie-1.14','pie-1.18','pie-1.19'].includes(f.key))continue;
     if(f.key==='contact.email'||f.key==='contact.whatsapp'||['banner','experiencia-industrial'].includes(g.key))continue;
     assert.ok((html+calculator).includes('"'+f.key+'"'),f.key);
   }
@@ -154,7 +155,7 @@ test('pie C: recursos editables y crédito de Austra, sin alterar el menú',()=>
   assert.match(footer,/rt-footer-circuit/);
   assert.match(footer,/data-cms-field-href="nav.storeHref"/);
   assert.match(footer,/data-cms-field-href="navegacion-1.10"/);
-  assert.match(footer,/data-cms-field-href="navegacion-1.16"/);
+  assert.doesNotMatch(footer,/Área Comercial:|www\.rtpower\.cl|rt-footer-cta/);
   assert.match(footer,/assets\/marca\/austra.webp/);
   assert.match(footer,/Creado por <strong>Austra<\/strong>/);
   assert.match(footer,/Ideas en movimiento\./);
@@ -162,5 +163,5 @@ test('pie C: recursos editables y crédito de Austra, sin alterar el menú',()=>
 test('nuevo pie no duplica las colecciones ni los campos de contacto',()=>{
   const footer=html.match(/<footer class="rt-footer"[\s\S]*?<\/footer>/)[0];
   for(const col of ['pie-enlaces-1','pie-enlaces-2'])assert.equal(footer.split('data-cms-collection="'+col+'"').length-1,1);
-  for(let i=1;i<=22;i++)assert.equal(footer.split('data-cms-field="pie-1.'+i+'"').length-1+(footer.split('data-cms-field-href="pie-1.'+i+'"').length-1),1);
+  for(const i of [1,2,3,7,8,9,15,16,17,20,21,22])assert.equal(footer.split('data-cms-field="pie-1.'+i+'"').length-1+(footer.split('data-cms-field-href="pie-1.'+i+'"').length-1),1);
 });
