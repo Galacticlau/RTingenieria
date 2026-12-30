@@ -38,3 +38,18 @@ test('CMS: carga registros previos al piloto sin perder cambios ni revisiones',a
     assert.equal((await store.get()).published.fields['calc.question'],'Pregunta editada');
   }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+
+test('la calculadora inicia en Directo y permite elegir Estudiante sin cambiar el motor', async()=>{
+  const html=await fs.readFile(path.join(__dirname,'../calculadora.html'),'utf8');
+  const script=await fs.readFile(path.join(__dirname,'../js/calculadora.js'),'utf8');
+  assert.match(html,/<body class="rt-tools professional-mode">/);
+  assert.match(html,/<button id="professional" type="button" aria-pressed="true">Directo<\/button>/);
+  assert.match(html,/<button id="guided" type="button" aria-pressed="false">Estudiante<\/button>/);
+  assert.ok(html.indexOf('id="professional"')<html.indexOf('id="guided"'));
+  assert.match(script,/selectMode\('professional'\);\s*update\(\);/);
+  assert.doesNotMatch(script,/storage\.get\('rtpower-calculator-mode'\)/);
+  assert.match(script,/\$\('guided'\)\.addEventListener\('click',\(\)=>selectMode\('guided'\)\)/);
+  assert.match(script,/engine\.calculate\(frequency\.value, poles\.value\)/);
+  assert.match(html,/class="panel explore guided-only"/);
+  assert.match(html,/id="technical-details"/);
+});

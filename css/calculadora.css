@@ -127,3 +127,127 @@ td:last-child,thead th:last-child{text-align:right}
 @media(max-width:760px){.workspace,.chart-layout{grid-template-columns:1fr}.mode-bar{align-items:flex-start;flex-direction:column;gap:12px}.mode-switch{width:100%}.mode-switch button{flex:1;padding:9px 8px}.topbar-inner{padding:12px 16px;gap:10px}.topbar nav{gap:9px}.back-link{font-size:11px}.brand strong{font-size:21px}.brand small{font-size:8px;letter-spacing:1px}.brand-icon{width:34px;height:34px;font-size:27px}.brand{gap:7px}.shell{padding:22px 14px 30px}.breadcrumb{font-size:10px;gap:6px;margin-bottom:20px}.intro h1{font-size:36px}.intro p{font-size:14px}.intro{margin-bottom:20px}.panel{padding:17px}.panel-header h2{font-size:18px}.explore .panel-header{align-items:flex-start;flex-direction:column}.result-number{font-size:54px}.footer{padding:16px;flex-direction:column}.chart-wrap{padding:5px}.print-button{max-width:110px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{body.rt-tools{color-scheme:light;background:white;color:#000;--text:#000;--muted:#333;--gold:#a66b14;--gold-text:#704a10;--panel:#fff;--panel2:#fff;--line:#ccc;--field:#fff;--soft:#f5f5f5;font-size:10pt}.topbar,.breadcrumb,.all-tools,.mode-bar,.gold-button,.quick-poles,.subtle-btn,.theme-btn,.form-note,.skip,.footer,.explore,.rt-preview-indicator{display:none!important}.shell{padding:0;max-width:100%}.intro{margin:0 0 10px}.intro h1{font-size:24pt}.workspace{grid-template-columns:1fr 1fr;gap:10px}.panel{border:1px solid #ccc;border-radius:6px;padding:12px;box-shadow:none;background:white;break-inside:avoid}.result-hero{min-height:0;background:white;box-shadow:none;padding:10px}.result-hero:after{display:none}.result-number{font-size:30pt}.field-help{display:none}.field{margin-bottom:12px}.scope-note{font-size:9pt}.technical{margin-top:10px}.technical p{font-size:9pt}.step{padding:7px 0}.interpretation{margin:10px 0}.footer{display:none!important}}
+
+/* Nueva identidad RT Power: superficie de trabajo sobria, resultado protagonista
+   y una única interfaz que se amplía al activar el modo estudiante. */
+@media screen{
+  body.rt-tools{
+    --bg:#080f1b;--panel:#101b2b;--panel2:#14283a;--line:#26364a;
+    --field:#091321;--soft:#112439;--gold:#efb64e;--gold-text:#f4c46d;
+    background:linear-gradient(180deg,#07121d52 0,#080f1be8 440px,#080f1b 810px),
+      url('../assets/suministros/fondo.webp') center top/100% auto no-repeat,var(--bg);
+  }
+  body.rt-tools.light{--bg:#eef3f8;--panel:#fff;--panel2:#edf3f9;--line:#d4deea;--field:#f6f8fb;--soft:#e9f0f7;--gold:#d09b36;--gold-text:#87590d;background:radial-gradient(ellipse at 80% 0%,#e0ebf5,transparent 60%),var(--bg)}
+  .topbar{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px)}
+  .topbar-inner{max-width:1340px;padding-block:13px}
+  .brand-icon{width:42px;height:42px;background:linear-gradient(135deg,#ffce72,#d69831);box-shadow:0 3px 20px #e8aa3940}
+  .back-link{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px}
+  .shell{max-width:1240px;padding-top:25px}
+  .breadcrumb{margin-bottom:23px}
+  .intro{position:relative;align-items:flex-end;margin-bottom:25px;padding:10px 0 9px}
+  .intro h1{font-size:clamp(2.5rem,4.3vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:11px 0}
+  .intro p{font-size:clamp(.9rem,1.3vw,1.05rem);max-width:65ch;line-height:1.55}
+  .intro .eyebrow{font-size:10px;letter-spacing:.14em}
+  .all-tools{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:var(--text);background:color-mix(in srgb,var(--panel) 84%,transparent);font-weight:650}
+  .all-tools span{color:var(--gold-text);font-size:16px}
+  .mode-bar{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 86%,transparent);padding:12px 16px 12px 20px;margin-bottom:19px;box-shadow:0 7px 25px #0000000c}
+  .mode-bar strong{font-size:14px;letter-spacing:-.01em}
+  .mode-bar div>span{font-size:12px;line-height:1.5;margin-top:3px}
+  .mode-switch{border-radius:11px;padding:4px;background:var(--field);gap:3px}
+  .mode-switch button{min-width:122px;padding:10px 18px;font-size:13px;border-radius:8px;transition:background .2s ease,color .2s ease}
+  .mode-switch button:not([aria-pressed=true]):hover{color:var(--text);background:var(--soft)}
+  .mode-switch button[aria-pressed=true]{background:linear-gradient(135deg,#ffcb61,#e9a531);color:#161d29;box-shadow:0 2px 12px #e5a3352b}
+  .workspace{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:20px;align-items:stretch}
+  .panel{padding:clamp(21px,2.3vw,30px);border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--panel) 96%,#54728e),var(--panel) 65%);box-shadow:0 18px 45px #00000020}
+  .panel-header{margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .panel-header h2{font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:750;letter-spacing:-.025em}
+  .subtle-btn{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:var(--field);font-weight:650}
+  .subtle-btn:hover{border-color:var(--gold)}
+  .sample-note{margin:0 0 20px;background:transparent;padding:0 0 0 11px;font-size:12px;color:var(--muted);border-color:var(--gold)}
+  .field{margin-bottom:20px}
+  .field label{font-size:13px;letter-spacing:.01em}
+  .symbol{padding:1px 7px}
+  .input-unit{border-radius:10px;min-height:51px}
+  .input-unit input{font-size:21px;padding:11px 15px}
+  .input-unit span{font-size:12px;color:var(--muted);padding:7px 12px;border-left:1px solid var(--line)}
+  .quick-poles{gap:8px;margin-top:9px}
+  .quick-poles button{padding:7px 8px;border-radius:7px;font-weight:650}
+  .quick-poles button:hover{border-color:var(--gold);color:var(--text)}
+  .gold-button{padding:13px 16px;border-radius:10px;font-size:14px;background:linear-gradient(120deg,#e7aa3e,#ffd074);box-shadow:0 5px 17px #efaa3420;transition:filter .2s}
+  .form-note{margin:8px 0 15px;font-size:11px}
+  .formula-card{padding:15px 18px;border:1px solid var(--line);background:var(--field);border-radius:12px}
+  .formula-card .eyebrow{letter-spacing:.12em;font-size:10px}
+  .formula-card .equation{margin:12px 0 10px;font-size:29px;color:var(--text)}
+  .formula-card .symbols{font-size:12px}
+  .result-hero{
+    min-height:200px;padding:27px 29px;isolation:isolate;border-radius:14px;
+    border:1px solid color-mix(in srgb,var(--gold) 68%,var(--line));
+    background:radial-gradient(ellipse at 90% 63%,#e9a53b1b,transparent 55%),linear-gradient(121deg,var(--field),var(--panel2));
+    box-shadow:0 0 22px #e8b65c12,inset 0 0 30px #e6ab3a0a;
+  }
+  .result-hero::before{content:"";position:absolute;left:15%;right:15%;top:0;height:1px;background:linear-gradient(90deg,transparent,#ffdf92,transparent);box-shadow:0 0 12px #ffc76166;pointer-events:none}
+  .result-hero::after{opacity:.28;width:50%;background:repeating-linear-gradient(135deg,transparent 0 27px,var(--line) 27px 28px,transparent 28px 47px);mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+  .result-label{font-size:11px;letter-spacing:.16em}
+  .result-number{font-size:clamp(3.35rem,6.6vw,5.65rem);font-weight:750;line-height:1.05;letter-spacing:-.055em;margin:9px 0 12px;gap:12px;font-variant-numeric:tabular-nums}
+  .result-number .unit{font-size:clamp(1.15rem,2vw,1.6rem);color:var(--muted)}
+  .result-hero p{font-size:13px;max-width:45ch}
+  .steps{margin-top:23px}
+  .steps>h3{font-size:18px;font-weight:700}
+  .step{padding:13px 0}
+  .step strong{font-size:13px}
+  .step-math{font-size:19px;margin-top:6px}
+  .scope-note{margin-top:20px;font-size:12px;line-height:1.65;padding-top:14px}
+  .professional-mode .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .professional-mode .steps>h3{grid-column:1/-1;margin:0 0 3px}
+  .professional-mode .step{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--field);align-items:flex-start}
+  .professional-mode .answer-step{border-color:color-mix(in srgb,var(--gold) 36%,var(--line))}
+  .professional-mode .answer-step .step-math{font-size:19px}
+  .professional-mode .scope-note{margin-top:21px}
+  .rt-tools:not(.professional-mode) .workspace{align-items:start}
+  .interpretation{border-radius:12px;border-color:color-mix(in srgb,var(--gold) 28%,var(--line));padding:16px 15px}
+  .interpretation h3{font-size:16px}
+  .interpretation p,.field-help,.field-help p,.step p{font-size:12.5px;line-height:1.65}
+  .step-no{border:1px solid var(--line)}
+  .explore .panel-header>div:first-child{min-width:0}
+  .chart-wrap{border-radius:12px;padding:16px}
+  .chart-layout{gap:24px}
+  .technical{padding:17px 23px}
+  .technical summary{font-size:16px;font-weight:650}
+  .footer{max-width:1240px}
+  @media(max-width:900px){
+    .shell{padding-top:20px}
+    .intro{align-items:flex-start;gap:15px}
+    .panel{padding:19px}
+    .result-hero{padding:24px 18px;min-height:175px}
+    .professional-mode .steps{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    body.rt-tools{background-size:auto,auto 420px,auto}
+    .topbar-inner{padding-inline:14px}
+    .brand-icon{width:35px;height:35px;font-size:27px}
+    .back-link{padding:7px 9px;font-size:11px}
+    .theme-btn{width:34px;height:34px}
+    .shell{padding:19px 14px 30px}
+    .intro{padding-top:3px;margin-bottom:16px}
+    .intro h1{font-size:clamp(2.2rem,7.5vw,3.1rem)}
+    .all-tools{font-size:11px}
+    .mode-bar{padding:14px;gap:10px}
+    .mode-switch button{min-width:0;flex:1}
+    .workspace{grid-template-columns:1fr;gap:14px}
+    .panel{padding:17px;border-radius:15px}
+    .panel-header h2{font-size:20px}
+    .subtle-btn{padding:7px 9px;font-size:11px}
+    .result-number{font-size:clamp(3.25rem,12vw,4.7rem)}
+    .result-hero{min-height:170px}
+    .professional-mode .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .professional-mode .step{padding:10px}
+    .step-math,.professional-mode .answer-step .step-math{font-size:16px}
+    .chart-wrap{padding:8px}
+    .chart-layout{gap:14px}
+  }
+  @media(max-width:360px){
+    .brand small{letter-spacing:.5px}
+    .topbar nav{gap:5px}
+    .professional-mode .steps{grid-template-columns:1fr}
+  }
+}

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Velocidad síncrona | RT Power Engineering Tools</title>
-  <link rel="stylesheet" href="css/calculadora.css">
+  <link rel="stylesheet" href="css/calculadora.css?v=20261230-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="js/contenido.js" defer></script>
   <script src="js/calculo-sincrono.js" defer></script>
-  <script src="js/calculadora.js" defer></script>
+  <script src="js/calculadora.js?v=20261230-1" defer></script>
 </head>
-<body class="rt-tools">
+<body class="rt-tools professional-mode">
   <a class="skip" href="#principal">Saltar al contenido</a>
   <header class="topbar">
     <div class="topbar-inner">
@@ -33,22 +33,22 @@
       <div class="breadcrumb"><a href="./" data-calc-back>Ingeniería</a><span>/</span><a href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#mt" target="_blank" rel="noopener">Motores y transformadores</a><span>/</span><span>ME-07</span></div>
       <section class="intro">
         <div>
-          <div class="eyebrow"><span class="status-dot"></span> HERRAMIENTAS DE INGENIERÍA <span class="pilot-label">Piloto</span></div>
+          <div class="eyebrow"><span class="status-dot"></span> HERRAMIENTAS DE INGENIERÍA</div>
           <h1 data-cms-field="calc.title">Velocidad síncrona</h1>
           <p data-cms-field="calc.question">¿A qué velocidad gira el campo magnético de un motor eléctrico?</p>
         </div>
-        <a class="all-tools" href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#cc" target="_blank" rel="noopener">Ver todas las herramientas E8 ↗</a>
+        <a class="all-tools" href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#cc" target="_blank" rel="noopener">Todas las herramientas <span aria-hidden="true">↗</span></a>
       </section>
       <section class="mode-bar" aria-label="Modo de visualización">
-        <div><strong>Elige cómo calcular</strong><span id="mode-description">Comprende los conceptos y sigue el desarrollo.</span></div>
+        <div class="mode-copy"><strong>Modo de cálculo</strong><span id="mode-description">Ingresa los datos y obtén el resultado al instante.</span></div>
         <div class="mode-switch" role="group" aria-label="Modo de visualización">
-          <button id="guided" type="button" aria-pressed="true">Modo guiado</button>
-          <button id="professional" type="button" aria-pressed="false">Modo profesional</button>
+          <button id="professional" type="button" aria-pressed="true">Directo</button>
+          <button id="guided" type="button" aria-pressed="false">Estudiante</button>
         </div>
       </section>
       <div class="workspace">
         <section class="panel inputs" aria-labelledby="inputs-title">
-          <div class="panel-header"><h2 id="inputs-title"><span class="section-digit">1</span> Datos de entrada</h2><button id="reset" class="subtle-btn" type="button">Restablecer</button></div>
+          <div class="panel-header"><h2 id="inputs-title">Datos de entrada</h2><button id="reset" class="subtle-btn" type="button">Restablecer</button></div>
           <p class="small sample-note" id="sample-state">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p>
           <form id="calc-form" novalidate>
             <div class="field">
@@ -64,7 +64,7 @@
               <label for="poles">Número de polos <span class="symbol">p</span></label>
               <div class="input-unit"><input id="poles" name="poles" type="number" inputmode="numeric" min="2" max="100" step="2" value="4" required aria-describedby="poles-help poles-error"><span>polos</span></div>
               <p class="field-error" id="poles-error" hidden></p>
-              <div class="quick-poles guided-only" aria-label="Ejemplos de número de polos">
+              <div class="quick-poles" aria-label="Ejemplos de número de polos">
                 <button type="button" data-poles="2">2</button><button type="button" data-poles="4" aria-pressed="true">4</button><button type="button" data-poles="6">6</button><button type="button" data-poles="8">8</button>
               </div>
               <details class="field-help guided-only" id="poles-help">
@@ -82,7 +82,7 @@
           </div>
         </section>
         <section class="panel output" id="result-panel" aria-labelledby="result-title">
-          <div class="panel-header"><h2 id="result-title"><span class="section-digit">2</span> Resultado</h2><button type="button" class="subtle-btn print-button" id="print">Guardar PDF / imprimir</button></div>
+          <div class="panel-header"><h2 id="result-title">Resultado</h2><button type="button" class="subtle-btn print-button" id="print">Guardar PDF / imprimir</button></div>
           <div class="result-hero" aria-live="polite" aria-atomic="true">
             <span class="result-label">VELOCIDAD SÍNCRONA</span>
             <div class="result-number"><span id="result">1.500</span><span class="unit">rpm</span></div>
@@ -109,7 +109,7 @@
         </div>
       </section>
       <section class="panel technical">
-        <details open><summary>Fundamento y referencias</summary>
+        <details id="technical-details"><summary>Fundamento y referencias</summary>
           <p data-cms-field="calc.fundamentals">En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p.</p>
           <p><a href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#mt" target="_blank" rel="noopener">Herramienta original RT POWER Engineering Tools · Rev. E8 (ME-07)</a>. La fórmula y el rango de polos del piloto reproducen ese modelo; los textos didácticos son una propuesta pendiente de validación técnica.</p>
           <p class="small">Piloto de interfaz · resultados orientativos. No sustituyen el juicio de un profesional responsable.</p>

@@ -3,7 +3,7 @@
   const engine = window.RTSynchronous;
   const $ = id => document.getElementById(id);
   const frequency = $('frequency'), poles = $('poles'), form = $('calc-form');
-  let mode = 'guided', state = null, theme = 'oscuro';
+  let mode = 'professional', state = null, theme = 'oscuro';
   const fmt = engine.format;
   const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch {} } };
   function selectMode(next) {
@@ -11,8 +11,8 @@
     document.body.classList.toggle('professional-mode', mode === 'professional');
     $('guided').setAttribute('aria-pressed', String(mode === 'guided'));
     $('professional').setAttribute('aria-pressed', String(mode === 'professional'));
-    $('mode-description').textContent = mode === 'guided' ? 'Comprende los conceptos y sigue el desarrollo.' : 'Datos, resultado, fórmula y alcance técnico.';
-    storage.set('rtpower-calculator-mode', mode);
+    $('mode-description').textContent = mode === 'guided' ? 'Comprende las variables, revisa cada paso y explora la relación entre ellas.' : 'Ingresa los datos y obtén el resultado al instante.';
+    $('technical-details').open = mode === 'guided';
     if (mode === 'guided') drawChart();
   }
   function applyTheme(next) {
@@ -124,6 +124,6 @@
     if (window.rtContenido?.fields['calc.visible']===false) {$('pilot').hidden=true;$('unavailable').hidden=false;}
   });
   applyTheme(storage.get('rtpower-tema')==='claro'?'claro':'oscuro');
-  selectMode(storage.get('rtpower-calculator-mode')==='professional'?'professional':'guided');
+  selectMode('professional');
   update();
 })();
