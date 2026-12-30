@@ -53,3 +53,18 @@ test('la calculadora inicia en Directo y permite elegir Estudiante sin cambiar e
   assert.match(html,/class="panel explore guided-only"/);
   assert.match(html,/id="technical-details"/);
 });
+
+test('el circuito decorativo usa los módulos reales y la fórmula compacta conserva la precisión del motor',async()=>{
+  const html=await fs.readFile(path.join(__dirname,'../calculadora.html'),'utf8');
+  const script=await fs.readFile(path.join(__dirname,'../js/calculadora.js'),'utf8');
+  const circuit=await fs.readFile(path.join(__dirname,'../js/calculadora-circuito.js'),'utf8');
+  for(const id of ['frequency-module','poles-module','result-chip','compact-frequency','compact-poles','compact-result','compact-equals','circuit-connections']) {
+    assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+  }
+  assert.match(html,/<canvas class="circuit-connections" id="circuit-connections" aria-hidden="true"/);
+  assert.match(script,/\$\('compact-calculation'\)\.hidden = !state.ok/);
+  assert.match(script,/\$\('compact-equals'\)\.textContent = approximate \? '≈' : '='/);
+  assert.match(circuit,/getBoundingClientRect\(\)/);
+  assert.match(circuit,/prefers-reduced-motion: reduce/);
+  assert.match(circuit,/rt:calculation/);
+});

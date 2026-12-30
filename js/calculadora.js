@@ -37,6 +37,9 @@
     $('sample-state').textContent = isExample ? 'Valores de ejemplo. Sustitúyelos por los datos de tu equipo.' : 'Datos ingresados · verifica que correspondan a tu caso.';
     $('print').disabled = !state.ok;
     $('steps').hidden = !state.ok;
+    $('compact-calculation').hidden = !state.ok;
+    $('result-chip').classList.toggle('invalid-result', !state.ok);
+    $('result-chip').classList.toggle('is-valid', state.ok);
     if (state.ok) {
       const r = state;
       $('result').textContent = fmt(r.rpm);
@@ -47,6 +50,11 @@
       // The display may round; the engine keeps the full precision.
       const approximate = Number(rendered.replace(/\./g,'').replace(',','.')) !== r.rpm;
       $('answer').textContent = 'nₛ ' + (approximate ? '≈' : '=') + ' ' + rendered + ' rpm';
+      $('compact-frequency').textContent = fmt(r.frequency);
+      $('compact-poles').textContent = r.poles;
+      $('compact-equals').textContent = approximate ? '≈' : '=';
+      $('compact-result').textContent = rendered;
+      $('compact-calculation').setAttribute('aria-label', '120 por ' + fmt(r.frequency) + ' dividido por ' + r.poles + (approximate ? ' aproximadamente ' : ' igual a ') + rendered + ' rpm');
       $('chart-current').textContent = 'f = ' + fmt(r.frequency) + ' Hz';
     } else {
       $('result').textContent = '—';
@@ -55,6 +63,7 @@
     }
     updateTable();
     drawChart();
+    document.dispatchEvent(new CustomEvent('rt:calculation', { detail: { valid: state.ok } }));
     return state;
   }
   function updateTable() {

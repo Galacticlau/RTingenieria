@@ -80,6 +80,8 @@ test('servidor independiente: acceso, CSRF, borrador privado, publicaci√≥n e im√
     assert.equal((await response('/ingenieria/assets/suministros/no-existe.webp')).status,404);
     assert.equal((await response('/ingenieria/calculadora.html')).status,200);
     assert.equal((await response('/ingenieria/css/calculadora.css')).status,200);
+    assert.equal((await response('/ingenieria/css/calculadora-circuito.css')).status,200);
+    assert.equal((await response('/ingenieria/js/calculadora-circuito.js')).status,200);
     assert.equal((await response('/ingenieria/js/calculo-sincrono.js')).status,200);
     assert.equal((await response('/ingenieria/js/calculadora.js')).status,200);
     const calcInit=await(await response('/admin/ingenieria/api',{headers})).json();
