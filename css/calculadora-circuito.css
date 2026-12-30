@@ -7,7 +7,7 @@
     --bg:#06131d;--panel:#0c1f2c;--panel2:#102838;--field:#081923;--line:#385363;
     --text:#f7f8fb;--muted:#b7c9d4;--gold:#efb84d;--gold-text:#ffd077;--soft:#102c3c;
     --circuit-blue:#65c8e6;--circuit-border:#6dabbc;--chip-border:#f8c25b;--chip-face:#13171a;
-    min-height:100svh;background:radial-gradient(ellipse at 65% 40%,#15384c45,transparent 57%),linear-gradient(105deg,#06131de0,#061923c4 70%,#06131de8),url('../assets/suministros/fondo.webp') center/cover fixed;
+    min-height:100svh;background:radial-gradient(ellipse at 65% 40%,#15384c45,transparent 57%),linear-gradient(105deg,#06131dc4,#061923a0 70%,#06131dd2),url('../assets/suministros/fondo.webp') center/cover fixed;
     position:relative;isolation:isolate;
   }
   body.rt-tools.light{
@@ -73,7 +73,7 @@
   .entry-meta .subtle-btn{font-size:11px;white-space:nowrap;border:0;padding:4px 0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .chip-shell{position:relative;isolation:isolate;width:78%;margin:9px auto 30px;padding-block:16px;min-width:0;filter:drop-shadow(0 0 5px #e9a13f68) drop-shadow(0 0 14px #e5a34228)}
   .chip-face{position:relative;padding:3px;background:linear-gradient(135deg,#fff2bb,#e9a835 19%,#ffe3a0 33%,#f9c258 70%,#ffefac);clip-path:polygon(5% 0,95% 0,100% 13%,100% 87%,95% 100%,5% 100%,0 87%,0 13%)}
-  .chip-face::before{position:absolute;inset:3px;content:"";background:linear-gradient(135deg,#53422a,#b08441 48%,#63431f 80%);clip-path:polygon(5% 0,95% 0,100% 13%,100% 87%,95% 100%,5% 100%,0 87%,0 13%)}
+  .chip-face::before{position:absolute;inset:2px;content:"";background:linear-gradient(135deg,#222729,#10191e 48%,#302c21 80%);clip-path:polygon(5% 0,95% 0,100% 13%,100% 87%,95% 100%,5% 100%,0 87%,0 13%)}
   .chip-shell .result-hero,.professional-mode .chip-shell .result-hero{margin:10px;min-height:clamp(128px,14.8vw,212px);padding:26px 10px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #a88d5b;border-radius:0;clip-path:polygon(4% 0,96% 0,100% 11%,100% 89%,96% 100%,4% 100%,0 89%,0 11%);box-shadow:inset 0 0 24px #0008;background:radial-gradient(ellipse at 50% 38%,#e2a83a10,transparent 62%),linear-gradient(160deg,color-mix(in srgb,var(--chip-face) 90%,#6c5734),var(--chip-face));isolation:isolate}
   .chip-shell .result-hero::before,.chip-shell .result-hero::after{display:none}
   .chip-pins{position:absolute;left:16%;right:16%;height:17px;background:repeating-linear-gradient(90deg,#0000 0 3.2%,#ad7524 3.2% 4.5%,#ffe09b 4.5% 6%,#ae7a31 6% 7%,#0000 7% 9%);z-index:-1}
@@ -82,7 +82,7 @@
   .chip-contacts span{width:13px;height:16px;background:linear-gradient(0deg,#9b641c,#f4d08c 52%,#986223);border:1px solid #f6cd7d;border-radius:2px}
   .chip-screw{position:absolute;display:block;width:8px;height:8px;border:1px solid #d6ac65;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9d58c,#866025 70%);box-shadow:0 1px 3px #0008}
   .chip-screw.tl{top:12px;left:13px}.chip-screw.tr{top:12px;right:13px}.chip-screw.bl{bottom:12px;left:13px}.chip-screw.br{bottom:12px;right:13px}
-  .chip-shell .result-number,.professional-mode .chip-shell .result-number{justify-content:center;gap:10px;margin:0;max-width:100%;font-size:clamp(2.15rem,5.15vw,4.9rem);font-weight:800;line-height:1.03;letter-spacing:-.04em;color:#ffc451;text-shadow:0 0 14px #eea12e69;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center}
+  .chip-shell .result-number,.professional-mode .chip-shell .result-number{justify-content:center;gap:10px;margin:0;max-width:100%;font-size:clamp(2.15rem,5.7vw,5.4rem);font-weight:800;line-height:1.03;letter-spacing:-.04em;color:#ffc451;text-shadow:0 0 14px #eea12e69;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center}
   .chip-shell .result-number .unit{font-size:.75em;color:#ffc451;letter-spacing:-.035em;font-weight:750}
   .light .chip-shell .result-number,.light .chip-shell .result-number .unit{color:#915709;text-shadow:none}
   .chip-shell #result-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}

@@ -62,9 +62,9 @@
     const x1=a.x+a.width/2-rect.x,y1=a.y+a.height/2-rect.y,x2=b.x+b.width/2-rect.x,y2=b.y+b.height/2-rect.y;
     if(x2<=x1+10)return null;
     const middle=x1+(x2-x1)*.42;
-    const corner=Math.min(27,Math.abs(y2-y1)/2,(x2-x1)*.20);
-    const sign=Math.sign(y2-y1);
-    return [[x1,y1],[middle-corner,y1],[middle+corner,y1+sign*corner*2],[middle+corner,y2-sign*corner],[middle+corner*2,y2],[x2,y2]];
+    // Dos esquinas redondeadas con sentido monótono: evita el zigzag
+    // cuando las alturas del módulo y el conector son similares.
+    return [[x1,y1],[middle,y1],[middle,y2],[x2,y2]];
   }
   function drawConnections(progress=null){
     if(matchMedia('(max-width:760px)').matches)return;
@@ -77,16 +77,16 @@
       const points=getPoints(rect,i);if(!points)continue;
       const color=valid?colors[i]:(light?'#9aadb5':'#536475');
       ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-      line(ctx,points,12);ctx.lineWidth=5;ctx.strokeStyle=light?'#5183a333':'#32769430';ctx.shadowColor=color;ctx.shadowBlur=valid?6:0;ctx.stroke();
-      line(ctx,points,12);ctx.lineWidth=2.2;ctx.strokeStyle=color;ctx.stroke();
-      line(ctx,points,12);ctx.lineWidth=.6;ctx.strokeStyle=light?'#fff9':'#fff9';ctx.stroke();
+      line(ctx,points,24);ctx.lineWidth=5;ctx.strokeStyle=light?'#5183a333':'#32769430';ctx.shadowColor=color;ctx.shadowBlur=valid?6:0;ctx.stroke();
+      line(ctx,points,24);ctx.lineWidth=2.2;ctx.strokeStyle=color;ctx.stroke();
+      line(ctx,points,24);ctx.lineWidth=.6;ctx.strokeStyle=light?'#fff9':'#fff9';ctx.stroke();
       if(valid){
         const length=points.slice(1).reduce((sum,p,j)=>sum+Math.hypot(p[0]-points[j][0],p[1]-points[j][1]),0);
         const phase=progress===null?(i===0?.69:.66):progress;
         const offset=Math.min(length,phase*length);
         ctx.setLineDash([9,length+18]);ctx.lineDashOffset=-offset;
-        line(ctx,points,12);ctx.lineWidth=4;ctx.strokeStyle=color;ctx.shadowBlur=13;ctx.stroke();
-        line(ctx,points,12);ctx.lineWidth=2;ctx.strokeStyle='#fff8d5';ctx.shadowBlur=5;ctx.stroke();
+        line(ctx,points,24);ctx.lineWidth=4;ctx.strokeStyle=color;ctx.shadowBlur=13;ctx.stroke();
+        line(ctx,points,24);ctx.lineWidth=2;ctx.strokeStyle='#fff8d5';ctx.shadowBlur=5;ctx.stroke();
       }
       ctx.restore();
     }
