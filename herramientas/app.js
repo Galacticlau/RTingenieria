@@ -33,7 +33,7 @@ function topNav(route,t,a){
   return '<a class="catalog-tab '+(active===item.id?"active":"")+'" href="'+href(item.id)+'" '+(active===item.id?'aria-current="page"':"")+'><span class="catalog-chip-pins" aria-hidden="true"></span><span class="catalog-tab-face"><span class="module-icon" aria-hidden="true">'+icon+'</span><span class="category-copy"><strong>'+html(item.name)+'</strong><small>'+(count?count+' cálculos':'Normativa y diagramas')+'</small></span><span class="category-status" aria-hidden="true"></span></span><span class="catalog-terminal" aria-hidden="true"></span></a>';
  }).join("");
  const context=document.querySelector("#contextBar"),toolSwitch=document.querySelector("#toolSwitch");
- document.body.classList.toggle("tool-route",Boolean(t));document.body.classList.toggle("catalog-route",!t); context.hidden=!t;
+ document.body.classList.toggle("tool-route",Boolean(t));document.body.classList.toggle("catalog-route",!t);if(!t)document.body.classList.remove("dense-tool"); context.hidden=!t;
  toolSwitch.innerHTML=t?'<label for="switchCalc">Cambiar cálculo</label><select id="switchCalc" aria-label="Cambiar cálculo">'+sectionsFor(navAreaOf(t.area)).map(g=>'<optgroup label="'+html(g.title)+'">'+g.tools.map(x=>'<option value="'+x.id+'" '+(x.id===t.id?"selected":"")+'>'+html(x.name)+'</option>').join("")+'</optgroup>').join("")+'</select>':"";
  if(t)document.querySelector("#switchCalc").addEventListener("change",e=>{location.hash=href(e.target.value)});
 }
@@ -63,7 +63,7 @@ function fieldMarkup(f,value,toolId){
  else tag='<input id="'+id+'" name="'+f.key+'" type="number" inputmode="decimal" step="any" '+(Number.isFinite(f.min)?'min="'+f.min+'" ':"")+(Number.isFinite(f.max)?'max="'+f.max+'" ':"")+'value="'+html(value)+'" required>'+(f.unit?'<span class="unit">'+html(f.unit)+'</span>':"");
  tag=tag.replace(' id="'+id+'"',' id="'+id+'" aria-describedby="'+id+'-error'+(hint?' '+id+'-hint':'')+'"');
  const icon=f.key==="poles"?'<div class="module-icon motor-icon" aria-hidden="true"><span class="motor-mark"><i></i></span></div>':f.unit==="Hz"?'<div class="module-icon wave-icon" aria-hidden="true"><span>∿</span></div>':'<div class="module-icon generic-icon" aria-hidden="true">'+html(({V:"V",A:"A",kW:"P",kVA:"S","%":"%",m:"↔",rpm:"↻","Ω":"Ω","mm²":"A",h:"◷"})[f.unit]|| (f.type==="select"?"≡":"±"))+'</div>';
- return '<div class="field circuit-field '+(f.type==="textarea"||f.full?"full":"")+'">'+icon+'<div class="module-controls"><label for="'+id+'">'+html(f.label)+'</label><div class="field-box input-unit">'+tag+'</div>'+(hint?'<details class="hint" id="'+id+'-hint" '+(f.advanced||['CC-01','CC-02','CC-03','CC-04','FV-08','TE-10'].includes(toolId)?'open':'')+'><summary>¿Qué significa este dato?</summary><p>'+html(hint)+'</p></details>':"")+'<div class="field-error" id="'+id+'-error" hidden></div></div><span class="module-terminal" aria-hidden="true"></span></div>';
+ return '<div class="field circuit-field '+(f.type==="textarea"||f.full?"full":"")+'">'+icon+'<div class="module-controls"><label for="'+id+'">'+html(f.label)+'</label><div class="field-box input-unit">'+tag+'</div>'+(hint?'<details class="hint" id="'+id+'-hint"><summary>¿Qué significa este dato?</summary><p>'+html(hint)+'</p></details>':"")+'<div class="field-error" id="'+id+'-error" hidden></div></div><span class="module-terminal" aria-hidden="true"></span></div>';
 }
 function activeField(f,d){return !f.when||f.when(d)}
 function readFields(t,form){
@@ -169,16 +169,18 @@ function renderResults(t,form){
  try{
   const d=readFields(t,form);state[t.id]=d;
   const assumptions=document.querySelector("#assumptionValues");if(assumptions)assumptions.innerHTML=assumptionsText(t,d);
+  const advancedStatus=document.querySelector("#advancedStatus");
+  if(advancedStatus&&t.id==="CC-01")advancedStatus.textContent="Protección: "+(d.in>0?"calibre ingresado":"pendiente")+" · Cortocircuito: "+(d.fault==="yes"?"datos ingresados":"pendiente");
 
   const calc=t.calculate(d);if(!calc||!calc.results||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Resultado fuera del rango numérico. Revisa los datos.");
   const [main,...secondary]=calc.results,guide=DIDACTIC[t.id]||{};
   setFormula(calc);
-  if(t.note)formula.insertAdjacentHTML('beforeend','<p class="scope-note"><strong>Alcance:</strong> '+html(t.note)+'</p>');
+  if(t.note)formula.insertAdjacentHTML('beforeend',document.body.classList.contains("dense-tool")&&t.note.length>150?'<details class="scope-disclosure"><summary>Alcance y limitaciones del cálculo</summary><p class="scope-note">'+html(t.note)+'</p></details>':'<p class="scope-note"><strong>Alcance:</strong> '+html(t.note)+'</p>');
   let values='<div class="chip-shell is-valid" id="result-chip"><div class="chip-pins chip-pins-top" aria-hidden="true"></div><div class="chip-pins chip-pins-bottom" aria-hidden="true"></div><div class="chip-contacts" aria-hidden="true"><span></span><span></span></div><div class="chip-face"><div class="result-hero"><span class="chip-screw tl"></span><span class="chip-screw tr"></span><span class="chip-screw bl"></span><span class="chip-screw br"></span><div class="r-label">'+html(main.label)+'</div><div class="result-number '+(typeof main.value==="string"?"result-text":"")+'"><span>'+html(resultNumber(main.value))+'</span>'+(main.unit?' <span class="unit">'+html(main.unit)+'</span>':"")+'</div></div></div></div>';
   const safety=["CC-01","TE-10"].includes(t.id)?'<div class="inline-warning">'+(t.id==="CC-01"?"Predimensionamiento: la sección no es definitiva. Verifica la protección, el cortocircuito y las condiciones reales.":t.id==="TE-10"?"Estimación simplificada; no define capacidad de corte.":"Orientación inicial; comprobar los requisitos aplicables.")+'</div>':"";
   if(secondary.length)values+='<div class="secondary-grid">'+secondary.map(r=>'<div class="secondary-card"><span>'+html(r.label)+'</span><strong>'+val(r.value,r.unit)+'</strong></div>').join("")+'</div>';
   // Highlight the interpretation and comparison, not just the number.
-  dest.innerHTML=values+safety;
+  dest.innerHTML=values+safety+(calc.note&&t.id!=="CC-01"?'<div class="inline-warning">'+html(calc.note)+'</div>':"");
   document.querySelector("#learning-content").innerHTML=(guide.meaning?'<div class="interpretation"><h3>¿Cómo interpreto el resultado?</h3><p>'+html(guide.meaning)+'</p></div>':"")+(calc.steps?'<div class="development"><h3>Desarrollo del cálculo</h3>'+rtSteps(calc.steps)+'</div>':'')+visualization(t,d,calc);
   const inputs=(t.fixedMaterial?"Material: "+html(t.fixedMaterial)+" · ":"")+t.fields.filter(f=>activeField(f,d)&&(f.type!=="textarea"||(d.method==="manual"&&d[f.key]))).map(f=>html(f.label)+": "+html(t.id==="CC-01"&&f.key==="in"&&Number(d[f.key])===0?"Pendiente":displayField(f,d[f.key]))).join(" · ");
   technical.innerHTML=(calc.note?note(calc.note):"")+(t.note?note(t.note):"")+citationMarkup(t)+'<div class="print-only"><p>Datos: '+inputs+'</p></div>';
@@ -256,7 +258,13 @@ function drawToolCircuit(){
  if(innerWidth<=1000)return;
  const chip=workspace.querySelector(".chip-shell");if(!chip)return;
  const target=chip.getBoundingClientRect();
- const all=[...workspace.querySelectorAll(".input-panel form>.fields>.field")];const visible=all.filter(f=>!f.hidden);const numeric=visible.filter(f=>f.querySelector("input[type=number]"));const fields=(numeric.length>=2?numeric:visible).slice(0,2);all.forEach(field=>field.classList.toggle("wired",fields.includes(field)));
+ const all=[...workspace.querySelectorAll(".input-panel form>.fields>.field")];
+ const visible=all.filter(f=>!f.hidden);
+ const rightmost=Math.max(...visible.map(f=>f.getBoundingClientRect().right));
+ const edge=visible.filter(f=>Math.abs(f.getBoundingClientRect().right-rightmost)<2);
+ const numeric=edge.filter(f=>f.querySelector("input[type=number]"));
+ const fields=(numeric.length>=2?numeric:edge).slice(0,2);
+ all.forEach(field=>field.classList.toggle("wired",fields.includes(field)));
  fields.forEach((field,i)=>{
   const terminal=field.querySelector(".module-terminal"),contact=chip.querySelectorAll(".chip-contacts span")[i]; if(!terminal||!contact)return;const a=terminal.getBoundingClientRect(),b=contact.getBoundingClientRect(),x1=a.x+a.width/2-rect.left,y1=a.y+a.height/2-rect.top,x2=b.x+b.width/2-rect.left,y2=b.y+b.height/2-rect.top;
   if(x2-x1<15)return;
@@ -270,18 +278,29 @@ function drawToolCircuit(){
 
 function showTool(t){
  circuitObserver?.disconnect();
+ document.body.classList.toggle('dense-tool',t.fields.filter(f=>!f.advanced).length>=4);
  const a=areaById(t.area);crumb.textContent=navAreaOf(t.area).name+" / "+(["me","te"].includes(t.area)?a.short+" / ":"")+t.name;
  const values=state[t.id]||Object.fromEntries(t.fields.map(f=>[f.key,f.value]));
  const advanced=t.fields.filter(f=>f.advanced);
  const guide=DIDACTIC[t.id]||{};
  const fixed=t.fixedMaterial?'<div class="fixed-material"><span>Material fijo</span><strong>'+html(t.fixedMaterial)+'</strong></div>':"";
- const extra=advanced.length?'<div class="assumption-box"><div class="assumptions-heading">Parámetros de referencia</div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div>'+(t.id==="CC-01"?'<p>Protección y cortocircuito quedan pendientes si no ingresas datos reales. Puedes verificarlos aquí.</p>':"")+'<details id="advanced" '+(values.method==="manual"?"open":"")+'><summary>Editar parámetros adicionales</summary><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div></details></div>':"";
- view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><canvas class="tool-circuit circuit-connections" aria-hidden="true"></canvas><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div><div class="result-actions"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
+ const extra=advanced.length?'<div class="assumption-box"><button id="openAdvanced" type="button" class="advanced-trigger" aria-haspopup="dialog"><span>Parámetros adicionales</span><span>Editar ↗</span></button><p id="advancedStatus" class="advanced-status">'+(t.id==="CC-01"?"Protección y cortocircuito: pendientes si no ingresas datos reales.":"Valores de referencia editables.")+'</p><dialog id="advanced" class="parameter-dialog" aria-labelledby="advancedTitle"><div class="parameter-dialog-header"><div><h2 id="advancedTitle">Parámetros adicionales</h2><p>Revisa los valores de referencia y ajusta los datos de tu proyecto.</p></div><button class="close-parameters" id="closeAdvanced" type="button" aria-label="Cerrar parámetros">×</button></div><div id="assumptionValues" class="assumption-values">'+assumptionsText(t,values)+'</div><div class="fields advanced-fields">'+advanced.map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div><div class="parameter-dialog-actions"><button type="button" id="doneAdvanced" class="gold-button">Listo</button></div></dialog></div>':"";
+ view.innerHTML='<div class="page-title calc-title intro circuit-intro"><div class="intro-copy"><h1>'+html(t.name)+'</h1><p>'+html(guide.question||t.desc)+'</p></div></div><div class="tool-grid didactic-workspace workspace circuit-workspace"><canvas class="tool-circuit circuit-connections" aria-hidden="true"></canvas><section class="panel inputs input-panel"><h2 class="sr-only">Datos de entrada</h2><form id="calcForm" class="'+(t.id==="FV-12"?"load-form":"")+'" novalidate>'+fixed+'<div class="fields">'+t.fields.filter(f=>!f.advanced).map(f=>fieldMarkup(f,values[f.key],t.id)).join("")+'</div>'+extra+'<div class="calculation-actions"><button class="gold-button" type="submit"><span class="calc-icon" aria-hidden="true"></span> Calcular</button><div class="result-actions dense-pdf"></div></div><div class="entry-meta"><p class="sample-note">Valores de ejemplo. Sustitúyelos por los datos de tu equipo.</p><button type="button" class="subtle-btn" id="reset">Restablecer</button></div></form></section><section class="panel output result-panel"><h2 class="sr-only" id="resultTitle">Resultado</h2><div id="results" aria-live="polite"></div><div id="formulaView" class="formula-card formula-view"></div><div class="result-actions"><button type="button" class="print-button" id="pdf" title="Descargar informe de cálculo en formato PDF"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div></section></div><details class="learning"><summary class="learning-trigger"><span>Quiero aprender más sobre esto</span><span class="learning-chevron" aria-hidden="true"></span></summary><div id="learning-content"></div></details><section class="technical-section"><h2>Alcance técnico'+(officialReferences(t).length?" y referencias":"")+'</h2><div id="technical"></div></section>';
  const form=document.querySelector("#calcForm");const apply=()=>renderResults(t,form);
+ const advDialog=form.querySelector("#advanced");
+ const openAdvanced=()=>{if(advDialog&&!advDialog.open)advDialog.showModal()};
+ const closeAdvanced=()=>{if(advDialog?.open)advDialog.close()};
+ if(advDialog){
+  form.querySelector("#openAdvanced").onclick=openAdvanced;
+  form.querySelector("#closeAdvanced").onclick=closeAdvanced;
+  form.querySelector("#doneAdvanced").onclick=closeAdvanced;
+ }
+ if(document.body.classList.contains("dense-tool"))form.querySelector(".dense-pdf").append(document.querySelector("#pdf"));
+
  if(form.elements.poles){const poles=form.elements.poles,group=document.createElement("div");group.className="quick-poles";group.setAttribute("aria-label","Número de polos habitual");for(const n of [2,4,6,8]){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{poles.value=n;poles.dispatchEvent(new Event("input",{bubbles:true}))});group.append(b)}poles.closest(".field-box").after(group);const sync=()=>{for(const b of group.children)b.setAttribute("aria-pressed",String(Number(poles.value)===Number(b.textContent)))};form.addEventListener("input",sync);form.addEventListener("reset",sync);sync();}
 
- form.addEventListener("input",e=>{if(e.target.name==="method"&&e.target.value==="manual")document.querySelector("#advanced").open=true;apply()});form.addEventListener("submit",e=>{e.preventDefault();apply();const invalid=form.querySelector("[aria-invalid=true]");if(invalid){const details=invalid.closest("details");if(details)details.open=true;invalid.focus();return;}if(window.matchMedia("(max-width: 900px)").matches)document.querySelector(".result-panel").scrollIntoView({behavior:"smooth",block:"start"});});
- document.querySelector("#reset").onclick=()=>{for(const f of t.fields)form.elements[f.key].value=f.value;const adv=document.querySelector("#advanced");if(adv)adv.open=false;form.dispatchEvent(new Event("input"));};
+ form.addEventListener("input",e=>{if(e.target.name==="method"&&e.target.value==="manual")openAdvanced();apply()});form.addEventListener("submit",e=>{e.preventDefault();apply();const invalid=form.querySelector("[aria-invalid=true]");if(invalid){const details=invalid.closest("details");if(details)details.open=true;if(invalid.closest("dialog"))openAdvanced();invalid.focus();return;}if(window.matchMedia("(max-width: 900px)").matches)document.querySelector(".result-panel").scrollIntoView({behavior:"smooth",block:"start"});});
+ document.querySelector("#reset").onclick=()=>{for(const f of t.fields)form.elements[f.key].value=f.value;closeAdvanced();form.dispatchEvent(new Event("input"));};
  document.querySelector("#pdf").onclick=()=>{try{const d=readFields(t,form),calc=t.calculate(d);if(!calc?.results?.length||calc.results.some(r=>typeof r.value==="number"&&!Number.isFinite(r.value)))throw Error("Revisa los datos.");downloadReport(calculationReport(t,d,calc))}catch(e){alert("No se pudo generar el PDF. "+e.message)}};apply();
  circuitObserver=new ResizeObserver(()=>requestAnimationFrame(drawToolCircuit));circuitObserver.observe(document.querySelector(".didactic-workspace"));
 }
