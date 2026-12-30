@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Velocidad síncrona | RT Power Engineering Tools</title>
-  <link rel="stylesheet" href="css/calculadora.css?v=20261230-6">
-  <link rel="stylesheet" href="css/calculadora-circuito.css?v=20261230-6">
+  <link rel="stylesheet" href="css/calculadora.css?v=20261230-7">
+  <link rel="stylesheet" href="css/calculadora-circuito.css?v=20261230-7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="js/contenido.js?v=20261230-6" defer></script>
+  <script src="js/contenido.js?v=20261230-7" defer></script>
   <script src="js/calculo-sincrono.js" defer></script>
-  <script src="js/calculadora.js?v=20261230-3" defer></script>
+  <script src="js/calculadora.js?v=20261230-4" defer></script>
   <script src="js/calculadora-circuito.js?v=20261230-2" defer></script>
 </head>
-<body class="rt-tools professional-mode">
+<body class="rt-tools compact-layout">
   <canvas id="circuit-background" class="circuit-background" aria-hidden="true"></canvas>
   <a class="skip" href="#principal">Saltar al contenido</a>
   <header class="topbar">
@@ -38,13 +38,6 @@
           <h1 data-cms-field="calc.title">Velocidad síncrona</h1>
           <p data-cms-field="calc.question">¿A qué velocidad gira el campo magnético de un motor eléctrico?</p>
         </div>
-        <section class="mode-bar" aria-label="Modo de visualización">
-          <div class="mode-copy"><strong>Modo de cálculo</strong><span id="mode-description">Ingresa los datos y obtén el resultado al instante.</span></div>
-          <div class="mode-switch" role="group" aria-label="Modo de visualización">
-            <button id="professional" type="button" aria-pressed="true">Directo</button>
-            <button id="guided" type="button" aria-pressed="false">Estudiante</button>
-          </div>
-        </section>
       </section>
       <div class="workspace circuit-workspace" id="circuit-workspace">
         <canvas class="circuit-connections" id="circuit-connections" aria-hidden="true"></canvas>
@@ -57,7 +50,7 @@
               <label for="frequency">Frecuencia eléctrica <span class="symbol">f</span></label>
               <div class="input-unit"><input id="frequency" name="frequency" type="number" inputmode="decimal" min="0.000001" step="any" value="50" required aria-describedby="frequency-help frequency-error"><span>Hz</span></div>
               <p class="field-error" id="frequency-error" hidden></p>
-              <details class="field-help guided-only" id="frequency-help" open>
+              <details class="field-help" id="frequency-help">
                 <summary>¿Qué es y dónde encuentro este dato?</summary>
                 <p data-cms-field="calc.frequencyHelp">Es el número de ciclos eléctricos por segundo. Consulta la frecuencia nominal en la documentación o placa del motor; si se alimenta mediante un variador, utiliza la frecuencia efectiva correspondiente al caso estudiado.</p>
               </details>
@@ -73,7 +66,7 @@
               <div class="quick-poles" aria-label="Ejemplos de número de polos">
                 <button type="button" data-poles="2">2</button><button type="button" data-poles="4" aria-pressed="true">4</button><button type="button" data-poles="6">6</button><button type="button" data-poles="8">8</button>
               </div>
-              <details class="field-help guided-only" id="poles-help">
+              <details class="field-help" id="poles-help">
                 <summary>¿Qué significa el número de polos?</summary>
                 <p data-cms-field="calc.polesHelp">Describe la configuración de polos magnéticos del estator. Es un número entero y par; busca este dato en la ficha técnica o documentación del fabricante. No es la cantidad de fases.</p>
               </details>
@@ -104,37 +97,43 @@
               <div class="equation substitution-equation" id="compact-calculation" aria-label="120 por 50 dividido por 4 igual a 1500 rpm"><span class="fraction"><span>120 · <span id="compact-frequency">50</span></span><span id="compact-poles">4</span></span><span id="compact-equals">=</span><span class="compact-result"><span id="compact-result">1.500</span> <small>rpm</small></span></div>
             </div>
             <p class="scope-note"><strong>Alcance:</strong> <span data-cms-field="calc.scope">Modelo de velocidad síncrona en máquinas convencionales de corriente alterna. No calcula el deslizamiento ni la velocidad real del rotor.</span></p>
-            <div class="guided-only formula-symbols"><details class="symbols"><summary>Significado de las variables</summary><dl><dt>n<sub>s</sub></dt><dd>Velocidad síncrona (rpm)</dd><dt>f</dt><dd>Frecuencia eléctrica (Hz)</dd><dt>p</dt><dd>Número total de polos</dd></dl></details></div>
+            <div class="formula-symbols"><details class="symbols"><summary>Significado de las variables</summary><dl><dt>n<sub>s</sub></dt><dd>Velocidad síncrona (rpm)</dd><dt>f</dt><dd>Frecuencia eléctrica (Hz)</dd><dt>p</dt><dd>Número total de polos</dd></dl></details></div>
           </div>
           <div class="result-actions"><button type="button" class="print-button" id="print"><span class="pdf-icon" aria-hidden="true"></span> Guardar PDF</button></div>
         </section>
       </div>
-      <section class="panel learning-development guided-only" aria-label="Explicación del cálculo">
-          <div class="interpretation guided-only">
-            <span class="info-icon" aria-hidden="true">i</span><div><h3>¿Cómo interpreto el resultado?</h3><p data-cms-field="calc.interpretation">La velocidad calculada corresponde al campo magnético giratorio. En un motor de inducción que entrega par, la velocidad del rotor normalmente es menor.</p></div>
+      <details class="learning" id="learning">
+        <summary class="learning-trigger">
+          <span>Quiero aprender más sobre esto</span>
+          <span class="learning-chevron" aria-hidden="true"></span>
+        </summary>
+        <section class="panel learning-development" aria-label="Explicación del cálculo">
+            <div class="interpretation">
+              <span class="info-icon" aria-hidden="true">i</span><div><h3>¿Cómo interpreto el resultado?</h3><p data-cms-field="calc.interpretation">La velocidad calculada corresponde al campo magnético giratorio. En un motor de inducción que entrega par, la velocidad del rotor normalmente es menor.</p></div>
+            </div>
+            <div class="steps" id="steps">
+              <h3>Desarrollo del cálculo</h3>
+              <div class="step"><span class="step-no">01</span><div><strong>Identificamos la relación</strong><p>La frecuencia es directamente proporcional a la velocidad; el número de polos es inversamente proporcional.</p><span class="step-math">nₛ = 120 · f / p</span></div></div>
+              <div class="step"><span class="step-no">02</span><div><strong>Sustituimos los valores</strong><span class="step-math" id="substitution">nₛ = 120 · 50 / 4</span></div></div>
+              <div class="step"><span class="step-no">03</span><div><strong>Resolvemos el numerador y dividimos</strong><span class="step-math" id="division">nₛ = 6.000 / 4</span></div></div>
+              <div class="step answer-step"><span class="step-no">04</span><div><strong>Expresamos el resultado</strong><span class="step-math" id="answer">nₛ = 1.500 rpm</span></div></div>
+            </div>
+        </section>
+        <section class="panel explore" aria-labelledby="explore-title">
+          <div class="panel-header"><div><h2 id="explore-title">Comprende la relación entre las variables</h2><p data-cms-field="calc.explore">A igual frecuencia, una mayor cantidad de polos implica una menor velocidad síncrona.</p></div><div class="chart-current" id="chart-current">f = 50 Hz</div></div>
+          <div class="chart-layout">
+            <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Gráfico de velocidad síncrona en función del número de polos a frecuencia fija"></canvas></div>
+            <div class="chart-values"><h3>Compara los resultados</h3><table><thead><tr><th>Polos</th><th>Velocidad (rpm)</th></tr></thead><tbody id="comparison"></tbody></table><p class="small">Los puntos representan números de polos pares. Prueba cambiar la frecuencia y observa cómo cambia la relación.</p></div>
           </div>
-          <div class="steps" id="steps">
-            <h3>Desarrollo del cálculo</h3>
-            <div class="step guided-only"><span class="step-no">01</span><div><strong>Identificamos la relación</strong><p>La frecuencia es directamente proporcional a la velocidad; el número de polos es inversamente proporcional.</p><span class="step-math">nₛ = 120 · f / p</span></div></div>
-            <div class="step"><span class="step-no guided-only">02</span><div><strong>Sustituimos los valores</strong><span class="step-math" id="substitution">nₛ = 120 · 50 / 4</span></div></div>
-            <div class="step guided-only"><span class="step-no">03</span><div><strong>Resolvemos el numerador y dividimos</strong><span class="step-math" id="division">nₛ = 6.000 / 4</span></div></div>
-            <div class="step answer-step"><span class="step-no guided-only">04</span><div><strong>Expresamos el resultado</strong><span class="step-math" id="answer">nₛ = 1.500 rpm</span></div></div>
-          </div>
-      </section>
-      <section class="panel explore guided-only" aria-labelledby="explore-title">
-        <div class="panel-header"><div><h2 id="explore-title">Comprende la relación entre las variables</h2><p data-cms-field="calc.explore">A igual frecuencia, una mayor cantidad de polos implica una menor velocidad síncrona.</p></div><div class="chart-current" id="chart-current">f = 50 Hz</div></div>
-        <div class="chart-layout">
-          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Gráfico de velocidad síncrona en función del número de polos a frecuencia fija"></canvas></div>
-          <div class="chart-values"><h3>Compara los resultados</h3><table><thead><tr><th>Polos</th><th>Velocidad (rpm)</th></tr></thead><tbody id="comparison"></tbody></table><p class="small">Los puntos representan números de polos pares. Prueba cambiar la frecuencia y observa cómo cambia la relación.</p></div>
-        </div>
-      </section>
-      <section class="panel technical">
-        <details id="technical-details"><summary>Fundamento y referencias</summary>
-          <p data-cms-field="calc.fundamentals">En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p.</p>
-          <p><a href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#mt" target="_blank" rel="noopener">Herramienta original RT POWER Engineering Tools · Rev. E8 (ME-07)</a>. La fórmula y el rango de polos del piloto reproducen ese modelo; los textos didácticos son una propuesta pendiente de validación técnica.</p>
-          <p class="small">Piloto de interfaz · resultados orientativos. No sustituyen el juicio de un profesional responsable.</p>
-        </details>
-      </section>
+        </section>
+        <section class="panel technical">
+          <details id="technical-details" open><summary>Fundamento y referencias</summary>
+            <p data-cms-field="calc.fundamentals">En una vuelta mecánica del campo magnético se completan p/2 ciclos eléctricos. Con p/2 pares de polos, la velocidad en vueltas por segundo es f/(p/2). Al multiplicar por 60 segundos por minuto, se obtiene nₛ = 120f/p.</p>
+            <p><a href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#mt" target="_blank" rel="noopener">Herramienta original RT POWER Engineering Tools · Rev. E8 (ME-07)</a>. La fórmula y el rango de polos del piloto reproducen ese modelo; los textos didácticos son una propuesta pendiente de validación técnica.</p>
+            <p class="small">Piloto de interfaz · resultados orientativos. No sustituyen el juicio de un profesional responsable.</p>
+          </details>
+        </section>
+      </details>
     </div>
   </main>
   <footer class="footer"><span><strong>RT<span class="gold">POWER</span></strong> · Engineering Tools</span><a class="all-tools" href="https://rt-power-engineering-tools.daniel-retamal-videl.chatgpt.site/#cc" target="_blank" rel="noopener">Todas las herramientas ↗</a></footer>

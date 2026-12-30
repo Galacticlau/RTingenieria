@@ -3,18 +3,10 @@
   const engine = window.RTSynchronous;
   const $ = id => document.getElementById(id);
   const frequency = $('frequency'), poles = $('poles'), form = $('calc-form');
-  let mode = 'professional', state = null, theme = 'oscuro';
+  const learning = $('learning');
+  let state = null, theme = 'oscuro';
   const fmt = engine.format;
   const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch {} } };
-  function selectMode(next) {
-    mode = next;
-    document.body.classList.toggle('professional-mode', mode === 'professional');
-    $('guided').setAttribute('aria-pressed', String(mode === 'guided'));
-    $('professional').setAttribute('aria-pressed', String(mode === 'professional'));
-    $('mode-description').textContent = mode === 'guided' ? 'Comprende las variables, revisa cada paso y explora la relación entre ellas.' : 'Ingresa los datos y obtén el resultado al instante.';
-    $('technical-details').open = mode === 'guided';
-    if (mode === 'guided') drawChart();
-  }
   function applyTheme(next) {
     theme = next;
     document.body.classList.toggle('light', theme === 'claro');
@@ -61,8 +53,10 @@
       $('result-caption').textContent = 'Corrige los datos para ver un resultado válido.';
       $('chart-current').textContent = 'Datos no válidos';
     }
-    updateTable();
-    drawChart();
+    if (learning.open) {
+      updateTable();
+      drawChart();
+    }
     document.dispatchEvent(new CustomEvent('rt:calculation', { detail: { valid: state.ok } }));
     return state;
   }
@@ -81,7 +75,7 @@
   }
   function drawChart() {
     const canvas = $('chart');
-    if (!canvas || mode !== 'guided' || !canvas.clientWidth) return;
+    if (!canvas || !learning.open || !canvas.clientWidth) return;
     const width = canvas.clientWidth, height = canvas.clientHeight, ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     const c = canvas.getContext('2d');
@@ -120,8 +114,12 @@
   form.addEventListener('submit',e=>{e.preventDefault();const current=update();if(!current.ok){$(Object.keys(current.errors)[0]).focus();return;}if(matchMedia('(max-width:760px)').matches)$('result-panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   document.querySelectorAll('[data-poles]').forEach(btn=>btn.addEventListener('click',()=>{poles.value=btn.dataset.poles;update();}));
   $('reset').addEventListener('click',()=>{frequency.value=engine.defaults.frequency;poles.value=engine.defaults.poles;update();});
-  $('guided').addEventListener('click',()=>selectMode('guided'));
-  $('professional').addEventListener('click',()=>selectMode('professional'));
+  learning.addEventListener('toggle', () => {
+    if (learning.open) {
+      updateTable();
+      drawChart();
+    }
+  });
   $('theme-toggle').addEventListener('click',()=>applyTheme(theme==='claro'?'oscuro':'claro'));
   $('print').addEventListener('click',()=>{if(state?.ok)window.print();});
   if (typeof ResizeObserver!=='undefined') new ResizeObserver(drawChart).observe($('chart').parentElement);
@@ -133,6 +131,14 @@
     if (window.rtContenido?.fields['calc.visible']===false) {$('pilot').hidden=true;$('unavailable').hidden=false;}
   });
   applyTheme(storage.get('rtpower-tema')==='claro'?'claro':'oscuro');
-  selectMode('professional');
+  function collapseLearning() {
+    for (const id of ['learning', 'frequency-help', 'poles-help']) $(id).open = false;
+    document.querySelector('.symbols').open = false;
+    $('technical-details').open = true;
+  }
+  collapseLearning();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) collapseLearning();
+  });
   update();
 })();

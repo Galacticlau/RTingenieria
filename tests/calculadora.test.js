@@ -39,19 +39,23 @@ test('CMS: carga registros previos al piloto sin perder cambios ni revisiones',a
   }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 
-test('la calculadora inicia en Directo y permite elegir Estudiante sin cambiar el motor', async()=>{
+test('la calculadora inicia compacta con ayudas y aprendizaje desplegables', async()=>{
   const html=await fs.readFile(path.join(__dirname,'../calculadora.html'),'utf8');
   const script=await fs.readFile(path.join(__dirname,'../js/calculadora.js'),'utf8');
-  assert.match(html,/<body class="rt-tools professional-mode">/);
-  assert.match(html,/<button id="professional" type="button" aria-pressed="true">Directo<\/button>/);
-  assert.match(html,/<button id="guided" type="button" aria-pressed="false">Estudiante<\/button>/);
-  assert.ok(html.indexOf('id="professional"')<html.indexOf('id="guided"'));
-  assert.match(script,/selectMode\('professional'\);\s*update\(\);/);
-  assert.doesNotMatch(script,/storage\.get\('rtpower-calculator-mode'\)/);
-  assert.match(script,/\$\('guided'\)\.addEventListener\('click',\(\)=>selectMode\('guided'\)\)/);
+  assert.match(html,/<body class="rt-tools compact-layout">/);
+  assert.doesNotMatch(html,/id="(?:guided|professional)"|guided-only|mode-switch/);
+  assert.match(html,/<details class="field-help" id="frequency-help">/);
+  assert.match(html,/<details class="field-help" id="poles-help">/);
+  assert.match(html,/<details class="symbols">/);
+  assert.match(html,/<details class="learning" id="learning">/);
+  assert.ok(html.indexOf('id="print"')<html.indexOf('id="learning"'));
+  assert.ok(html.indexOf('id="learning"')<html.indexOf('id="steps"'));
+  assert.match(html,/Quiero aprender más sobre esto/);
+  assert.match(html,/id="technical-details" open/);
+  assert.match(script,/learning.addEventListener\('toggle'/);
+  assert.match(script,/!learning.open/);
+  assert.match(script,/collapseLearning\(\);/);
   assert.match(script,/engine\.calculate\(frequency\.value, poles\.value\)/);
-  assert.match(html,/class="panel explore guided-only"/);
-  assert.match(html,/id="technical-details"/);
 });
 
 test('el circuito decorativo usa los módulos reales y la fórmula compacta conserva la precisión del motor',async()=>{
